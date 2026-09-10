@@ -1,0 +1,178 @@
+{
+  "number": 12,
+  "title": "handling date and time variables",
+  "video_id": "J73mvgG9fFs",
+  "duration": 857.5860625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 21.04,
+      "text": "Hello guys, welcome to my YouTube channel. So we are still doing feature engineering. We learned in the last video that if you have mixed variables in a column, means if you have a column of alphabets and numbers, then how do you handle it. In today's video, we are going to discuss an even more important thing which is"
+    },
+    {
+      "start": 21.04,
+      "end": 41.76,
+      "text": "how to handle date and time based columns. So this will happen many times in your machine learning journey when you will work on a dataset where there will be date, time or both in columns. So how to handle them is what we are going to see in this video. So let's start our discussion. So to be honest guys there are no concepts in today's video."
+    },
+    {
+      "start": 41.76,
+      "end": 71.47,
+      "text": "It's basically a code walkthrough video where I have written a code where I have discussed all the functions that you can use in order to handle date and time. That's what we will study. So if you have date and time, then these are very useful columns because there is more hidden information hidden in them. Like let's take an example that we have a column in which there is a date. Date could be like 23 August."
+    },
+    {
+      "start": 71.63,
+      "end": 101.3,
+      "text": "2012 right now this is one value of one column but there is a lot of information hidden in it like what is the day of the month 23 which month is it? is it August or is it 8th month? which year is it? right apart from this there are a lot of things hidden which day is it? day of the week means is it Monday or Tuesday? which quarter is it running?"
+    },
+    {
+      "start": 101.68,
+      "end": 131.71,
+      "text": "Which semester is going on? Which year of the decade is going on? So there is a lot of hidden information like this. Is this date weekend or not? So these small things help a lot. Like I was working on a project a few days ago, where I was making an expense tracker app, where we used to provide analysis on how a user is spending. Now this date column becomes very important there because"
+    },
+    {
+      "start": 131.71,
+      "end": 158.61,
+      "text": "at what time he is spending, if we have to take this out, he is spending more on weekends or on weekdays, we have to take this out, or in which month his expenses are more, we have to take this out, taking out this kind of information was very important in that project. So that's what I am saying that if you have a date or time, there is a lot of hidden information even in time, like time is given, let's say this 60 will never come,"
+    },
+    {
+      "start": 158.61,
+      "end": 164.1,
+      "text": "Let's say it's 40. So here you have the information about the hour, minute, etc."
+    },
+    {
+      "start": 164.1,
+      "end": 193.62,
+      "text": "and information about seconds. All this hidden information in these variables becomes very useful sometimes. And in today's video, we will see how to extract these hidden pieces of information. Or how you can subtract two dates and extract things. We will see all these things in today's video. Now, I would like that today's video becomes a reference material for you. That in future, if you get any date or time related challenge,"
+    },
+    {
+      "start": 193.62,
+      "end": 222.26,
+      "text": "You can come back to this video and see the code or you can see how I handled things. So let's start with the coding part. So for today's video, I have taken two data sets. One is called orders.csv and one is called messages.csv. So all the date related work I will do with orders.csv and all the time related work I will do with messages.csv. I will quickly run these cells."
+    },
+    {
+      "start": 222.26,
+      "end": 246.64,
+      "text": "Here is my order data frame. Here we have an e-commerce website data set where we have the date, product, city, and how many times it was sold. Along with this, I have created another data set. Actually, I have not created it. I have picked it up from Kaggle. Second is this."
+    },
+    {
+      "start": 246.64,
+      "end": 271.2,
+      "text": "This is the data set of users who are chatting on a website or app. What is the time stamp on which the message was sent? And what was that message? Now, most likely this is some outside website or chatting application. So what is written here, I don't understand. We don't even work with that. Now we will first focus on the date."
+    },
+    {
+      "start": 271.2,
+      "end": 300.66,
+      "text": "But before that, I would like to show you that when you import a dataset in pandas by default then its date and time column is by default an object i.e. a string. So if you leave that string then you won't be able to do everything that I am going to show you in that video. Your first duty is to change its data type and convert it to date and time. I am showing you the same here. So as soon as I did date.info"
+    },
+    {
+      "start": 300.66,
+      "end": 330.43,
+      "text": "So, I can clearly see that the date column is an object. Object means I can't take out month, day from it. I have to change it. Similarly, here the time, if I run it, you would see that the date is again an object. So, what we have to do first, we have to work with the date. So, what I did, I wrote this code first."
+    },
+    {
+      "start": 330.43,
+      "end": 355.89,
+      "text": "I called pd.toDateTime function and passed this column of the first data frame and stored it in the same column's value and after doing this, as soon as I put date.info on the first data frame Guys please don't get confused, my first data frame's name is date on which I will do all the date related work and second's name is time on which I will do all the time related work so now we will work on date for a long time"
+    },
+    {
+      "start": 355.89,
+      "end": 382.38,
+      "text": "So here you can see, as soon as I did date.info, my date column has now become a date time object. So now we can apply the functions that I am going to do. So let's do it one by one. First of all, I will show you how can you extract year from a date. It is very simple. You just have to write the name of your column. Dot DT. DT means date time. Dot year."
+    },
+    {
+      "start": 382.38,
+      "end": 403.76,
+      "text": "and whatever information will come will come in the panda series, I have put it in this column and as soon as I run the data frame, you can see from this I have extracted the year and made a new column 2019, 2018, if I sample here then you will be able to see better what results are coming, so if I write 5 here"
+    },
+    {
+      "start": 403.98,
+      "end": 432.48,
+      "text": "So yeah, mostly we have a record of these two years, I guess. So we are able to extract year from date. Similarly, you can also extract month. It is very simple. This time we have to do dt.month and run this code. Here it is 12, so here it is 12. 8 is here, 8 is here, 10 is here, 10 is here. If you want the name of the month, then you just have to use this function name instead of attribute. month underscore name bracket."
+    },
+    {
+      "start": 432.48,
+      "end": 456.21,
+      "text": "and now I have one more column 12 means December, 8 means August, 1st means January next is if we want to extract days, which day of the month was going on so for that you just have to do dt.day and here is your answer this is 10th day, this is 15th day, this is 23rd day and so on"
+    },
+    {
+      "start": 456.21,
+      "end": 485.41,
+      "text": "If you want to know which day of the week it is, then you have to call this attribute dayOfWeek. So by running this, this 10th was the first day of the week, this 17th was the 5th day of the week, and this 6th is the 6th day of the week. If you want the day of the week name, like you are telling the number here, then you just have to call day underscore name. And by calling this, as you run,"
+    },
+    {
+      "start": 485.41,
+      "end": 510.74,
+      "text": "So, I got to know that it's starting from Tuesday. I don't know why it's starting from Tuesday. Tuesday, Wednesday, Tuesday, Saturday is 5th, Sunday is 6th, Monday is 7th. Okay, it's okay. There is no problem. I thought it will start from Monday. But here it's starting from Tuesday. I have to check the documentation once. But anyways, there is no problem. Okay. As long as it's uniform, there is no problem. Okay. Next."
+    },
+    {
+      "start": 510.74,
+      "end": 539.06,
+      "text": "You can also find out if that particular date is on the weekend or not. For that, you have to use a hack. You have to use this function as in Sunday or Saturday. I am putting it on the column of date of week name. I am checking if this day is one of these two or not. And then I am putting np.where. It is a very simple logic. If you know both numpy and pandas, then you will understand this logic."
+    },
+    {
+      "start": 539.06,
+      "end": 554.85,
+      "text": "and when you run this, Tuesday is 0, Wednesday is 0, but Saturday and Sunday is 1 so you can easily find out if the date you are talking about was on the weekend or not next is extract week of the year"
+    },
+    {
+      "start": 554.85,
+      "end": 584.18,
+      "text": "So 52 or 53 weeks are there in a year. If you want, you can take out the week number. So you don't have to do anything, you just have to do dt.week. That's it. And as soon as you run this code, look at this. This date is December 12, 2019. This is the 50th week. Similarly, August 8, 2018. This is in the 33rd week. So you can also take this out. You can also extract quarters. It is very simple. You have to do dt.quarter. And as soon as you do this,"
+    },
+    {
+      "start": 584.18,
+      "end": 614.03,
+      "text": "1st date was December, so 4th quarter, October is 4th quarter, August is 3rd quarter, January is 1st quarter. Similarly, going by the same logic, you can also extract semesters. There are 2 semesters in a year, 1st and 2nd. It will not come out directly. Here also you have to do this, date quarter is in 1-2 and you have to apply the logic of NP-WHERE. And as soon as you do this, you will get this semester at the end."
+    },
+    {
+      "start": 614.03,
+      "end": 642.32,
+      "text": "so 4th quarter means 2nd semester, 1st quarter means 1st semester. So you can try this as well. One more important thing, if you ever want to extract time elast between two dates, it is very easy. I imported the date time module and imported today's date. This is today's date, April 21st, 2021."
+    },
+    {
+      "start": 642.32,
+      "end": 670.98,
+      "text": "21st, so now you don't have to do anything, you just have to minus your date column from today, you will get everything, so here it is 498 days and 16 hours, 2 minutes, 16 seconds and whatever happens after that, so this is for every date, if you just want days, then you just have to take out dt.days from this difference and see this, it is giving you the day"
+    },
+    {
+      "start": 670.98,
+      "end": 698.06,
+      "text": "Similarly, if you want to pass a month, then you have to do a little bit of hard work. You have to do today minus this and then divide that thing by this thing. Now at this point, you can remember that there is a function called np.timeDelta64, in which you will give this input and then you will round it, then it will give you a month. Like 16 months passed, 32 months, 30 months, 20 months."
+    },
+    {
+      "start": 698.29,
+      "end": 718.59,
+      "text": "Similarly, you can try other things like hours, seconds, etc. I will tell you that in next section. Now let's discuss about time. We will use second data frame, time. It has two things, date and time."
+    },
+    {
+      "start": 718.59,
+      "end": 748.24,
+      "text": "and message. So obviously I don't need this message column. I will do all the work on the date column."
+    },
+    {
+      "start": 748.24,
+      "end": 775.3,
+      "text": "you can extract hours, minutes or seconds from this given time using the same syntax dt.hours, dt.minutes, dt.seconds and I have done that and guys, I have extracted these three things from this time. If you want, you can extract a given date and time separately using dt.time. I have done that as well."
+    },
+    {
+      "start": 775.3,
+      "end": 805.66,
+      "text": "and you can see that this was my whole date time, now I only have time so if you only want to work on time then you can apply this processing similarly, you can get time difference, do the same thing, today minus time date these things are coming, okay if you want to get in seconds then you have put time delta in 64, here you have put month here you have to put seconds obviously, seconds will be too much so it is in 10 to the power of 8, too many seconds have passed if you want to get minutes then you have to put m in time delta 64"
+    },
+    {
+      "start": 805.66,
+      "end": 820.05,
+      "text": "capital M for months and small m for minutes. So this is in 10 to the power 6 and if you put h, you will get the difference in hours which is in few thousands. So yeah, that's it."
+    },
+    {
+      "start": 820.05,
+      "end": 846.7,
+      "text": "You may not need more than this. It may happen at one or two places that you have to work on time zones, but it is very rare. You can easily google for that. You will get codes on Stack Overflow. So what you can do is you can just download this notebook, run it once and see. And if you want to use it in any existing project, then use it. But yeah, this is more or less what we have to do to handle date and time. This was a small topic."
+    },
+    {
+      "start": 846.7,
+      "end": 857.59,
+      "text": "So we are handling it quickly. So I hope you liked the video. If so guys please consider subscribing and sharing. So yeah that's it. Thanks for watching. Bye."
+    }
+  ]
+}

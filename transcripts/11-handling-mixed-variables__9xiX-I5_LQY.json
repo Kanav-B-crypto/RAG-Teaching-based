@@ -1,0 +1,138 @@
+{
+  "number": 11,
+  "title": "handling mixed variables",
+  "video_id": "9xiX-I5_LQY",
+  "duration": 729.4260625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 23.31,
+      "text": "Hi guys, welcome to my YouTube channel. So we are doing feature engineering and we have done a lot of things. Now in the next two videos, we are going to do something different. So in this video, we are going to discuss how can we handle mixed variables. What are mixed variables? I will discuss it after a while. And in the next video, we are going to handle columns with dates and time."
+    },
+    {
+      "start": 23.31,
+      "end": 51.34,
+      "text": "So these are two different types of topics. Till now whatever we were studying, we had to study multiple things in one topic. These were two different topics, so I am covering them together. So let's start today's video. So yeah, as I told you, in today's video, we are going to learn how can you feature engineer mixed data. So what is mixed data? So in machine learning, whenever you get real-world data, sometimes"
+    },
+    {
+      "start": 51.34,
+      "end": 78.82,
+      "text": "if your luck is bad then you get mixed data mixed data means that in your column there is numerical and categorical data and handling this type of data is a headache because you don't understand how to proceed so let me tell you how you can get this data the first way is that you have a single column"
+    },
+    {
+      "start": 78.82,
+      "end": 109.41,
+      "text": "like I give you example of titanic dataset there is a column called K-bin now in K-bin there are such values B5, C23, D41 now here if you can see these are not categories because many categories will be made if you assume it as categorical data so here the problem is that information is hidden in two things B and 5 infact if you"
+    },
+    {
+      "start": 109.41,
+      "end": 135.55,
+      "text": "If you have traveled in Indian Railways, then you must know that the name of bogies is same. So, these two pieces of information are together. First, this is B class and its fifth is bogie or cabin. So, this is categorical data and this is numerical data. So, funda is very simple. If you get such data, then you have to split it into two categories."
+    },
+    {
+      "start": 135.55,
+      "end": 169.86,
+      "text": "different columns, one where you will store categorical information b, c, d and second where you will store numerical information 5, 23 and 41 so this is the first way, first type when mixed variable can trouble you I have seen one more way, what happens is you have a single column and values are like this like this, now this is also very"
+    },
+    {
+      "start": 169.86,
+      "end": 200.75,
+      "text": "Hectic means some values are numeric and some values are categorical. In this scenario, you should make two columns. One for numerical and one for categorical. How will you split? Here will be 7, 3, 1. Here will be NA, NA, NA. After that here will be NA."
+    },
+    {
+      "start": 201.33,
+      "end": 228.24,
+      "text": "n a but its corresponding will be a and c after that again in numerical column at last I am writing up here it will be 4 so here it will be n a in categorical here it will be n a so here it will be d so basically funda is very simple that wherever numerical value is present put it in numerical column and in categorical put its corresponding n a"
+    },
+    {
+      "start": 228.24,
+      "end": 250.11,
+      "text": "I am going to show you these two techniques in today's video, you may not get things outside of this, if you get then you are unlucky, you will have to understand the data by yourself and act accordingly, but mostly what I have seen is that you get mixed data in these two ways"
+    },
+    {
+      "start": 250.11,
+      "end": 279.76,
+      "text": "and these are the two techniques to handle them. So what I will do is, I will quickly show you, I have created a data by myself by doing some changes in the Titanic dataset. I will show you these two techniques on it. So let's start with the coding part. So this is our notebook. Here in the notebook, I have imported all the libraries and I have made a dataset by myself. Actually, I have taken some data from Titanic and added some data by myself to create an example."
+    },
+    {
+      "start": 279.76,
+      "end": 309.47,
+      "text": "and here is my data guys so here are 4 columns, one is cabin, one is ticket, one is number and one is survived which is my output column so if you notice cabin is the column where your numerical categorical is in a single cell and ticket is exactly the same and this number column is basically the number of people that passenger was travelling with so first passenger was travelling with 5 people, second with 3 people, next"
+    },
+    {
+      "start": 309.47,
+      "end": 339.2,
+      "text": "with 6 people and the last person was travelling alone so what is in this data whoever created this data, in this case I created it he has made it alone, he has represented alone separately because he thinks alone is a different thing, it's a different category so he has represented it separately although I have intentionally created this example, you might not get it but I have created it to prove my point now I will first work on this data alone data"
+    },
+    {
+      "start": 339.2,
+      "end": 361.81,
+      "text": "So if I put unique first, so these are the unique values present in this column A, 1, 2, 3, 4, 5, and 6. Now what I did is I plotted the bar and showed that how many times each category has come, so most of the time they are traveling alone with 6 people"
+    },
+    {
+      "start": 361.81,
+      "end": 390.1,
+      "text": "with 1, 2, 4 and so on obviously this is a toy data set, it doesn't matter much whatever the logic is so whenever you get this kind of data where in a single column there is numerical data and there is categorical data but both are not in a single cell so what you should do is first of all you should make a new column by saying numerical and in that what you should do is by calling pd to numeric function you should pass your original column you should coerce the errors"
+    },
+    {
+      "start": 390.1,
+      "end": 419.62,
+      "text": "and downcast it on the integer. This is a simple code, you can use it again and again. And if you run this code, I will tell you what happens after a while. And after that you are making a second column, by saying number categorical, where you are writing this logic, np.where, wherever the numerical is null, wherever the numerical is null, I am replacing it with nan, that's it. And now if I did df.head, then you can see, from my number column,"
+    },
+    {
+      "start": 419.62,
+      "end": 447.76,
+      "text": "Here we have two new columns, where there is 5, 5 came here, NAN came here, there was 3, so 3 came in number, and here NAN came, and here was A, so you can see, in numerical there is NAN, and in categorical there is A. Exactly the same thing we had discussed here a while ago. So that is how you handle this kind of thing. Now let's quickly see that the K-bin column that we have,"
+    },
+    {
+      "start": 447.89,
+      "end": 478.59,
+      "text": "and the ticket column, how can we handle these two? So first if we talk about KBIN, so when I put unique in KBIN, so you can see here there are so many unique values, so obviously you cannot work with so many categories. And similarly when I put unique on ticket, so here are more categories, basically more unique values for ticket. So now we have to handle this. So first I have put logic on KBIN. What I did in KBIN? I made a new column."
+    },
+    {
+      "start": 478.59,
+      "end": 508.26,
+      "text": "by saying num and I extracted string. and sent this regular expression which captures the numeric part of your data so whatever is the numeric part in your kbin like C85 to 85 it will go to the kbin num column and similarly I made kbin.cat in which I am just making 0 of str and as I am running these two you can see my work is done"
+    },
+    {
+      "start": 508.26,
+      "end": 537.04,
+      "text": "and here if you see, in kbin underscore num, where there are null values, nothing can happen. One more thing guys, I forgot to tell you one thing. Here, when we have made these two columns, then what you can do is, you can fill the missing values. Where there is NAN in numerical, you can represent it with 0 because 0 people were travelling with the person. And where there is categorical, instead of NAN, you can use NOT."
+    },
+    {
+      "start": 537.04,
+      "end": 567.22,
+      "text": "or you can write missing, you can put any value there. So now if I come down, so this is created for me. Like see this value C85. So here in the cabin category, it came in C and 85 came in cabin number. Similarly, if you talk about C123, then C came in the cabin category and your cabin number is 123. Now the good part is that after doing this, you will have proper categories left. So if you write this cabin"
+    },
+    {
+      "start": 567.57,
+      "end": 598.72,
+      "text": "and if you run this you would see that we have only these many categories which were earlier many categories if I plot on this then you would see"
+    },
+    {
+      "start": 598.72,
+      "end": 627.49,
+      "text": "So now you can process this information a little more. We will do the same thing with the ticket one. You have to apply almost the same logic on the ticket one. It is a little more difficult here. If you want, you can hold this code and see. Honestly, I am not explaining the code here because it all comes under pandas. I just have to show you the logic. So I have applied the same logic here, the two numeric one. And the logic above is the same logic here. Once you download the code"
+    },
+    {
+      "start": 627.49,
+      "end": 657.89,
+      "text": "you will try to understand it by yourself, you will be able to understand it better. When I applied the same logic, if you notice here at the end, two new columns were created, TicketNum and TicketCategory. So this is my ticket, so what is happening now, this first part went into the category and this numerical part came into the numerical column. And that is how you do it. I will quickly summarize it once. You will get mixed data in two ways."
+    },
+    {
+      "start": 657.89,
+      "end": 686.59,
+      "text": "In this way, in your single cell, number and category will be together. So you have to break it into two columns. Separate category and separate number. And second, in the same column, there will be numeric and categorical data, but not together. It will be below each other. So in that case also, you have to break it into two. But always in one, you will get NA value. So these are the two ways."
+    },
+    {
+      "start": 686.59,
+      "end": 715.36,
+      "text": "And this is the only way you can get mixed data. But if you understand these codes and even if you don't understand, then you just keep it in your library. If you see any such problem, then you can use this code immediately. Then you will not have a problem. Okay, so this is a small thing. Today's video is small and we discussed a very small thing. And tomorrow we will do a little work on date and time. But yeah, these two are also important things because I"
+    },
+    {
+      "start": 715.36,
+      "end": 729.43,
+      "text": "Trust me, I have spent a lot of time trying to avoid these two things and it is very irritating. So I hope you understood well how to handle this thing. So yeah, that's it. Thanks for watching. Bye."
+    }
+  ]
+}

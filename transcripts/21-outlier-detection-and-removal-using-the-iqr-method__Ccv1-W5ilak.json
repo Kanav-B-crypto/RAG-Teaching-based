@@ -1,0 +1,153 @@
+{
+  "number": 21,
+  "title": "outlier detection and removal using the iqr method",
+  "video_id": "Ccv1-W5ilak",
+  "duration": 844.8260625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 28.21,
+      "text": "Hi guys, welcome to my YouTube channel. We are studying Outlier Removal and Detection. And today we will learn second technique which is Outlier Detection and Removal using IQR and Boxplot. So let's start. So guys before starting, it should be clear that when do you use this method specially. You use this method when your data distribution is skewed. Not normal distribution but skewed."
+    },
+    {
+      "start": 28.21,
+      "end": 60.03,
+      "text": "then you use this method. Now let's talk about this method. To use this method, you need to know 2-3 things. First of all, what is boxplot? Second, what is IQR? You need to know these 2 things. So, what you see on the screen is called boxplot. And you can use any numerical column's boxplot"
+    },
+    {
+      "start": 60.03,
+      "end": 90.37,
+      "text": "you can plot it and it looks roughly like this now what happens in boxplot is that in boxplot you have percentiles I hope you already know about percentiles so percentiles means like 25th percentile 50th percentile which you call as median then 75th percentile and then 100th percentile so I guess you know the meaning of percentile 100th percentile means"
+    },
+    {
+      "start": 90.37,
+      "end": 120.96,
+      "text": "100% values are below that particular value. Like I'll give you an example. Let's say we have an age column and here we have different values. 72, 89, 15, 16. And let's say our 100% value is 89. So this means that all other values are less than 89. That is what 100% is."
+    },
+    {
+      "start": 120.96,
+      "end": 150.53,
+      "text": "0 percentile means 100 percentile value is the maximum value maximum value is the 100 percentile value and 0 percentile value is the minimum value means there is no value smaller than this 25th percentile means 25 percent value is less than this value 50th percentile means half value is less than this value"
+    },
+    {
+      "start": 150.53,
+      "end": 179.14,
+      "text": "That is why it is called as median. So this box plot is plot on percentile values. So here you can see that this particular point is your Q1 means 25th percentile. This point is your Q3 means 75th percentile. And this point is your median means 50th percentile."
+    },
+    {
+      "start": 179.14,
+      "end": 208.37,
+      "text": "After that, there are whiskers in the boxplot. This thing that you can see, this is called a whisker. Like cats have whiskers. And how are these whiskers calculated? Using this formula. Q3 plus 1.5 times IQR. We understood Q3, 75th percentile. What is IQR? So IQR is this range. This range that you can see, this is basically the difference between"
+    },
+    {
+      "start": 208.37,
+      "end": 238.29,
+      "text": "75th percentile and 25th percentile. So if you have calculated your percentile values, then you can easily calculate IQR. So how is your maximum calculated? By this formula. Q3 plus 1.5 times IQR. And similarly, how is your minimum value calculated? Q1 minus 1.5 times IQR. And whatever values are in your data,"
+    },
+    {
+      "start": 238.29,
+      "end": 271.34,
+      "text": "On the other hand, your box plot considers them as outliers. As you can see, these four values are coming out of our whiskers. So you can call them as outliers. And this formula is called IQR Proximity Rule. So this is also a way of executing a skewed distribution."
+    },
+    {
+      "start": 271.34,
+      "end": 300.51,
+      "text": "to remove outliers so if you have any skewed distribution which is not normal you can use this approach to detect outliers and also remove them so the plan is very simple guys we will have a data we will find a column in that data which is not normally distributed it will be skewed and then what we will do on that particular column"
+    },
+    {
+      "start": 300.51,
+      "end": 328.32,
+      "text": "we will find out its IQR, Q1, Q3 and then its upper limit and lower limit and whatever values are outside the upper limit and lower limit we will consider them as outliers and either trim or cap them, we will discuss both the approaches so let's start with the coding part so I have already written the code, I will just"
+    },
+    {
+      "start": 328.32,
+      "end": 357.44,
+      "text": "Walk you through this code. This is exactly the same dataset that we used in the last video. Placement dataset. So you can see our dataset. It consists of three rows. CGP of the student, placement exam marks and finally placement. This is the data of a college placement cell. And when I took out the distribution plot on these two columns,"
+    },
+    {
+      "start": 357.44,
+      "end": 388.91,
+      "text": "So I saw that the age is fairly normally distributed whereas your placement exam marks column is skewed. And you can actually get this from the skew method of pandas. If I calculate the placement exam marks dot skew of pd.df"
+    },
+    {
+      "start": 388.91,
+      "end": 418.35,
+      "text": "0.83 okay. So it is right skewed. Okay. If I would have done it on H, then it would have come very close to zero. I am sorry. If I would have done it on CGPA, then it would have come very close to zero. You can see minus 0.01. It is very close to zero because it is normally distributed. So we can clearly see that there is a column here. There is a column which can be the candidate for IQR method. Okay. So we do the same. Now what did I do?"
+    },
+    {
+      "start": 418.83,
+      "end": 449.02,
+      "text": "Just one second, I have opened a wrong notebook. That was a 42nd day notebook. So I will just run this one more time. Same data, everything is same. And here is our data plot. And then what I did, I described the placement exam marks. So you can see, the total is 1000 students. The mean marks is 32."
+    },
+    {
+      "start": 449.02,
+      "end": 478.0,
+      "text": "Standard deviation is 19. Someone got 0 marks. And 25% marks of students are below 17. 50% marks of students are below 28. And 75% marks of students are below 44. And there is a very good topper who got 100 marks in such a difficult paper. So hats off. Congrats. So now I will show you the box plot. You can see."
+    },
+    {
+      "start": 478.0,
+      "end": 504.67,
+      "text": "In the box plot, you can see that since this is right skewed data, your outliers are on the left side. So, these are your outliers. So, now our job is to extract them, fetch them from the data and then perform the operation on them. Either we will do trimming or we will do capping. I will show you both. So, it is very simple. First of all, you have to calculate IQR."
+    },
+    {
+      "start": 504.67,
+      "end": 532.77,
+      "text": "To calculate IQR, you need 25th percentile and 75th percentile. So first of all, I took out 25th percentile which is basically the quantile function of this column and I gave 0.25 here. And when I run this, means if I run this cell, then this is my 25th percentile value. 17. You must have noticed this in the description above that 25th percentile is 17. Similarly, your 75th percentile is 17."
+    },
+    {
+      "start": 532.77,
+      "end": 563.31,
+      "text": "We can cross check that. If we put 75 here, then it is 44. Now if I want to get my IQR, then I just have to do Q3-Q1 and I will get my IQR. That is 27. Now what will be my upper limit? My upper limit will be Q3 plus 1.5 times IQR and my lower limit will be Q1 minus 1.5 times IQR."
+    },
+    {
+      "start": 563.31,
+      "end": 591.36,
+      "text": "and here are my numbers, so you can see upper limit is coming very less, only 84 and lower limit, I mean there will be no outlier on lower limit side because minimum marks are 0, we are allowing till minus 23.5 so whatever will happen will be on upper limit side, so now comes the question, let's find out the outliers, it is very simple, I have put this condition on this column and I have got 15 outliers, here are my students"
+    },
+    {
+      "start": 591.36,
+      "end": 619.74,
+      "text": "94, 86, 86, 93, 90. These are all those students who are scoring more than our designated value. So they are outliers. And lower limit obviously, no one will be like this because lower limit is minus 23 and minimum value is 0. So we will not get any outlier on this side. So first I will show you by trimming. In case of trimming, I did not do anything. I just put this condition that I only need those rows where the value of placement, exam, marks column should be less than upper limit."
+    },
+    {
+      "start": 619.74,
+      "end": 649.94,
+      "text": "And I stored it in a new data frame. And when I saw it, 15 rows were removed. And I have only 985 rows left. I removed 15 outliers. And then I compared side by side the old data and the new data. So I can see that there is not much change in the distribution. But you can see at this point, the curve has become a little flat. Okay, because the values here are removed."
+    },
+    {
+      "start": 649.94,
+      "end": 671.04,
+      "text": "If the values on this side are removed, then the curve becomes a little flat. And in the box plot, you can see all the outliers are removed. I just don't understand why this one outlier is being considered. I just have to find out about the new DF. But yeah, more or less we have removed all the outliers by trimming. Now let's say you are saying that 15 is a very big number."
+    },
+    {
+      "start": 671.04,
+      "end": 700.11,
+      "text": "I should not have done trimming, I should have done capping. So you can do that very easily. Like I told you in the last video, we are doing exactly the same thing. I copied the original data frame in this new data frame. And I applied the logic of np.where. np.where I told you in the last video. What do you do in np.where? You send three things. You send three things in np.where. First is condition. If the condition is true, then what to do?"
+    },
+    {
+      "start": 700.11,
+      "end": 730.59,
+      "text": "If it is false, then what to do? If this condition is true, then what to do? If it is false, then what to do? So what I did, I put np.where on this particular column and kept this condition that if the value of any row of this column is more than the upper limit, then I will replace that value with the upper limit. If not, then I will check that the value of any row of that column is less than the lower limit,"
+    },
+    {
+      "start": 730.59,
+      "end": 759.41,
+      "text": "If it is, then I will replace it with lower limit. If both these conditions are not true, then I will let that value remain as it is. In simpler terms, I am taking every value of that particular column and asking it, are you greater than upper limit? If yes, then your value is upper limit. If no, then I am checking whether you are smaller than lower limit. If yes, then you are lower limit. If you are neither, then remain as you are."
+    },
+    {
+      "start": 759.41,
+      "end": 788.58,
+      "text": "This code is written here and after running this code, you can see that the shape of my new data frame is still 1000 rows. We haven't eliminated any rows. And when I plotted side by side, you can see that there are no outliers in the boxplot. And if you look at the pdf here, you can see that the pdf has risen a little bit."
+    },
+    {
+      "start": 788.58,
+      "end": 817.12,
+      "text": "The reason for that is that you have capped all the previous values and made it 84. So around 84, your distribution has increased. Because now those values are more in your data. 15 values are more. So that's it. This is a fairly simple method. Let me summarize it for you. If you have a column which is skewed and not normally distributed. On that type of data, you can apply the IQR proximity rule."
+    },
+    {
+      "start": 817.12,
+      "end": 844.83,
+      "text": "take out the upper and lower limit whatever values are outside the upper and lower limit you can consider them as outliers and then it is your decision whether you want to trim or cap them in both the cases your outliers will be removed from your system so I hope you understood this entire technique it is very simple, try it on some data that's it and you don't have to do anything more so yeah that's it for the video thanks for watching bye"
+    }
+  ]
+}

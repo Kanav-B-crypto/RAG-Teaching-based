@@ -1,0 +1,283 @@
+{
+  "number": 1,
+  "title": "what is feature engineering",
+  "video_id": "sluoVhT0ehg",
+  "duration": 1491.1260625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 25.28,
+      "text": "Hello guys, welcome to my YouTube channel. This is 100 days of machine learning and today is day 23. So if you are following the entire playlist, then you must have noticed that we have covered three important topics so far. In the first topic, we discussed the introduction about machine learning, which is the first 5-8 videos. After that, we started data gathering and then we started EDA."
+    },
+    {
+      "start": 25.28,
+      "end": 52.51,
+      "text": "So if you notice till this point, then we have come so far that by bringing the data to us, we are able to do basic level data analysis on it. Now from today's video to the next 10-15 videos, we are going to discuss a very important topic. It's called feature engineering. So in this video, I will tell you all about feature engineering. What are the various types of feature engineering?"
+    },
+    {
+      "start": 52.51,
+      "end": 80.99,
+      "text": "and when they should apply, we will see all this in this video and then one by one, we will discuss all these techniques in the next 10-12 videos. So I will share the screen and we will start our discussion. So guys, let us first talk about the formal definition of feature engineering. According to Wikipedia, feature engineering is the process of using domain knowledge to extract features from raw data."
+    },
+    {
+      "start": 80.99,
+      "end": 108.24,
+      "text": "These features can be used to improve the performance of machine learning algorithms. See, it's a very simple egg. If you have data, it does not mean that you can give that data directly to the machine learning algorithm. You have to prepare the data for your machine learning model. Only then you get good results. And when you create such data from raw data, which your machine learning model will consume,"
+    },
+    {
+      "start": 108.24,
+      "end": 136.4,
+      "text": "That process is called feature engineering. And trust me guys, you will see this everywhere. Everyone will tell you that feature engineering is extremely important. And it is something which is not exactly science. It means exact process. It's more of an art. Like programming is also an art. I know you should know data structures and algorithms. But problem solving"
+    },
+    {
+      "start": 136.4,
+      "end": 160.78,
+      "text": "Every programmer has a different technique. Now that is an art. Every programmer has a different talent. Similarly, if you talk about machine learning, every data scientist has a different approach to feature engineering. So, when you read about this on the internet or watch videos on YouTube, you would see that different people are teaching different things. It's because"
+    },
+    {
+      "start": 160.78,
+      "end": 187.33,
+      "text": "There is not a single generalized thing in this. So, this is a grey area of machine learning. But trust me, it is extremely important. In fact, in feature engineering, it is said that if you create very good features for a bad algorithm, Features means columns. And if you create bad features for a very powerful algorithm, then the bad algorithm will perform better in comparison to the good algorithm."
+    },
+    {
+      "start": 187.33,
+      "end": 211.87,
+      "text": "It is that important. And that is why we are going to spend 10-15 videos on this topic. So I hope you understood what is feature engineering. If you look at the whole pipeline of machine learning, we have discussed this many times, we were calling it machine learning life cycle. As soon as you get the data, after initial pre-processing,"
+    },
+    {
+      "start": 211.87,
+      "end": 238.26,
+      "text": "feature engineering work. So what is written here is feature extraction and engineering and feature scaling and selection. These two are actually a group and you can call it feature engineering. And then you go ahead from here and model your data. As in, you give the data in an algorithm and do the work ahead. So this step is extremely important. Now here in feature engineering, there are more sub steps and types."
+    },
+    {
+      "start": 238.26,
+      "end": 268.02,
+      "text": "We will first discuss those types. So I have made a flowchart. You will understand a good picture from that flowchart. Because honestly, when I was studying feature engineering for the first time, I was not able to make a clear picture in my mind that what all things come under feature engineering. So if you want to classify broadly that what all things come under feature engineering, then these four things come. The first thing that comes in feature engineering is called feature transformation."
+    },
+    {
+      "start": 268.02,
+      "end": 293.44,
+      "text": "You have a feature, i.e. a column, an input column and you are transforming it in some other form so that it performs better while training. When you give that data to the algorithm, that column, there are better results. So feature transformation is the first step in feature engineering. Now there are other things in it."
+    },
+    {
+      "start": 293.44,
+      "end": 321.9,
+      "text": "like missing value imputation, handling categorical features, outlier detection, feature scaling. We will discuss all of these in detail in a while. Meanwhile, moving on to the second sub-step, this is feature construction. So sometimes, there are no features available directly in your data. You create them manually because you think that if these features are there, then better results will come. I will give you an example of this in a while."
+    },
+    {
+      "start": 321.9,
+      "end": 349.92,
+      "text": "After that comes feature selection, which means you are not giving all the columns, all the features to the algorithm, you are removing something which is not that important. This is called feature selection. And the last one is feature extraction. Extracting completely new features from a given feature programmatically, not manually, programmatically by using some algorithms. We will do a discussion on this as well. Now what we do is, one by one,"
+    },
+    {
+      "start": 349.92,
+      "end": 378.66,
+      "text": "Let's try to understand this chart properly. Because what is there in this chart are the topics of our next videos. So let's start with the first thing, feature transformation. As I told you, you have a column. It is in a form. But you think that form will not give the best performance in the algorithm. So you are making changes in it. Now the nature of those changes is very different. I will tell you 3-4 things."
+    },
+    {
+      "start": 378.66,
+      "end": 393.81,
+      "text": "The first one is missing values. So if you ever work with real world data, you will realize that there are some missing values in your data. Now there can be any reason for that."
+    },
+    {
+      "start": 393.81,
+      "end": 419.42,
+      "text": "the users you were collecting from did not specify you or there was a mistake in the data collection process. There can be any reason for the values to be missing. But this is a big problem. Why is it a big problem? Because your main library scikit-learn does not accept missing values while training the model. So what you have to do is before training the model you have to either remove those missing values"
+    },
+    {
+      "start": 419.42,
+      "end": 446.86,
+      "text": "or you have to fill those missing values. So this becomes a very important step. In fact, the first step of this entire feature engineering pipeline starts from here. First of all, you fill the missing values. There are different ways to fill the missing values. Sometimes you remove the missing values. Because there are very few missing values, so you remove them. There is no difference in removing so little data."
+    },
+    {
+      "start": 446.86,
+      "end": 471.76,
+      "text": "Sometimes a lot of value is missing, so you say that it has to be filled. There are different ways to fill it. Either you can replace it with mean, or you can replace it with median. If it is categorical data, then you can replace it with most frequent category. And apart from this, there are many other techniques to fill missing data. This is called imputation. We will cover this in 3-4 videos."
+    },
+    {
+      "start": 471.76,
+      "end": 496.77,
+      "text": "not 3-4 videos, but minimum 2 videos, we will do proper discussion we will study about every technique, which technique is useful, which is not useful, we will study all this but this is a very important aspect of feature engineering so this is the first thing second type of feature transformation is handling categorical values"
+    },
+    {
+      "start": 496.77,
+      "end": 526.4,
+      "text": "So if you look at the screen here, you have a dataset in which there is a column called animal and the values inside it are categorical values like dog, cat, sheep, horse, lion. Now the problem with this kind of data is that again your library, scikit-learn, works only on numerical values and what you have to do is convert it into numerical values. So now you had data in one form"
+    },
+    {
+      "start": 526.4,
+      "end": 552.74,
+      "text": "but it is not acceptable. So you are transforming it into a different form. And what is that different form? If you look at the right side, what I did is I made 5 new columns and like my first row had value dog, so I made 1 in the dog column and made 0 in the rest of the columns. Now this entire encoding 1, 0, 0, 0, 0, this actually represents a dog."
+    },
+    {
+      "start": 552.74,
+      "end": 575.82,
+      "text": "By the way, this technique is called one-hot encoding. We will discuss this in detail in a future video. Here, we have converted a string variable into a numerical variable. There are many more techniques like this. Sometimes, you convert numerical values into categorical values like age. Age is a numerical value, right?"
+    },
+    {
+      "start": 575.82,
+      "end": 605.18,
+      "text": "But what you are doing is that you need ranges of age 0 to 15 means child, 15 to 30 means teenage, 30 to 45 means adult. In this way, you have to create groups. So this is called binning. So this is also a way to transform the features. So there are many such transformations. The next very important transformation is outlier detection. So outlier, you might know by now. Sharmaji's son is a guy who is very different from the rest."
+    },
+    {
+      "start": 605.18,
+      "end": 634.7,
+      "text": "The numbers of the entire class are 50, and the numbers of this guy are 98, 99. So this type of data, outliers, is very risky, very dangerous. I can show you an example of that. If you notice here, we have this data, pink colored dots. And what I did was, I fit a linear regression line here. Linear regression draws such a line, which is the closest to all the points. Now since here, if you notice, at this place, since we have"
+    },
+    {
+      "start": 634.7,
+      "end": 663.17,
+      "text": "points, which were actually outliers, this line, considering these points, had to be drawn in this way. But if you, obviously this is wrong, obviously this should not happen. Now if you remove these outliers, then now my line will focus only on this, which is the pattern of my actual data, and will draw a different line. So there are certain algorithms, which have a lot of impact if there are outliers in the data."
+    },
+    {
+      "start": 663.17,
+      "end": 692.11,
+      "text": "So if you are working with such algorithms, then it is your duty, it's your responsibility that you remove outliers before giving data to the algorithm. Now removing outliers is before detecting outliers. And it has many principles, many methods. And we will talk about outlier detection in detail in one or two videos. So this is the third feature transformation technique. The fourth one is feature scaling."
+    },
+    {
+      "start": 692.18,
+      "end": 719.79,
+      "text": "So what is feature scaling? When you do all the feature transformation, you are giving data to ML model for training. But sometimes the scale of input columns and features are very different. Like you have 2 input columns, actually you have 3 input columns. But if you focus on age and salary, then age is in the range of 100s, actually in the range of 10s."
+    },
+    {
+      "start": 719.79,
+      "end": 749.33,
+      "text": "and the salary is in the range of 1000s. So if you are working on an algorithm which works on the process of finding the Euclidean distance between two points like KNN, K nearest neighbor. So what will happen is that every point will have an age and a salary. Right, every point will have an age and a salary. Now when you calculate the distance between them,"
+    },
+    {
+      "start": 749.33,
+      "end": 773.34,
+      "text": "so since there is a big difference in scale between these two, so when you put root over of x2 minus x1 whole square plus y2 minus y1 whole square, so this term will dominate a lot, salary term will dominate a lot and your age will not be able to monitor and control the behavior of your ML model"
+    },
+    {
+      "start": 773.34,
+      "end": 801.12,
+      "text": "So this is also not a good thing. So what is done is that before giving data to an algorithm, you scale the features. Scaling the features means you bring the features in a given range. Generally, that range is minus 1 to 1. There are different techniques like min-max scaling, standardization, normalization, mean absolute scaling. We are going to talk about all these techniques in detail in a future video. So this is our topic for today."
+    },
+    {
+      "start": 801.12,
+      "end": 827.04,
+      "text": "feature transformation stage. Till now what we have talked about is that you have data in one form and you are converting it to another form. There are many more techniques in this. Log transform, Box-Cox transform, there are many techniques guys. And we will try to cover each one of them. I will do a detailed discussion here. I will spend around 10-15 videos."
+    },
+    {
+      "start": 827.04,
+      "end": 854.42,
+      "text": "So your feature engineering will be great. That is my guarantee. So you don't have to worry about that. Now let's move on to this second thing. What is feature construction? So I can give you a good example of feature construction by using the Titanic data set. So in the Titanic data set, if you have noticed, there were two columns. One was sibling spouse and one was parent child. By the way, what do you do in feature construction?"
+    },
+    {
+      "start": 854.42,
+      "end": 877.36,
+      "text": "you create a completely new column, now how do you create it? It depends on your domain knowledge, means how much you know about the dataset or it depends on your intuition or it depends on your experience it is a very artistic thing, means someone else will do it in a different way, you will do it in a different way, it doesn't have a set method"
+    },
+    {
+      "start": 877.36,
+      "end": 907.31,
+      "text": "There are methods as well, but generally it is an intuition based thing. So if you see here, the sibling spouse tells you how many siblings or spouses you are traveling with. And the parent child tells you how many parents and children you are traveling with. So what you can do here, or what an experienced data scientist can do, he will say that these two are family. After all, they are family. So what I can do is, I can actually add them up."
+    },
+    {
+      "start": 907.5,
+      "end": 936.64,
+      "text": "I can actually add them up and I can create a new column by the name of family."
+    },
+    {
+      "start": 936.64,
+      "end": 964.38,
+      "text": "then you will write alone, the person is traveling alone. If it is 4 from 0, then you will write that he is traveling with a small family. And if it is more than 4, then you will say that he is traveling in a large family. So what happened, here the two columns in which my knowledge was divided, I made a new important column by grouping it."
+    },
+    {
+      "start": 964.38,
+      "end": 978.69,
+      "text": "So there are a lot of examples like this, and it clicks in your mind when you work with data and read a lot about it, then you get the idea that you should do something like this. Now, this data to data varies."
+    },
+    {
+      "start": 978.69,
+      "end": 1007.34,
+      "text": "Domain to domain varies, so you learn this with experience. But this feature construction thing is extremely important. There are different techniques here. Feature splitting is a technique, grouping is a technique, and the rest you do with your gut feel, with your intuition. So this was feature construction. Now next is feature selection. Feature selection as you can understand from the name, that you have a lot of features, input columns."
+    },
+    {
+      "start": 1007.34,
+      "end": 1036.59,
+      "text": "and you are selecting some of the input columns. Now, I can give you a very good example of this. This is a very good example of MNIST dataset. So, MNIST dataset is a very famous dataset in machine learning, especially in deep learning. When you read convolutional neural networks, you will work a lot on this dataset. So, what is in this dataset? There is a photograph of such images, handwritten digits. And we have some 50,000 such images."
+    },
+    {
+      "start": 1037.68,
+      "end": 1065.66,
+      "text": "Okay, now this image is very low resolution image means only 28 by 28 is its resolution. It means how many pixels are there in this image? Width wise 28, height wise also 28. So if you see here, then in this image there are 28 multiplied by 28 that is 784 pixels and most of the pixels are white."
+    },
+    {
+      "start": 1065.66,
+      "end": 1092.88,
+      "text": "as you can see, and some of the pixels in the middle are black or grey, and you can see the digits from this. Now what they have done with this image, they have converted it into a tabular data. So you can see, the total pixel 1 value, pixel 2 value, this was pixel 1, this is pixel 2, pixel 3, pixel 4, this is pixel 28, this is 29, this is 56, in this way,"
+    },
+    {
+      "start": 1092.88,
+      "end": 1123.18,
+      "text": "It is divided in grid, so the value of this pixel is here. Similarly, the value of the last pixel will be at the end, in pixel no. 784. So what they did is, they broke every row like this, this is the first row. Then they picked up the second row and put it here. Then they took out the third row and put it here. And in this way, they converted an image into tabular data. Here, every row is basically one image."
+    },
+    {
+      "start": 1123.18,
+      "end": 1153.87,
+      "text": "Now, this means that in this dataset there are 784 features. Each pixel is a feature. Think about it, this is such a big dimension. This is a 784 dimensional problem. So obviously when you run a machine learning algorithm on this, it will take a lot of time. Because you are solving a 784 dimensional problem. But what if I don't consider all the pixels?"
+    },
+    {
+      "start": 1153.87,
+      "end": 1183.78,
+      "text": "I only consider those pixels which are really important. And which are those pixels? This center region. This region. Because whenever there is a digit, it will be in this region. This much region, these many pixels are actually not of much use to me. So what happens in feature selection is that you extract the most important features from your given features. Extracting means removing and the rest of the not so important features, you remove them."
+    },
+    {
+      "start": 1183.78,
+      "end": 1213.71,
+      "text": "This improves the performance and speed of your ML model as you start working in smaller dimensions. This is also a very important technique. We will spend 2-3 videos on this. There are many techniques like backward selection, forward elimination etc. We will go through them one by one."
+    },
+    {
+      "start": 1213.71,
+      "end": 1238.11,
+      "text": "is the last thing. And what happens in this is that you create completely new features from your given columns, given features. And this whole thing happens programmatically. This is not feature construction by the way. This is not feature construction. If you notice here, let me give you a non-mathematical example."
+    },
+    {
+      "start": 1238.11,
+      "end": 1270.18,
+      "text": "and then I will give you a mathematical example so that you can understand the core idea of feature extraction so let's say you have real estate data, houses data and you have this data number of rooms, number of washrooms and then price now if someone tells you that you have to remove a column then which one will you remove?"
+    },
+    {
+      "start": 1270.18,
+      "end": 1300.94,
+      "text": "Actually, none of these columns can be removed quickly because to govern the price of a house, how many rooms are there and how many washrooms are there, both of these are very important inputs. Think about it. Both of these are important inputs. So if I go to a real estate agent and I say that boss, I have to remove one of these two columns. I have to keep only one column. So tell me which thing should I remove and which thing should I keep? So he would say that if you remove two columns,"
+    },
+    {
+      "start": 1300.94,
+      "end": 1330.26,
+      "text": "Why are you taking? Take only one column. Rather than taking rooms and washrooms, just take area in square feet. Because at the end, rooms and washrooms together are increasing the square feet area of your flat. So rather than going for two features, just go for one feature and that is your square feet area. Your problem is also solved. And you have also been able to get the price out of it. So this is an example of feature extraction. If you look here,"
+    },
+    {
+      "start": 1330.26,
+      "end": 1358.85,
+      "text": "If you are told that this is my x and y axis. This is my x and y axis. Basically, I have two columns, two input columns x and y. From this I have to remove one column. I have to remove any one column. So whom should I remove? I am not able to understand. So what I can do is, I can go to, I can actually create a new sort of axis. I can create a new axis like this. And then I"
+    },
+    {
+      "start": 1358.85,
+      "end": 1388.48,
+      "text": "I will remove the data from that axis where my variance is reducing. Actually, if you ignore this part, if you ignore these dots, focus only on these dots. So now what you will do is, you will keep this new x dash and remove this y dash. So in a way what you do is, like I am giving an example of PCA, this is a very famous feature extraction technique."
+    },
+    {
+      "start": 1388.48,
+      "end": 1417.97,
+      "text": "What it does is, by rotating your given axis or features in a high dimensional space, it creates a completely new set of input features. And then you can use them. You can use the most useful ones or you can remove the less useful ones. This thing is called Feature Extraction. Now, if you find Feature Extraction confusing or difficult at this point, it's okay. We will discuss this in detail. The whole idea is,"
+    },
+    {
+      "start": 1417.97,
+      "end": 1446.66,
+      "text": "that instead of the input features that you have, you create completely new features and then let's say if you had 5 features and you created new 5 features, you use 2 of the most useful features out of those 5 and remove 3. So in a way, you are reducing the features and not using the old features. This is how it works. And the most important algorithm in this is PCA."
+    },
+    {
+      "start": 1446.66,
+      "end": 1475.33,
+      "text": "and LDA, Linear Discriminant Analysis, T-SNAE, we will study all these in detail but at this point, I just gave you a rough idea that you use feature extraction especially when you are dealing with high dimensional data as I told you a while ago this MNIST data set so guys, this is the chart and this is what we are going to do for the next probably 10-15 days"
+    },
+    {
+      "start": 1475.33,
+      "end": 1490.96,
+      "text": "I am going to focus a lot on this. After doing this, we will move to algorithms. So yeah, that's it. That's it for the video. I hope you liked it. And yeah, that's it. Thanks for watching. Bye."
+    }
+  ]
+}

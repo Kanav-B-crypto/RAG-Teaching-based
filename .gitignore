@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+videos/
+audios/
+vectordb/
+eval/last_results.json
+*.mp3
+*.mp4
+*.mkv
+*.webm
+.streamlit/secrets.toml
+Thumbs.db
+.DS_Store

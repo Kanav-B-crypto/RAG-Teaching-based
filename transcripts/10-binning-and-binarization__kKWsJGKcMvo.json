@@ -1,0 +1,408 @@
+{
+  "number": 10,
+  "title": "binning and binarization",
+  "video_id": "kKWsJGKcMvo",
+  "duration": 2304.2260625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.62,
+      "text": "Hello guys, welcome to my YouTube channel. We are doing feature engineering and today we will start a new thing in feature engineering. It's called encoding numerical data or encoding numerical features. So let's start the topic. So guys, a few days ago we learned how to encode a given categorical variable. Today we are looking at another variation of that, how to encode numerical data. Meaning, if you have a data, let's say age."
+    },
+    {
+      "start": 30.58,
+      "end": 57.98,
+      "text": "and there are different values in age 27, 28, 39 and so on so how can you convert this into categorical data that is what we are going to study now you might think that numerical data is good then why to convert numerical data into categorical data so honestly it depends sometimes you need numerical data"
+    },
+    {
+      "start": 57.98,
+      "end": 88.27,
+      "text": "better representation will be when the data is categorical. I can give you one example. Few days back I was working on a small machine learning problem and there was a google play store from where you download apps. Its data set was there. Now there was a column called number of downloads. Now number of downloads column had weird values."
+    },
+    {
+      "start": 88.27,
+      "end": 115.5,
+      "text": "less famous apps had this kind of value 23 which were very big famous apps had very big value something like this okay very big okay then there was a small value right so this numerical representation will not help you much because if you plot it then this curve will be like this means of many apps"
+    },
+    {
+      "start": 115.5,
+      "end": 143.62,
+      "text": "download is very less and some apps download a lot. So what I did here is that I converted this numerical data into categories by creating bins. Means 100 plus downloads 1000 plus downloads 1 million plus downloads 10k plus downloads 1 billion downloads. So now suddenly as soon as I did this"
+    },
+    {
+      "start": 143.62,
+      "end": 172.58,
+      "text": "After that, my whole problem got simplified and results also got better So I am telling you that it is very problem specific that you may have to convert your numerical data to categorical data So in today's video, we are going to see that only There are two famous techniques to convert numerical to categorical The first technique is called discretization"
+    },
+    {
+      "start": 172.58,
+      "end": 204.35,
+      "text": "Discretization Discretization Binning"
+    },
+    {
+      "start": 204.35,
+      "end": 230.27,
+      "text": "and then I will give you some idea about binarization and that's it. If you learn these two techniques then you will never have any problem in converting your numerical data into categorical. So let's first focus on discretization or we can call it binning. So let me bring it down because it is not visible. So yeah, if you want to define discretization or binning then it is written here."
+    },
+    {
+      "start": 230.27,
+      "end": 258.62,
+      "text": "It is a process of transforming continuous variables into discrete variables by creating a set of contiguous intervals that span the range of the variable's value. Discretization is also called binning where bin is an alternative name for interval."
+    },
+    {
+      "start": 258.62,
+      "end": 286.91,
+      "text": "57, 81, 100, right? Now you said that I want to convert this into discrete. So what you will do is you will make intervals in this. 0 to 10 is one interval which you can call bin. 10 to 20 is another one. Just like how histogram works. 20 to 30 and so on. So now you will just check how many values are there between 0 to 10. 5. How many are there between 10 to 20? 6. How many are there between 20 to 30? 10."
+    },
+    {
+      "start": 286.91,
+      "end": 312.45,
+      "text": "and the graph of your age, the pdf, if the histogram used to look like this so basically you are making the histogram in a given range 0 to 10, 10 to 20 and so on so this is what discretization is, roughly speaking this is it, nothing more than this so I hope you understood discretization"
+    },
+    {
+      "start": 312.45,
+      "end": 342.05,
+      "text": "What is the benefit of using discretization and binning? There are two benefits. First is that you are able to handle outliers a little better. How? Now suppose there is a person at the very end, whose age is very high. So obviously he is an outlier. But when you make bins, suppose this was your last bin. So you are considering this value and this value to be equal to this bin."
+    },
+    {
+      "start": 342.05,
+      "end": 356.66,
+      "text": "so your outlier is now similar to this guy, which was in the beginning of the bin, so you are able to handle outliers, this is the first reason, second reason is to improve the value spread,"
+    },
+    {
+      "start": 356.66,
+      "end": 385.42,
+      "text": "If there is a lot of data in the middle, then you can spread it. I will tell you, we will study three techniques in this. You will be able to do this by using one of the techniques. You will be able to improve the value spread. You will be able to spread the data a little uniformly. This is what we have to do. Now, let's quickly discuss what are the types of discretization. So, it is divided into three categories. Discretization or Binning. I will write one by one."
+    },
+    {
+      "start": 385.42,
+      "end": 420.5,
+      "text": "1st class of binning is unsupervised binning 2nd class is supervised binning 3rd class is custom binning now in unsupervised you have 3 techniques 1st is equal width binning also known as uniform binning"
+    },
+    {
+      "start": 420.5,
+      "end": 455.78,
+      "text": "2. Equal Frequency Binning 3. K Means Binning 4. Decision Tree Binning"
+    },
+    {
+      "start": 455.78,
+      "end": 483.2,
+      "text": "We will study Equal Width Binning, Equal Frequency, K-Means and Custom Binning I am not focusing on this because you need to have a decision tree to study this I will make a video on this later. Mostly when you do binning, you use one of these 4 techniques. This is a bit rare. That's why I am not covering it in this video. You can study it yourself. You will get a lot of resources about them. So now, let's focus on the first one."
+    },
+    {
+      "start": 483.2,
+      "end": 514.13,
+      "text": "Let's focus on the first one, that is equal width or uniform binning. Now what is funda here? Funda is very simple. The definition of binning that you have read till now, you do exactly the same here. Assume that you have age data. There are different numbers. So what you will do is, first of all you will tell, you have to tell yourself that how many bins you need. Let's say you said you need 10 bins."
+    },
+    {
+      "start": 514.26,
+      "end": 544.78,
+      "text": "These bins you have to decide. You said you want 10 bins. So now a formula is required. The formula is max minus min divided by number of bins. Now suppose your max value is 100 and your min value is 0. Let's say. And your number of bins is 10. So what will happen is that your intervals will be 100"
+    },
+    {
+      "start": 544.78,
+      "end": 575.78,
+      "text": "Minus 0 divided by 10 means 10 Now your intervals will be like this 0 to 10 This is your first interval or first bin After that second one will be 10 to 20 After that 20 to 30 and so on These are your bins and how many bins are there in total? 10 bins are there. Now what you have to do is pick up every value"
+    },
+    {
+      "start": 575.78,
+      "end": 593.78,
+      "text": "and you have to question in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin it will come, here it is 1, in which bin"
+    },
+    {
+      "start": 593.78,
+      "end": 624.18,
+      "text": "you can write the frequency between 0-10, 10-20, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-30, 20-"
+    },
+    {
+      "start": 624.18,
+      "end": 653.2,
+      "text": "this bin, this interval, in all the intervals you have kept the same width of 10 so that is why this is called equal width binning or it is also called uniform here I have shown, I have written a code like age is 43 so it came in the 5th bin like this is 1st bin, 2nd bin, 3rd bin, 4th and 5th bin and this is its range"
+    },
+    {
+      "start": 653.2,
+      "end": 683.38,
+      "text": "from 40 to 48, 44 came in that, 15 came in 1st one and this is its range 30th came in 3rd one and this is its range I hope you are understanding this, its a very simple concept just like we make histograms, you are doing the same thing now in this type of binning, your first benefit is that outliers get handled a little bit last data comes in the last bin, so it gets treated like everyone else"
+    },
+    {
+      "start": 683.38,
+      "end": 710.61,
+      "text": "Here your spread of data doesn't change. For example, your spread was this. So when you make a histogram, it looks exactly like this. So there is no change in spread. No change in spread of the data. There is no difference in the way the data is spread. So to handle outliers, you can use this binning technique. So that's all we had to study here. This is uniform binning."
+    },
+    {
+      "start": 710.61,
+      "end": 737.33,
+      "text": "So the second technique is called equal frequency or it is called quantile binning. So it is very simple actually. What you do here is that you have to tell again that how many bins you need. Like you said again, I need 10 bins. Now what you do here is that the number of intervals or bins you need, you work on the same quantiles. I hope you know quantiles."
+    },
+    {
+      "start": 737.33,
+      "end": 767.87,
+      "text": "It basically means that if you want 10 intervals on this data, then each interval will contain 10% of the total observation. It's simple. It means that you will start from 0 and go to that age where your 10th percentile value is. Assume that value is 16. It means that between 0 to 16, 10% of the population resides."
+    },
+    {
+      "start": 767.87,
+      "end": 796.14,
+      "text": "10% of people's age is between 0 to 16. Then you will go from 16 to that age where you will get 20th percentile. Let's say you got it at 20. Between 0 to 20, 20% of the population lies. Let's see one more. Then you will go from 20 to that number where your 30th percentile will be. Like in this case it is 22."
+    },
+    {
+      "start": 796.14,
+      "end": 822.66,
+      "text": "So this means that from 0 to 22, 30% of your population lives and so on and this way you will create 10 intervals or 10 quantiles Now the difference here is that the width of each interval is not equal As you might remember, what was happening in equal width? 0 to 10, 10 to 20, 10 to 20"
+    },
+    {
+      "start": 822.66,
+      "end": 852.18,
+      "text": "30, was it 20 or 30? It was width of 10. Here it is not necessary. Here you can see width of first one is 16, width of second one is 4, width of third one is 2. But how many people are coming in it, it is almost similar. Okay. So this is called quantile binning. And honestly, this is used a little more in comparison to the previous one. There are two reasons for that. First, like the previous one, it works well on outliers. And second, it helps your spread"
+    },
+    {
+      "start": 852.18,
+      "end": 880.19,
+      "text": "makes the value spread uniform means when you see the result of this so since in every interval there are almost equal items then your histogram looks like this like this, exactly equal so this makes your value spread uniform so these are the two benefits, first outlier is handling and second is improving your value spread"
+    },
+    {
+      "start": 880.19,
+      "end": 907.7,
+      "text": "So we use this a lot. In fact, this will be the default value when we use scikit learn. Now let's move on to the third one. This is the most interesting one. This is called k-means binning. In k-means binning, you use a clustering algorithm which you will read in the future. The name of that algorithm is k-means. It's a clustering algorithm. What does it do? It makes clusters."
+    },
+    {
+      "start": 907.7,
+      "end": 938.5,
+      "text": "So let me tell you a rough estimation that if your data is something like this, then this algorithm will automatically form clusters. Now you will say that I can see it. It is visible because you are in 2D, but your data can also be in 10D. So the specialty of this algorithm is that it makes clusters in 10D, 25D and even in ND. So this same algorithm is used as a third technique for discretization."
+    },
+    {
+      "start": 938.5,
+      "end": 964.48,
+      "text": "Before discussing how it is done, you should know that it is used when your data is spread in clusters. Means some people have age till some distance, then after some distance other people have age, then after some distance other people have age. Here you can see our data is in clusters, means there is no value in this much distance, then there is no value in this much distance."
+    },
+    {
+      "start": 964.48,
+      "end": 991.62,
+      "text": "If you get this kind of data, then your k-means will work better, otherwise you can run your work with the other two. Now see, what you do here is, let's say you said that I want intervals or bins 5. So here interval is called centroid. According to the nomenclature of this algorithm, it is called centroid. So what you do is, you randomly"
+    },
+    {
+      "start": 991.62,
+      "end": 1021.2,
+      "text": "You have created 5 intervals anywhere Now what you will do is, you will make a line by bisecting each interval Like we have made here These black lines Actually, the diagram that I have taken, they have not used the bisecting technique Okay, I will tell you the second technique that they have used You got confused for no reason So what you do is, for every point"
+    },
+    {
+      "start": 1021.2,
+      "end": 1052.38,
+      "text": "distance, you calculate, like if you talk about this point, this first point, then you calculate the distance of every point with every centroid. You do this for every point. And then, the point which is near the centroid, you consider it in that cluster. Like here, the distance of all these points was nearest to this centroid."
+    },
+    {
+      "start": 1052.38,
+      "end": 1081.3,
+      "text": "That's why all these are labeled in yellow or in yellow cluster. All these are in orange cluster. All these are in black cluster. This is white and this is in golden cluster. A second technique could be that you do a bisection between two clusters. On this side of bisection, everything is in this cluster. And on this side, everything is in this cluster. But I told you the first technique. You take distance from all of them. And then you decide that at a given point, which cluster is closest."
+    },
+    {
+      "start": 1081.3,
+      "end": 1106.35,
+      "text": "which centroid is closest, whichever centroid is closest, you map it in the same cluster now assume that as soon as you did the mapping so after mapping what you do is you move this centroid what does it mean to move the centroid, see here how I moved it centroid move means that you move it from the mean of these three"
+    },
+    {
+      "start": 1106.35,
+      "end": 1136.35,
+      "text": "basically you will send the centroid to the mean of these 6 like the mean of these 6 was at this place so by taking this, there is a small shift, you will understand if you see in the last cluster, the mean value of these 3 was at this place and the centroid was here in the beginning so you shift it a little bit and bring it here this is what you do with everyone now your centroid has shifted so what you do again"
+    },
+    {
+      "start": 1136.35,
+      "end": 1164.61,
+      "text": "you repeat step 1. What do you do according to step 1? Again, for every point, for every point, with every centroid, you calculate the distance. Okay? And then you decide which cluster every point will go to. And again, all the clusters are reassigned. Again, you send the centroid to the mean. And you keep doing this until there is no difference between the last step and the current step. If you didn't understand this whole algorithm, then you"
+    },
+    {
+      "start": 1164.61,
+      "end": 1193.9,
+      "text": "Go to my channel and watch the video on k-means clustering, you will understand immediately. It's a very interesting algorithm. They have used the same algorithm for binning. And eventually when all your clusters are formed correctly, then you get the value of your centroids. And the value of the centroid is the value of your interval. That is your bin. So this is used when your data is spread in the form of clusters."
+    },
+    {
+      "start": 1193.9,
+      "end": 1224.11,
+      "text": "That's it. These are the three techniques. Now if you talk about how to implement this whole thing, then you don't have to do anything yourself. You have scikit-learn. In scikit-learn, there is a class which we call kBinsDiscretizer. You just have to call this class. Here you have to tell three parameters. First, what will be your number of bins? Second,"
+    },
+    {
+      "start": 1224.11,
+      "end": 1258.02,
+      "text": "What will be your strategy? There are 3 values in strategy. Uniform, Quantile and K-means. For all 3 techniques. And the 3rd thing is encoding. Which means when you convert, which means when you encode in a discrete variable. Then you get an output like this. Like here, you get 5 instead of 43."
+    },
+    {
+      "start": 1258.02,
+      "end": 1290.18,
+      "text": "in the interval, in the 5th bin. So you just have to tell how this encoding will be done. So here you get two options. The first option is ordinal. Means if you think there is a value in the order, in the categorical data there is an ordering. So you use ordinal otherwise you use one-hot encoding. So generally it is ordinal, one-hot encoding is very less. I will quickly"
+    },
+    {
+      "start": 1290.18,
+      "end": 1320.1,
+      "text": "Let me show you the documentation. You can see this is the documentation, number of bins, encode and strategy. These are the three values which you handle. That's it. There is nothing special here. So now what I am going to do is, I will show you a small example where we will use the Titanic dataset again. And there obviously I will take a subset of columns, not all the columns. And I will show you without binning or with binning"
+    },
+    {
+      "start": 1320.1,
+      "end": 1350.06,
+      "text": "I will show you the prediction and you will see the benefits in some places. Although this dataset is not very appropriate for winning. But let's do it. So I have already made a notebook and I am going to use it. So these are all our imports. Here PLT as in Matplotlib came. Here train test split came. Decision tree classifier came because I am going to do prediction. Accuracy score to remove. Crossval score for cross validation. This is my main class."
+    },
+    {
+      "start": 1350.06,
+      "end": 1379.55,
+      "text": "kbins discretizer which you get in preprocessing and column transform. With this I guess you must have become comfortable till now. So now what I did first, I imported train.csv and I will work only on these 3 columns age, fare, survived and I did not found error. So anyways guys, there was some path issue. I changed the name of the folder and"
+    },
+    {
+      "start": 1379.55,
+      "end": 1408.51,
+      "text": "I didn't change it here, so that's why there was an error. Anyways, ignore. The code is exactly the same. And I used these three columns. We already know that there are missing values in age. So I dropped all the missing value rows. Okay. To make the problem a little difficult on purpose. And this is the shape of my data. There are only 714 rows. There were 891. Out of that, 177 rows were deleted because there are 177 missing values in age."
+    },
+    {
+      "start": 1408.51,
+      "end": 1437.3,
+      "text": "and this is my current data frame so now what I will do is first I will show you without applying any sort of binning how is my result coming so I extracted x and y train test split I don't have to explain all this guys so I am not explaining this is my x train age and fare column after that I made an object called clf of decision free classifier trained the model"
+    },
+    {
+      "start": 1437.3,
+      "end": 1466.58,
+      "text": "I fitted it on the xtest and calculated the ypred and then got the accuracy score which is 62.9. So without applying any sort of transformation on my numerical columns I am getting an accuracy of 62%. Now I will quickly cross check using crossval score. So it is around the same. There is not much difference. Now what we are doing is"
+    },
+    {
+      "start": 1466.99,
+      "end": 1494.58,
+      "text": "we are applying discretizer. So I have made two objects, k-bin age and k-bin fare. Actually, I have kept the value of both the same. If you want, you can do it in one step. I didn't do it, I did it in two different steps. So that in future, if you want to put k-means in the first one and uniform in the second one, you can do it like this. So let's do one thing. In the beginning, we put uniform."
+    },
+    {
+      "start": 1494.83,
+      "end": 1526.37,
+      "text": "or first of all i will show you quantile quantile is our first strategy and what i am going to do is i am going to take 10 bins so i have created this object now i have made column transformer in one column transformer i have put two steps first step is first and in this i have sent kbin age and here i have given index of my column and in x train"
+    },
+    {
+      "start": 1526.37,
+      "end": 1555.66,
+      "text": "Age is my first column, so its index will be 0. And similarly, I made a second name step in which I sent kbin fare and put 1 here. So this is my column transformer. And in this step, I transformed x-train and then transformed x-test and put it in these two variables. Now what you can do in this step, you can see a little bit. If you write trf.namedTransformer, then you will get both your transformers, first and second."
+    },
+    {
+      "start": 1555.66,
+      "end": 1586.53,
+      "text": "Now let's say I want to see what's going on in the first one. So I wrote first. Here it is. And if I hit dot here and if you see here then we have an attribute n underscore bins. You can run this and see n underscore bins underscore and see 10 bins have been created. Similarly, if I would have checked in the second step instead of first then"
+    },
+    {
+      "start": 1586.53,
+      "end": 1616.99,
+      "text": "10 values have been created. If you want, you can also see what are the bin edges. Basically, what is the range in which the bin has been created. You can also do this. All you have to do is copy this attribute and paste it here. And here is our first interval 0 to 7.75. We are talking about the fair column. And after that 7.75 to 7.89. And yes, because we have used quantile, so uniform width will not come."
+    },
+    {
+      "start": 1616.99,
+      "end": 1646.62,
+      "text": "and 7.89 to 9.225, if you write first here then it will come on the age column and see 0.42 to 14, this is our first quantile range where 10% values are lying between 0.42 to 19, 20% values are lying so you can run this and now what I did, I formed a data frame, you can understand this code later, it is not a special code, its output is worth seeing"
+    },
+    {
+      "start": 1646.62,
+      "end": 1676.42,
+      "text": "This is the output guys. I have shown you the cutout of this in the beginning of the video. Age initially looked like this, now after transforming it looks like this. Similarly, fare looked like this, now after transforming it looks like this. It got converted into a discrete variable. And if you talk about the age label, 9 is coming in this range. 8 is also coming in this range. This is weird. Why is it coming in this range? I don't know. 4 is coming in this range."
+    },
+    {
+      "start": 1676.42,
+      "end": 1706.06,
+      "text": "2 is coming in this range. Okay, we will have to see what happened here. But yeah, I might have written something wrong in the code, I will see that. But yeah, you can visualize this that what is your range. I have made this data frame so that you can see it later on GitHub. Now what I am doing, since my columns have been transformed, I am putting decision tree again. This time on transformed data. I am predicting again on X test transformed."
+    },
+    {
+      "start": 1706.06,
+      "end": 1741.95,
+      "text": "and again I will get the accuracy score and there is not much improvement actually what we can do is what we can do is that if we increase these values and let's see what happens now see here it increased a bit, it went around 63 at 15 so that's why I am telling you that you will have to check those parameters a bit you will not be able to understand this from the beginning that how much will be the correct result it can be understood a bit if you plot the data and see, we didn't do that"
+    },
+    {
+      "start": 1741.95,
+      "end": 1771.02,
+      "text": "and if you take out the crossval score, then the crossval score is the same. But yeah, you try and see. What I have done is I have made a function for you guys, called discretize. In this, you have to tell only two things, number of bins and strategy. What will it do by flipping this? It will calculate the accuracy for you and it will also plot the graphs for you. So let me show you one thing. I am running this code once. And here in discretize, I sent a quantile first."
+    },
+    {
+      "start": 1771.02,
+      "end": 1798.59,
+      "text": "and see guys, we are getting around 63% accuracy on quantile and see this is our age column this is our age distribution before any transformation and now see after the quantile binning transformation you can see your spread has become uniform as your quantile binning does similarly if you talk about fair then fair was very right skewed"
+    },
+    {
+      "start": 1798.59,
+      "end": 1832.58,
+      "text": "but you can see it has become quite uniform. Now I will quickly show you the uniform one with 10, the first one. Equal width. Here you can see, there won't be much change in the distribution. It will look exactly the same. See. It is looking almost the same. The fair one is also looking almost the same. If you see, let's say, the K-means one. K-means. So, it will still be almost the same."
+    },
+    {
+      "start": 1832.58,
+      "end": 1861.38,
+      "text": "more or less. Just make the clusters or intervals less. So what you can do is just take a different dataset and apply this on it. I have made this dataset to create an example. But if you apply on a proper dataset, there is a great chance that you will see something good. So yeah, that's it. That's it for binning, discretization. One last thing."
+    },
+    {
+      "start": 1861.38,
+      "end": 1890.83,
+      "text": "What is custom or domain based binning? So till now we were using one of the three, equal width, equal frequency or k-means. Sometimes what you will do is you will have knowledge of data or you will have knowledge of business. So you can also do binning according to you. Like suppose you do a binning from 0 to 18 years. This is your one interval in which you call it kids. From 18 to 55 or 60."
+    },
+    {
+      "start": 1890.83,
+      "end": 1920.32,
+      "text": "you would have made another category and whatever is beyond 60, you would have made it a last category. So what you have made, you have made it according to your knowledge. You know that 18 means adult and above 60 is your retirement age, old people are there. So this is your domain knowledge. So what do you do sometimes, you use this rather than using a custom, sorry, those three strategies of scikit-learn, you use your own knowledge to create these bins."
+    },
+    {
+      "start": 1920.32,
+      "end": 1950.74,
+      "text": "So sometimes this also comes in handy. Unfortunately, you can't do this through scikit-learn. You don't get this option. For this, you have to write your own logic in pandas. So, cannot do it using scikit-learn. So, custom domain based binning is to create bins according to your knowledge. So, there is nothing special to teach in this. So, this was about discretization. We have done a lot of discussion on this. Now, let's talk about binarization."
+    },
+    {
+      "start": 1950.74,
+      "end": 1980.98,
+      "text": "Binarization is a special case of discretization. In discretization, you convert a continuous value into discrete. In binarization, you convert a continuous value into binary. 0 or 1. For example, you have annual income."
+    },
+    {
+      "start": 1980.98,
+      "end": 2007.76,
+      "text": "If your annual income is less than 6 lakhs, then you are not in taxable zone. If it is more than 6 lakhs, then you are in taxable zone. Here you have converted your income in this binary variable taxable or not. This is called binarization. Sometimes this is useful in specific cases. For example, image processing."
+    },
+    {
+      "start": 2007.79,
+      "end": 2032.93,
+      "text": "So in image processing, you have pixels whose value is 0 to 255. Color images. Now if you want to convert it to black and white, then you keep a threshold value of 127.5. Below this, if there is a pixel value, then you make it black. And above this, you make it white. So the colored image that you had, what is it now?"
+    },
+    {
+      "start": 2032.93,
+      "end": 2060.08,
+      "text": "that black and white image is made. So this is a very niche kind of technique, it is useful in very specific places. For force, I have to show you a code, I have made it now. Here in scikit-learn, there is a class called binarizer. You use this class. In this, you just have to give two inputs. Threshold, like in that last example, 127.5."
+    },
+    {
+      "start": 2060.08,
+      "end": 2089.66,
+      "text": "was a threshold, below that all are 0, below that all are 1 and above that all are 1 and one is copy so if you put binarizer above salary column and your copy value is true then it will make a new column and if its value is false then it will make changes in salary only these are the two parameters in this class and it is a very simple thing, I will show you one thing quickly I have prepared a code for this"
+    },
+    {
+      "start": 2089.66,
+      "end": 2119.68,
+      "text": "I have taken age, fare, sibling spouse, parent child and survived columns"
+    },
+    {
+      "start": 2119.68,
+      "end": 2149.31,
+      "text": "There is an extra column called family where there is a sum of these two. And then I didn't need sibling, spouse and parent child. So I dropped these two columns. And after doing this, now my data set looks like this. So this is my output column. The other three are my input columns. Just saying, I am not going to do anything on age and fare. I am going to do all the work on family. So now what I have to do, first of all, I took out x and y. After that, I also split the train test."
+    },
+    {
+      "start": 2149.31,
+      "end": 2176.62,
+      "text": "and this is my x train, I hope you are able to understand everything till here now here when I did without binarization, I used these 3 columns as it is I put decision tree, so my accuracy that was coming out to be 62.9% I don't know why this number is coming again and again and cross validation score is also around 64 now how did I put the concept of binarizer, I said that I have to find out that a passenger"
+    },
+    {
+      "start": 2176.62,
+      "end": 2206.61,
+      "text": "Akele travel kar raha hai ya nahi? koi bhi passenger akele travel kar raha hai ki nahi? toh agar family ka value zero hai toh iska matlab banda akele travel kar raha hai agar family ka value zero se zyada hai matlab uske saath koi travel kar raha hai toh mera jo yeh family column hai isko mai transform kar raha hai into a new column travelling alone so zero matlab nahi kar raha hai haan kar raha hai one ka matlab nahi kar raha hai so ab bas kya kar raha hai hume"
+    },
+    {
+      "start": 2206.77,
+      "end": 2235.66,
+      "text": "We just have to do one thing. I have made a transformer. Binarizer. Here, let me show you this class. This is the class. Threshold is already 0. So I don't need to change anything. Copy was true. So I made copy false. Because I want changes in the existing column. I want changes in the family column. So this is my whole setup. I passed through the rest of the columns. And transformed it."
+    },
+    {
+      "start": 2236.05,
+      "end": 2265.33,
+      "text": "and after transforming, the first one is 1, which means the first passenger is travelling with someone, he is not alone and the 4th passenger is travelling alone. So I converted it to binary and again applied decision tree and all, so actually it is coming around 63, there is no significant improvement."
+    },
+    {
+      "start": 2265.81,
+      "end": 2294.14,
+      "text": "I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know what I did last time, but I don't know"
+    },
+    {
+      "start": 2294.14,
+      "end": 2304.11,
+      "text": "and usage is very easy, you have seen it. If possible, download the codes and try it. So yeah, that's it. That's it for the video. Thanks for watching. Bye."
+    }
+  ]
+}

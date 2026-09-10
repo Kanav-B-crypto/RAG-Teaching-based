@@ -1,0 +1,173 @@
+{
+  "number": 22,
+  "title": "outlier detection using the percentile method",
+  "video_id": "bcXA4CqRXvM",
+  "duration": 982.8660625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 27.87,
+      "text": "hello guys welcome to my youtube channel we are studying outlier detection and removal and in this video we will see the last technique that is how to use percentiles to detect outliers and remove them and this technique is very simple it just requires you to know about percentiles and then you have to just decide a threshold and your work is done so let me discuss it in detail i will share my screen"
+    },
+    {
+      "start": 27.87,
+      "end": 56.9,
+      "text": "So in order to learn this technique, first you should know what percentiles are. Although I have discussed it once in the previous video. I will discuss it once again. So percentile, I guess you must be knowing that the results in CAT and other exams are in the terms of percentile. 99 percentile, 97 percentile. In simpler terms, percentile means that let's say your result in a particular exam got 99 percentile. This means that 99% of the people"
+    },
+    {
+      "start": 56.9,
+      "end": 86.26,
+      "text": "If you get 50% percentile, it means 50% people are behind you and 50% people are ahead of you. If I ask you a question, if the maximum value is 95, then what is the percentile? The answer is 100%. Because if it is maximum, then everyone else's score is less than this. So 100% people are behind this."
+    },
+    {
+      "start": 86.26,
+      "end": 116.96,
+      "text": "so this score is 100 percentile similarly if the minimum score is 10 then how much percentile is this this is 0 percentile because no one is behind this so 0 percent people are behind this similarly 50 percentile means half of the people are ahead of you and half of the people are behind you and this is called as median so you don't have to do anything in this technique you will have a data any data can be age, height, weight anything can be there"
+    },
+    {
+      "start": 116.96,
+      "end": 146.69,
+      "text": "and what you have to do is to detect whether it has outliers or not and what you do is, you simply decide that from both sides, from both sides of your distribution from both sides, you decide an amount let's say you have decided 1 percentile so it means that whatever is above 99 percentile is an outlier and 1 percentile"
+    },
+    {
+      "start": 146.69,
+      "end": 176.51,
+      "text": "Whatever is below 1 percentile, I have made a symbol of percent here. Whatever is below 1 percentile is also an outlier. Now you can change this value. You can take the threshold of 5. Whatever is above 95 percentile is an outlier. And whatever is below 5 percentile is an outlier. So it is up to you how much value you want to take. A general value that people take is 1."
+    },
+    {
+      "start": 176.51,
+      "end": 207.7,
+      "text": "99.5 and 0.5 you can remove them or you can cap them"
+    },
+    {
+      "start": 207.7,
+      "end": 237.5,
+      "text": "and in the case of capping, we will fill the value just below that. Like if you have kept a threshold of 95% and the value of 95% is actually 70 and the value just below 70 is 68. So you will replace all the values above 70 with 68 and you will do the same thing in the lower range."
+    },
+    {
+      "start": 237.5,
+      "end": 266.5,
+      "text": "Next is capping, yes we are talking about capping Capping is called vincerization in this technique He was a very old computer scientist or statistician, I don't remember He gave this technique, whenever you use percentile method to do capping, it is called vincerization When you do removal, then it is not vincerization"
+    },
+    {
+      "start": 266.5,
+      "end": 291.95,
+      "text": "But when you do capping, then it's called wincerization. So now what I will do is I will quickly show you a data set where we will apply these techniques. So I have a simple data set which I downloaded from Kaggle. This data set is on people's weights and heights. And there are three columns, gender, height, weight."
+    },
+    {
+      "start": 291.95,
+      "end": 321.68,
+      "text": "Obviously we will not work on gender, we will work on height and weight. And I worked on this a little more before this. So I am only working on height, there are no special outliers in weight. But if you want you can try, I will give you this dataset. Let's focus on the height column. So let me show you first of all that how many rows and columns are there in this dataset. I was getting to know the columns. Rows are 10,000, so I have data of 10,000 people."
+    },
+    {
+      "start": 321.68,
+      "end": 353.23,
+      "text": "and if I show you df your height and if I put describe above it so you can see that this is our height details mean height is 66 standard deviation is 3 minimum value is 54 maximum value is 78 and 75 percentile value is 69 and median value is 66"
+    },
+    {
+      "start": 353.23,
+      "end": 386.45,
+      "text": "Let's look at its distribution. So I will import Seaborn as SNS and I would write sns.distplot and here I would pass the height column. And you can see that it is normally distributed. Almost normally distributed. And I also want to look at boxplot. So I would write sns.boxplot df.height"
+    },
+    {
+      "start": 386.61,
+      "end": 415.95,
+      "text": "And you can see that according to our box plot also, there are some outliers in the data on both the sides. So now what we will do is, we will decide a value. And above and below that value, whenever there is a data set, a data point, we will remove it. So how will we decide the upper threshold and lower threshold? So I am making a variable, upper limit. This will be equal to df"
+    },
+    {
+      "start": 416.3,
+      "end": 448.11,
+      "text": "height.quantile and here I am deciding the quantile because I have already worked on it 0.99 means I am saying that above 99 percentile whatever you will get is outlier so if I show you the upper limit then it is coming out to be 74.78 similarly I will also calculate the lower limit"
+    },
+    {
+      "start": 448.24,
+      "end": 479.38,
+      "text": "and the lower limit would be 0.01"
+    },
+    {
+      "start": 479.38,
+      "end": 521.04,
+      "text": "So you can see the lowest is 58. So the data that I need is in this range. I don't need anything above this. So if I write this code, the height of tf is greater than equal to this value. In fact, there is no need to take the whole value. A lot of space will be wasted. And I will write this whole code again. And this will be less than equal to"
+    },
+    {
+      "start": 521.36,
+      "end": 552.35,
+      "text": "58.13 and let's put it in bracket and let's put a df over here we are basically filtering and you can see there are 201 rows out of 10,000 which are not fulfilling our criteria 75, 76, 56, 56 yes it's ok"
+    },
+    {
+      "start": 552.35,
+      "end": 580.0,
+      "text": "56 is not allowed because our lowest is 58. So now I just need my new data frame. Because this is that data frame which should not be there. So I will just reverse this. I will reverse this sign. That I want the values below this and above this from my given data frame. So now the shape which will come to me. That is ok. One more thing you will keep AND."
+    },
+    {
+      "start": 580.0,
+      "end": 603.07,
+      "text": "Because both the conditions should be true, it should be below 74 and above 58. So now I have 9,799 rows. So now we have done trimming. So if I write this, new df is equal to this. So this is my new data frame where I first of all detected my percentiles."
+    },
+    {
+      "start": 603.07,
+      "end": 637.18,
+      "text": "my outliers and then I removed them. This is trimming. If we want to see after doing this how is our distribution. So what we can do is first of all we can write new df.height and we can describe. So you can see the mean is still 66. What was above? It was only 66. In fact let me write it down here. df.height"
+    },
+    {
+      "start": 637.18,
+      "end": 666.83,
+      "text": "So yeah, let me zoom out a little bit. So mean is almost the same. Standard deviation has changed a little. Minimum value has increased a little. 25 percentile value is almost the same. 50 percentile value is exactly the same. 75 percentile value is also the same. Maximum value has reduced."
+    },
+    {
+      "start": 666.83,
+      "end": 700.98,
+      "text": "Okay, we got what we wanted and we do the height of new df and sns.diskplot and you can see there is not much variation. It has become a little thick which is fine. It is better that your distribution has become a little thick and if we talk about boxplot"
+    },
+    {
+      "start": 700.98,
+      "end": 730.1,
+      "text": "Let's see what happened according to boxplot. New df height sns.boxplot. And you can see no outliers are left. So we are on the right track. Result is correct. You can change the percentile values."
+    },
+    {
+      "start": 730.1,
+      "end": 760.21,
+      "text": "The higher the percentile value you are getting, the higher the value you have to take. Because the higher the value you are taking, the less data you are removing. If you take 99.5, then less data will be removed. 99.5 and 0.5. So you try and see which one you are getting the best result. But yeah, that is how you do trimming using percentile method. Now I will show you how to do capping. And we also call the method of capping as wincerization."
+    },
+    {
+      "start": 760.66,
+      "end": 790.74,
+      "text": "So I will quickly show you VINCERIZATION. So you don't have to do anything in VINCERIZATION. You have to write NP-ROT where your condition is Df's height is greater than or equal to upper limit. Wherever your height value is more than upper limit."
+    },
+    {
+      "start": 790.9,
+      "end": 820.11,
+      "text": "you are removing it from upper limit and if it is less than upper limit then you are checking that height is less than equal to lower limit if it is less than lower limit then I am replacing it with lower limit"
+    },
+    {
+      "start": 820.11,
+      "end": 854.32,
+      "text": "and if these two criteria are not matching then I am just keeping my height as it is and the code got corrupted. The code got corrupted because we did not give np.var at all. You have to give np.var at this place as well. Like this. So I can see that I am getting these values. A lot of values came basically."
+    },
+    {
+      "start": 854.32,
+      "end": 892.13,
+      "text": "and what we have to do is we have to store it in df height and new df actually now changes are in df only so df.shape will still be the same 10,000 but if you put describe on df height so you would find that maximum value is 74 and minimum value is 58"
+    },
+    {
+      "start": 892.13,
+      "end": 925.78,
+      "text": "You have done the capping. And now let's do this once that sns.discplot df.height. So again, there are no special changes. Here it has risen a little from both the sides. The reason for this is that you have performed capping. Let's see the boxplot and we'll put df.height. And you can see again that I don't have any outliers."
+    },
+    {
+      "start": 925.78,
+      "end": 952.66,
+      "text": "So yeah, that's it. This is the technique. In some places, you can see that people use a different library for vincerization, SciPy. It has a direct function with which you can do vincerization. I generally don't prefer that because the code is very simple. So I don't take the load of bringing a separate library. I do it directly. And in a couple of places, you will also see that when vincerization happens, some people use upper limit"
+    },
+    {
+      "start": 952.66,
+      "end": 982.22,
+      "text": "we replace it with upper limit plus 1 and lower limit plus minus 1. So it's your own style. Whatever is the best result for you, this is very practical, this is very experimental. Whatever is the best result for you, try those things. So that's it. In outlier removal, we were going to study these three techniques. We have covered it. And now we are gradually moving towards feature selection. So that's it for the video guys. Thanks for watching."
+    },
+    {
+      "start": 982.22,
+      "end": 982.87,
+      "text": "Bye."
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "number": 9,
+  "title": "power transformer",
+  "video_id": "lV_Z4HbNAx0",
+  "duration": 1287.8660625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 28.99,
+      "text": "Hello guys, welcome to my YouTube channel. We started Mathematical Transformation in last video and we will continue that in this video. Today we will learn a new Scikit-learn class named Power Transformer and we will see two new Mathematical Transforms. One of them is Box-Hawks and the other is E.O. Johnson. So let's start. So guys just to summarize again, we started learning Mathematical Transformations."
+    },
+    {
+      "start": 28.99,
+      "end": 57.3,
+      "text": "and basically there are three classes in scikit-learn to support these mathematical transformations one was function transformer which we did yesterday through which we studied log transform, square transform and square root transform and today we are going to do second which we call power transformer this is also a class"
+    },
+    {
+      "start": 58.93,
+      "end": 92.02,
+      "text": "and in this we will study two different transforms. One is Box-Cox and the other is Yeo-Johnson. There is one more which I told you in the last video. This is called Quantile Transformer. But we will not discuss this because it is not that important. So today's entire focus would be on this part."
+    },
+    {
+      "start": 92.02,
+      "end": 114.4,
+      "text": "Let's start a discussion around Box-Cox transform. So first of all, its name is very nice, Box-Cox. It's actually two computer scientists. One's name was Box and the other's name was Cox, probably their surname. In fact, they collaborated because their name is very nice. Together, it sounded better. And eventually, they gave this"
+    },
+    {
+      "start": 114.4,
+      "end": 141.14,
+      "text": "transform it's a very very important transform or a transform distribution using this transform. In fact, this transform is a general transform."
+    },
+    {
+      "start": 141.14,
+      "end": 170.91,
+      "text": "log transform, square, and square root transform so what happens here is that this is the formula this is your input variable, any column and you apply these transformations on it depending on what is the value of your lambda and what is lambda basically? lambda is the power so what you do here is that you try to calculate the power that how much will the power of x be correct x square will be correct, x cube will be correct, x 1.5 will be correct"
+    },
+    {
+      "start": 170.91,
+      "end": 196.05,
+      "text": "How much power will be correct, this is what you have to find out here. So if you read here, it is written that the exponent here is a variable called lambda. That varies over the range of minus 5 to 5. Whenever you apply box-cox transform, your highest value will be 5 and lowest will be minus 5. In fact, it is very less than that. And in the process of searching, we examine all the values of lambda. So you try all the values."
+    },
+    {
+      "start": 196.05,
+      "end": 216.8,
+      "text": "1.5, 1.6, 1.7, you try all the values and finally we choose the optimal value which results in the best approximation to a normal distribution for your variable. The value for which the best normal distribution is created, you take that value of lambda."
+    },
+    {
+      "start": 216.8,
+      "end": 239.76,
+      "text": "That is how you do it. Now what is exactly internal working? This is a little difficult and is out of the scope of this video. But I can tell you that there are two techniques to get this thing out. One of them is maximum likelihood, which you will read sometime, especially when you read logistic regression. And the second is Bayesian statistics."
+    },
+    {
+      "start": 239.76,
+      "end": 269.09,
+      "text": "This is a completely different field of statistics where there are a lot of tools and formulas to solve such problems. This comes under inferential statistics. But trust me, at this point, as a machine learning engineer, as a data scientist, you should just understand what is happening rather than how it is happening. At this point, it would be sufficient. So this is Box-Cox transform. One important thing you have to remember in this is that Box-Cox transform is strictly applicable to only"
+    },
+    {
+      "start": 269.09,
+      "end": 292.8,
+      "text": "numbers that are greater than zero. Zero will not work and negative will not work at all. So these are the two restrictions of Box-Cox. And who solves these two restrictions? UO Johnson transform. And this transform, again two computer scientists came up with it. And this is a kind of variation of Box-Cox transform. And whatever the variation is,"
+    },
+    {
+      "start": 292.8,
+      "end": 320.86,
+      "text": "it only comes from the fact that it can work on negative and zero values. So if you read here, it is written here. This transformation is somewhat of an adjustment to the Box-Cox transformation by which we can apply it to negative numbers. That's it. So the concept is very simple guys. What you have to do is, you have to use the power transformer class of Scikit-Learn. In which you will get both these implementations."
+    },
+    {
+      "start": 320.86,
+      "end": 348.88,
+      "text": "and wherever you feel that you have a distribution which is not normal and you are using an algorithm which works well on normal distributed data like linear regression, logistic regression, KNN all these algorithms then what you have to do is you have to apply both these transformations because at the end you have to do parameter tuning and from that you will know whether you should apply Box-Cox or you should go with EO Johnson"
+    },
+    {
+      "start": 348.88,
+      "end": 376.99,
+      "text": "Okay, so what am I doing now? I am showing you an example. I have taken a concrete material dataset from Kaggle and on that dataset, I will again, this is basically a regression problem, I will predict the strength of the concrete and I will use linear regression as my model and I will show you that without transformation,"
+    },
+    {
+      "start": 376.99,
+      "end": 408.35,
+      "text": "Results are not coming out as good as when you use BoxCox and EOJohnson. And I will also show you the distributions. So let's start. So guys, here is the notebook. First of all, I have taken all the imports. All these are very simple imports, you already know. And I have taken this import for plotting QQplot. With which we understand that how normal is the distribution of a particular column."
+    },
+    {
+      "start": 408.35,
+      "end": 437.18,
+      "text": "So, I have run them. Other than this, I have imported train test split, crossval score, linear regression, R2 score, and here is my power transformer. You will get it in pre-processing. You have to import all these things. After that, I picked up this dataset and downloaded it or imported it. And this is my dataset, guys. This is a different type of dataset. I picked up this dataset because some columns are not normal at all."
+    },
+    {
+      "start": 437.18,
+      "end": 459.15,
+      "text": "is not normally distributed. So I will be able to show you clearly that you will need to convert it to normal distribution. So you can see this is basically a concrete related dataset. These are your input columns. Cement, blast furnace, slag, fly ash, water, super plasticizer,"
+    },
+    {
+      "start": 459.15,
+      "end": 484.18,
+      "text": "age of the concrete material and last is its strength. I don't know about units but this is the data that we have. So now I have to predict the strength of all the given data. It's a regression problem. Now I will quickly show you the shape. The shape is very simple. There are 1000 rows roughly and 9 columns."
+    },
+    {
+      "start": 484.18,
+      "end": 513.74,
+      "text": "And after that I checked whether there are missing values or not. Because there is a problem in transforming when there are missing values. Fortunately, there is no missing value here. It is a very good data set. And one more thing I tried to figure out that the values are not negative and zero. Because if it is negative and zero, then there will be no box cox. And unfortunately, there are some columns here. Like in blast furnace snag, the minimum value is zero. Fly ash, super plasticizer."
+    },
+    {
+      "start": 513.74,
+      "end": 542.34,
+      "text": "and that's it. There is no negative value anywhere, but minimum value is 0. So this problem was doing this. I have found a solution for this. I will share it with you. So first of all, I extracted x and y. This is simple. After that, I split the train test. Again, it is simple. And now what I did, without applying any transformation, I created a linear regression model and trained it on this data. And I calculated R2 score."
+    },
+    {
+      "start": 542.34,
+      "end": 563.57,
+      "text": "Calculating the R2 score, I can see the R2 score of 62. I just wanted to be sure, so I cross-validated 10 times. And after doing that, I found out that the situation is worse than that. In fact, the R is of 46. When you are taking the mean by doing it 10 times, the result is actually worse. Now what I am doing is, I am showing you"
+    },
+    {
+      "start": 563.57,
+      "end": 591.54,
+      "text": "All the columns in my input, except the strength column, how is the distribution of all the other columns? I will show its disk plot as well as its QQ plot and you will see that there is a lot of confusion here. So you can see, it is taking some time to plot. So you can see, the cement one is still fine and you can understand this from your QQ plot as well. Most of the times you are on the 45 degree line."
+    },
+    {
+      "start": 591.54,
+      "end": 620.11,
+      "text": "Blast Furnace Snag is right skewed. Fly Ash is bi-model. Water is fine. Super Plasticizer is right skewed, bi-model. Coarse Aggregate is looking good. Fine Aggregate is also looking good. The worst condition is of age. So apparently, a lot of"
+    },
+    {
+      "start": 620.11,
+      "end": 647.98,
+      "text": "Concrete materials are those whose age is less And then there are some less concrete materials Whose age is very high and you can see that in the QQ plot as well So the condition is not good for the age and 1-2 columns Because of which your result is not looking good One more thing, I have not done scaling here You should have done scaling, but now I will forcefully Because I will scale both times, without transformation and with transformation So the impact of scaling"
+    },
+    {
+      "start": 647.98,
+      "end": 677.23,
+      "text": "I haven't done it yet, you can try it if you want. Scaling will for sure improve your result. Now what I have done is, I have decided to apply box-cox transform. So it is very simple, you have to import the power transformer class. This is the class, this is the power transformer class. It is very simple, it is written here, apply a power transform feature wise to make data more Gaussian like. Gaussian means normally distributed."
+    },
+    {
+      "start": 677.23,
+      "end": 694.69,
+      "text": "Power transforms are a family of parametric monotonic transformations that are applied to make data more Gaussian like. This is useful for modeling issues related to linear regression."
+    },
+    {
+      "start": 694.69,
+      "end": 724.38,
+      "text": "or other situations where normality is desired. Currently, Power Transformer supports the Box-Cox and Geo-Johnson transform. The optimal parameter for stabilizing variance and minimizing skewness is estimated through maximum likelihood."
+    },
+    {
+      "start": 724.38,
+      "end": 749.54,
+      "text": "Boxcox requires input data to be strictly positive, neither 0 nor negative, while LJ supports both positive and negative data. By default, zero mean unit variance normalization is applied to the transformed data. This means that there is a parameter called standardized here, whose default value is true. This means that when this transformation is applied, then by default, standardization automatically happens."
+    },
+    {
+      "start": 749.54,
+      "end": 770.48,
+      "text": "So actually there is no need to scale. Internally standard scaler is being applied. So now I am doing one thing. I made power transformer. By the way, the method here is by default EO Johnson. Because I have noticed that mostly EO Johnson gives better results in comparison to power transformer."
+    },
+    {
+      "start": 770.48,
+      "end": 800.24,
+      "text": "Boxcox, and the second benefit is that it also considers negative data So that's why they have denied the default eojohn, but first I used Boxcox Now the problem with Boxcox was that I had zero data, so what I did was I added this small value in the X-Train So if I have zero anywhere, then it becomes 0.00001 So it didn't make much difference, I just used my Boxcox transform In fact, I read this trick somewhere in a blog, they said that if you have zero"
+    },
+    {
+      "start": 800.24,
+      "end": 828.35,
+      "text": "You put a small value in front of it. I did the same here. I transformed my X-Train. I transformed my X-Test. Now one more thing. What happens is that you have 8 columns here. If you notice, there are 8 columns in your input. You are transforming 8 of 8 columns. Right. Which means you calculate a lambda value for every column. Okay. Which you saw here. Here. You for every column"
+    },
+    {
+      "start": 828.35,
+      "end": 856.82,
+      "text": "for every input column you are calculating 1 lambda basically for every column you are getting 1 lambda with the power of which you are raising it and transforming it so I did the same thing that when I applied transformation here after that this pt which was my object I dotted it and fetched lambdas underscore this will give me all the lambdas of every column and"
+    },
+    {
+      "start": 856.82,
+      "end": 887.78,
+      "text": "I converted it to a data frame and you would see that for cement, it's basically 0.177. It means, if in cement, let's say, if in your cement, there is a value like this, I would show you, like in cement, let's say you have 540. So what you are actually doing is, you are raising 540 by the power of whatever is here."
+    },
+    {
+      "start": 887.78,
+      "end": 917.07,
+      "text": "0.177, this will be your transformation. Similarly, blast furnace snag, let's say it is 30, you will raise it by the power of 0.02. That is what you are doing. Internally, after calculating lambdas, transformation is applied like this. You are taking every x and raising it by the power of lambda. So that is what is happening here. So just clear this in your mind. I hope you understood. Now, now that I have"
+    },
+    {
+      "start": 917.07,
+      "end": 946.32,
+      "text": "transformed X-train and X-test, I again made an object of linear regression and I trained X-train transformed and Y-train and I made a prediction, put it in Vibrate2 and run it so my 80 came, like how much was coming up? 62 was coming up, although after cross-validation it became 46 but here instead of 62 it became 80, so you can see our R2 score improved immediately"
+    },
+    {
+      "start": 946.32,
+      "end": 976.26,
+      "text": "I didn't want to be too happy. That's why I applied crossval score again. I did it 10 times. And after doing that I came to know that it's not a matter of happiness. It's 0.66. And 0.66 is actually good. Because our crossval score was 0.46 without transformation. And now it's 0.66. So it's an improvement of 0.2. That is a very good improvement. So now I'll show you one last thing. I'll show you again."
+    },
+    {
+      "start": 976.26,
+      "end": 1012.03,
+      "text": "side by side comparison before transformation and after transformation disk plot"
+    },
+    {
+      "start": 1012.03,
+      "end": 1044.91,
+      "text": "So I will just copy it over here. What I am doing is that my x transformed is a numpy array. I am converting it into a data frame so that I can plot a graph for you. So guys, look at this. I have plotted the graphs of before and after. So on the left side, you have a graph of before transformation of every column. On the right side, you have a graph of after transformation. So in cement, you can see"
+    },
+    {
+      "start": 1044.91,
+      "end": 1074.51,
+      "text": "there is a slight transformation which is good."
+    },
+    {
+      "start": 1074.64,
+      "end": 1102.83,
+      "text": "Fine Aggregate is looking like this. Age. The biggest improvement in age is that it has taken the right skewed data, standardized it and made it normally distributed. So you can see how your transformation is being applied. Now, one last thing. What I have done is that I have used EO Johnson this time. So I have made a new object PT1 and didn't give any value in power transformer. So by default value is EO Johnson."
+    },
+    {
+      "start": 1102.83,
+      "end": 1132.48,
+      "text": "and again repeated all the work and after repeating all the work, this time my R2 score was 81 last time it was 80, this time it was 81 so I saw some improvement and here also I got all these lambdas these are all my lambdas so if you see, most of the columns' lambdas are very similar to boxcocks but there are some changes which is being done by our EO johnson and again instead of not being confident by putting crossval score"
+    },
+    {
+      "start": 1132.48,
+      "end": 1162.05,
+      "text": "you can see the actual results and that actual result was 0.66 last time and this time it is 0.68 so you can see we started with 0.46 after that by putting box-box it is 0.66 and by putting eojohnson we are able to reach 0.68 now one last thing that i have done here is that i have plotted side by side your before transformation and after eojohnson transformation"
+    },
+    {
+      "start": 1162.05,
+      "end": 1190.64,
+      "text": "And mostly you will not see any difference in the result. It will be very similar to Box-Cox. All the differences are very minute. Because there are not many negative values here. If there were negative values, then Box-Cox would not have been applied. And lastly, I made a data frame where I compared both the lambdas. So you can see in Box-Cox, I don't know, it is a little old, I will run it again."
+    },
+    {
+      "start": 1190.64,
+      "end": 1217.94,
+      "text": "I don't know, there are some slight changes in the value. But whatever it is, 0.169 is box caulk cement, it is 0.174. The more difference you are getting to see is in fly ash. You are getting to see a little difference in water. Super plasticizer is okay. This is slightly different. And there is a lot of difference in age, like there is a difference of a factor of 10."
+    },
+    {
+      "start": 1217.94,
+      "end": 1245.68,
+      "text": "That is how this thing works. All you have to do is to call this PowerTransformer class. Let me just summarize it for you. If you are using linear regression or algorithms that rely on normally distributed data, then you have to check if the columns you have are normally distributed or not. Mostly, you won't get it. If you are working on real-world data, there is a big chance that you won't get normally distributed data."
+    },
+    {
+      "start": 1245.68,
+      "end": 1274.59,
+      "text": "then what you have to do is to apply power transformer class. You can also apply function transformer but mostly I have noticed that power transformer performs better than function transformer. It performs better than log transform, square root. But you can try both the things. In whichever you get the best result, you have to select that in your project. So with that our mathematical transformation part is complete."
+    },
+    {
+      "start": 1274.59,
+      "end": 1287.87,
+      "text": "and we are going to start next how to impute missing values"
+    }
+  ]
+}

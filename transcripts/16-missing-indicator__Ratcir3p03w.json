@@ -1,0 +1,408 @@
+{
+  "number": 16,
+  "title": "missing indicator",
+  "video_id": "Ratcir3p03w",
+  "duration": 2224.7260625,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 27.6,
+      "text": "Hello guys, welcome to my YouTube channel. We have been learning from the last 3 videos that if there are missing values in your data, how to handle them. And we will cover the same topic in today's video. So let's start the video. So just to give you some perspective, we have read 3 videos so far. In the first video, we saw complete case analysis. Where if there is any missing value in your data, you remove that complete row. We learned this."
+    },
+    {
+      "start": 27.63,
+      "end": 55.31,
+      "text": "In the previous video, we discussed how to handle numerical missing data. We learned how to handle categorical missing data. In today's video, we are going to discuss 3 different topics."
+    },
+    {
+      "start": 55.31,
+      "end": 82.32,
+      "text": "a special technique which you can apply on both categorical and numerical data it's called random value imputation imputation through random numbers then in the second topic we will study a new concept which is called missing indicator we will discuss this later and in the last of this video we will discuss a technique"
+    },
+    {
+      "start": 82.32,
+      "end": 111.09,
+      "text": "by using which you can automatically tune the correct parameter of simple imputer using grid search cv so we can write it as automatic selection of parameter we will cover these three topics in today's video and as soon as this is done then our univariate data imputation will be complete and then we will move to multivariate data imputation"
+    },
+    {
+      "start": 111.09,
+      "end": 139.46,
+      "text": "where we will study two things, KNN imputer in tomorrow's class and iterative imputer in its next class or video. So this is the plan. There will be a total of 6 videos in this playlist on missing value imputation. So today is the 4th video. So let's start with the first thing. What is random imputation? So random imputation is a very simple concept."
+    },
+    {
+      "start": 139.46,
+      "end": 169.52,
+      "text": "But it is used quite a lot. I'll explain what happens here. Let's say you have a column in which you have a lot of values and in between there are missing values. Like this. So now you have to fill these missing values. So how do you fill these missing values? By using random numbers. It sounds a little weird to hear for the first time. What will be the benefit of doing it with random numbers?"
+    },
+    {
+      "start": 169.52,
+      "end": 196.56,
+      "text": "But these are not normal random numbers. You select these random numbers randomly from other numbers that are present in your column. These numbers present here, like 26, 32, 56, 41. So the numbers you select here, you will select a random number from all these."
+    },
+    {
+      "start": 196.56,
+      "end": 222.94,
+      "text": "So it's not like you use any number from 1 to 100. No. You will randomly select a number from the numbers in your data and fill it on these missing places. That is the whole concept. The good part about this concept is that it can be applied to both numerical as well as categorical columns. Think about it. If you have a column by the name of sex or gender."
+    },
+    {
+      "start": 222.94,
+      "end": 251.9,
+      "text": "Now there is male, female, female, male, then there are missing values. So how will these missing values be filled? By these values. You will select a value randomly from these values and fill this missing value. So this technique is very simple. The concept is that you select any value randomly from the values already present in your data and replace it with missing values. That is the whole idea."
+    },
+    {
+      "start": 251.9,
+      "end": 281.74,
+      "text": "Now, the biggest benefit of this is that it's easy. Think about how easy it is to apply. Although, you won't be able to do this in SKlearn. SKlearn doesn't have this feature. You have to do this in Pandas. But still, it's an easy task. The best part about this technique is that the distribution of your data"
+    },
+    {
+      "start": 281.74,
+      "end": 312.46,
+      "text": "or variance, it stays intact, it gets saved. Like all the techniques we have studied till now, mean, median, imputation, or arbitrary value, whatever we have studied, we have noticed that the distribution of your data, if it was like this before, then it might have changed a bit when you used to do imputation. But when you do imputation through random numbers, if the distribution of your data is like this, then it will be almost the same. Distribution or variance,"
+    },
+    {
+      "start": 312.46,
+      "end": 341.71,
+      "text": "is almost intact. If you think about why this happens, it is very simple. See, this is your distribution. Now what does this mean? The values here are the most available in your data. The probability of getting these numbers is the most. So when you pick up the numbers randomly, the same numbers will come, basically these numbers will come more, whose probability is higher."
+    },
+    {
+      "start": 341.84,
+      "end": 371.47,
+      "text": "You have taken a lot of numbers and put them in a bag. 60-70 is the highest number. So when you take a random number, the probability of getting between 60-70 will be high. And the probability of getting the numbers here will be less. Similarly, the probability of getting the numbers here will be the same. So when you fill those numbers, the variance and the shape of the data"
+    },
+    {
+      "start": 371.47,
+      "end": 399.23,
+      "text": "they are almost similar. And this is a very good thing. When you are dealing with linear algorithms, like linear regression, logistic regression, there the shape of your data, the shape of the distribution and the variance being intact is a very good thing. Although this technique doesn't work that well on decision tree based algorithms because you are inducing randomness in the data. So not necessarily it is a good thing."
+    },
+    {
+      "start": 399.23,
+      "end": 428.77,
+      "text": "So the simple thing is that you use the random technique mostly when you apply linear algorithms on your data and not tree based algorithms. We have discussed that why the distribution of data and variance is same. One problem is that the covariance with other variables gets disturbed. Covariance means that the relationship with others gets disturbed and the reason for this is that"
+    },
+    {
+      "start": 428.77,
+      "end": 458.69,
+      "text": "So we have discussed some key points. Another disadvantage of this technique is that it is memory heavy for deployment. As we need to store the original training set to extract values from and replace any incoming observation."
+    },
+    {
+      "start": 458.69,
+      "end": 488.64,
+      "text": "from that number which will be randomly extracted from the training data. So this means that in the training data, all the values of age will have to be kept on the server so that as soon as there is a missing value of age, you can generate a random number from here and replace it. But the problem in this whole technique is that if your training set is very big, means if your training data is very big, then this big data will eat your memory on the server. Not a good thing, right?"
+    },
+    {
+      "start": 488.64,
+      "end": 513.2,
+      "text": "And the third thing is that it is well suited for linear models. And the reason for this is that its distribution is not distorted, irrespective of the number of missing values. So these were some key points. Now I will show you how you can apply random imputation using pandas, both on numerical data as well as categorical data."
+    },
+    {
+      "start": 516.37,
+      "end": 544.75,
+      "text": "so this is my data guys, first i will show you numerical data, numerical data i will show you on titanic data set and categorical data i will show you on house pricing data set because in titanic there is no data missing in categorical columns so we imported all this, in titanic data set we used only 3 columns age, fare and survived and this is my outcome, this is my data"
+    },
+    {
+      "start": 545.01,
+      "end": 566.67,
+      "text": "if you check the missing values in percentage then in age almost 20% values are missing, in fair nothing is missing, in survive also nothing is missing and here I am creating my x and y, in x there will be no survived column and in y there will be survived column, train test split power is given, now what I am doing is"
+    },
+    {
+      "start": 566.67,
+      "end": 599.14,
+      "text": "Before imputation, after imputation, the changes that are coming, I want to show that. That's why I am not making any changes in the old one, I am making a completely new column by the name of age imputed. And since we have two sets, training and test set, I am making this column on both the data frames. I mean, if you notice at this point, then this is my X-train. This is my X-train. You can see. And what am I doing now?"
+    },
+    {
+      "start": 599.14,
+      "end": 630.32,
+      "text": "I am adding a new column called age imputed in which I am copying all the values of age and I am doing the same thing with test. So there will be a warning that you are doing changes in a part of the data frame but it's okay. Now if I show you then my data frame looks like this. Both test and train both will look exactly like this. Like this. Okay, a new column has come called age imputed. And for now it has only those values which are in our age."
+    },
+    {
+      "start": 630.32,
+      "end": 660.21,
+      "text": "if I show you by tailing then you will understand better because in tailing there are certain missing values you can see here exactly same values are there now what I have done here is a tricky piece of code it will be a little difficult to understand here I have done that step that in age imputed column all the missing values I have replaced them by randomly selecting a value from the age values"
+    },
+    {
+      "start": 660.34,
+      "end": 691.82,
+      "text": "look here, what I have done here, this is a little complex code. If I show you this first, what is this thing, then maybe you will be able to understand a little. Look, I took out the age-imputed column from x-strain and in fact, first look at this, what I did, I am getting a little confused. This is our age-imputed column, now I put this code in front of it, x-strain"
+    },
+    {
+      "start": 692.56,
+      "end": 722.58,
+      "text": "Age Imputed is Null"
+    },
+    {
+      "start": 722.58,
+      "end": 751.52,
+      "text": "I hit the draw button. By hitting the draw button, all the missing values in x-train age got erased. So now only the original values are left. Now I put a sample on it. Now what will the sample do? Out of all the values, one of them will extract and give you. But I don't want one value. I want a total of 148 values. Because in the age imputed column, 148 values are missing. So I just did this."
+    },
+    {
+      "start": 751.52,
+      "end": 779.86,
+      "text": "that the code which I wrote there, I wrote the same code here. Extreme age is null sum. And if you look at this value, then this is exactly 148. You can see 148. So in a way, I just said that from extreme age, remove all the missing values and take out the sample. How many? 148. So the answer to this whole thing is actually 148. And since this is"
+    },
+    {
+      "start": 780.5,
+      "end": 806.46,
+      "text": "When the series comes, I take out the values and convert it to numpy array. And you can see, these are the 148 randomly generated values from my age. When I run it again and again, these numbers will be different. You can see. So I have done the same step here. I have imputed the age and replaced all the missing values with these values. And I did the same thing in the test set. And this step is complete."
+    },
+    {
+      "start": 806.46,
+      "end": 831.36,
+      "text": "again ignore that warning, if you are making changes in a part of the data frame then it is not allowing you to do it, it is throwing a warning and now if I run x-train then you can see that there are still missing values in our age but in our age imputed there are no missing values, we have imputed everything with random values now we have two different columns, age which is the first column, original column"
+    },
+    {
+      "start": 831.36,
+      "end": 860.29,
+      "text": "and age imputed, which is the imputed column. Now we can do a side by side comparison between these two. First of all, we will see how much similarity there is in the distribution of both. So if I run, you can see, I do one thing, I falsify the histogram in both because there is a little disturbance from the histogram. And you can see that the original one is blue and the imputed one is orange."
+    },
+    {
+      "start": 860.29,
+      "end": 888.03,
+      "text": "almost same, means if you are using a linear model, then in both the data frames, in both the data sets, there will not be any difference in performance. It will come in tree based model, not in linear model because your distribution is almost same. Now let's talk about variance. So if we talk about variance of X train age and age imputed, there is not much difference. 204 is coming in original model."
+    },
+    {
+      "start": 888.03,
+      "end": 917.25,
+      "text": "and in imputation there is 208 so there is not much difference difference is in covariance if I show you the age relation with fair and age imputed relation with fair you would see that age relation with fair is 71 but age imputed relation with fair is 43 this is what I discussed that the covariance of your data with other columns"
+    },
+    {
+      "start": 917.25,
+      "end": 944.74,
+      "text": "that changes, so you can't stop that here. Lastly, if you talk about outliers, then the number of outliers that were there before, the same outliers you will see later. There is no impact on outliers of this imputation technique. So this was about numerical data. Now let's talk about our, what have I done here, I'll just see. Okay."
+    },
+    {
+      "start": 944.74,
+      "end": 969.52,
+      "text": "One last thing guys, when you impute missing values from random numbers, the problem is that when you are on production, i.e. a proper website is running and you have put this imputation technique in it, then it is possible that every time for the same input, you give a different prediction. Think about it, someone said my fair is this much, i.e. let's say 50."
+    },
+    {
+      "start": 969.58,
+      "end": 995.25,
+      "text": "and it didn't tell you the age, so this time your model can automatically tell you the age as 60. Next time you told the same fair but the age will be different again because you are selecting randomly. So here what you should do is when you are implementing this technique in production, so this randomness that the same input is getting different output again and again because you are generating random numbers in a different way, what you should do is that you should"
+    },
+    {
+      "start": 995.25,
+      "end": 1023.52,
+      "text": "For same given input, same random number should be generated every time. Means, if fair is same, then random value of age should also be same. If fair, now I said 50, and value of age came 40, next time user again said fair 50, then value of age should be 40 only. This you should make sure. And for that you can do this, that in random state, put fair value of current observation. So, till fair value is same,"
+    },
+    {
+      "start": 1023.52,
+      "end": 1047.26,
+      "text": "your random state will always ensure that the sampling that is happening is always the same. Otherwise, your model can make a little mistake because it is possible that two users are giving the same input and both are seeing different results. So this is not a good thing. So to avoid this, you should generate random numbers on the basis of their given input. That is one input that you should remember."
+    },
+    {
+      "start": 1047.26,
+      "end": 1076.78,
+      "text": "while making production based projects"
+    },
+    {
+      "start": 1076.78,
+      "end": 1104.27,
+      "text": "The missing values in the data are like this. In the fireplace, almost 50% data is missing. In the garage quality, 5% data is missing. And in the sale price, my target column, no data is missing. What I have done here is that I have put all the data in X and only put sale price in Y. I did this because later I will need the target column to plot the graph. So that's why I did this. I split the trend test."
+    },
+    {
+      "start": 1104.34,
+      "end": 1133.81,
+      "text": "And guys, I did the same thing here as well. I made two new columns. Garage Quality Imputed and Firebase Quality Imputed. And I added both of them in the original data frame. Both for training and test. If I show you after this step, how my X-Train is looking. So you can see this is my X-Train. So this is my entire data including sale price. I told you that I have kept the sale price intentionally because I need it later."
+    },
+    {
+      "start": 1133.81,
+      "end": 1164.22,
+      "text": "and here are my two new columns which are exactly the same, garage quality and fireplace quality are exactly the same and here also I have used the exact same technique which I did up here, at this place over here, this technique which I used, exact same code I have written here, exactly the same, you should not have any confusion in this same warning is coming, we will ignore it in the same way and now what I have done"
+    },
+    {
+      "start": 1164.22,
+      "end": 1190.85,
+      "text": "we have discussed this thing before also what we are doing is in every categorical column all the categories their frequency we are seeing before imputation after imputation if that frequency is changing then it's not good so I did this before for garage quality which has less data missing only 5% and you can see that this is original and this is imputed and this is my 5"
+    },
+    {
+      "start": 1190.85,
+      "end": 1220.86,
+      "text": "Categories, so my TA category is almost the same. This is also almost the same. This is also almost the same. 99, 111. There is a little difference actually. There is a little difference here as well. There is a little difference here as well. But there is not a lot of difference. So you can use this technique here. Okay. And the same thing I applied on the firepace quality. Where 50% data was missing. So you can see, there are a lot of changes here. So this is a red flag. If you can see this, then you"
+    },
+    {
+      "start": 1220.86,
+      "end": 1248.62,
+      "text": "you have to see whether you should apply this technique or not and you can make sure of this mistake if you plot this graph that for every category, you are looking at the sale price and you can see before, this was your distribution for every category and when I applied in the after one, fireplace imputed one you can see your distribution changed, see these two the purple category is still the same"
+    },
+    {
+      "start": 1248.62,
+      "end": 1276.42,
+      "text": "The orange category came down a little near the blue category, the green one went up a little and there were a lot of changes in the red one too. So this is not a good thing, especially when you are dealing with a linear model that changes are coming in the distribution in this way. So if you were using a linear model, then you would not have put a random number imputation on the fireplace column because the reason for this is that a lot of data is missing."
+    },
+    {
+      "start": 1276.42,
+      "end": 1302.34,
+      "text": "and there is a lot of data missing, then it can be difficult to fill in this way. So we discussed this whole thing about random sample imputation. I hope you understood this whole thing. Now we will discuss missing indicator. So guys, what do you do in this imputation technique that you make a completely new column for every column which has a missing data."
+    },
+    {
+      "start": 1302.34,
+      "end": 1331.31,
+      "text": "any column which has any missing data for that you make a new column in which you keep only two values true and false when do you keep true? when corresponding in that row let me draw it for you let's say you have two columns age and fare and here are the values 27, 32, 41, 35 missing value"
+    },
+    {
+      "start": 1331.31,
+      "end": 1360.72,
+      "text": "and 41 62 and 32 ok now what you will do in missing indicator in all those columns where there is a missing value for that you make a new column ok you can name this column age n a ok now if there is a value here then you write false here that value is not missing you write false in the next one too here you will write true because the corresponding value here"
+    },
+    {
+      "start": 1360.72,
+      "end": 1387.94,
+      "text": "you are missing and in the last one also you will write false and that is the whole concept. This is what you have to do. Now you must be thinking, what is he saying? What is the benefit of this? This seems weird but guess what? This is a very useful technique. In fact, there is a competition called KDD Cup. There, for the first time some participants used this technique and they eventually won the competition and they said that"
+    },
+    {
+      "start": 1387.94,
+      "end": 1416.05,
+      "text": "that the differentiating factor due to which their team's model performed well it was this technique, missing imputation, i.e. missing category, missing indicator. Now what happens, clearly no one knows, but what happens by doing this, i.e. an estimate of people is that your model, machine learning model, that missing rows and non-missing rows"
+    },
+    {
+      "start": 1416.05,
+      "end": 1445.63,
+      "text": "rows in which data is not missing, you can learn to make a difference between them. And if you learn to create that difference in the model, then somehow its performance improves. Now, this thing does not always work. This technique will not always work for you. But it is one of the techniques that you should try and see if your accuracy or R2 score is not improving. It looks a little weird, but yes, it works sometimes. So what I will do is, I will show you one example."
+    },
+    {
+      "start": 1445.63,
+      "end": 1473.79,
+      "text": "a very small example on toy dataset but I can show you that it really improves accuracy so let me go back to code so what I have done here I have used the same titanic dataset and I have used only 3 columns age, fare and survived you know that age has missing values so let's run the code once and after that"
+    },
+    {
+      "start": 1473.79,
+      "end": 1503.44,
+      "text": "In X, I am keeping both the columns except survive. In Y, I am keeping only survive. And splitting the train. So now my X-train is this. Which has only age and fare. Now I will show you first, without using this technique, how much accuracy you get. And after using this technique, how much accuracy you get. So I made a simple imputer class. And I simply, with mean value,"
+    },
+    {
+      "start": 1503.44,
+      "end": 1535.23,
+      "text": "both in the train set and the testing set"
+    },
+    {
+      "start": 1535.23,
+      "end": 1564.38,
+      "text": "somewhere around 61%. Now what we do is we use the concept of missing indicator. So for this what you have to do is you have to make an object of psychic learn's missing indicator class. Now the object of missing indicator is made by saying mi and I have fitted mi. I have x-train. And here in mi there must be some attributes, features."
+    },
+    {
+      "start": 1564.38,
+      "end": 1590.77,
+      "text": "So, it is telling you that your first column has missing values and it is correct. Age has missing values, that's what it is telling us. Now, what you did is, you transformed mi.xstrain and put it in this variable xstrainMissing. Now, as we run this, my xstrainMissing is a completely new column. This is a completely new column."
+    },
+    {
+      "start": 1590.77,
+      "end": 1618.0,
+      "text": "which is made by looking at the age column and it has only false and true values. Simple. And I applied the same thing on my test set. And now my X test is also the same. Now what I have to do is, in my original X train,"
+    },
+    {
+      "start": 1618.0,
+      "end": 1644.93,
+      "text": "add these values in this new column. So I have added x-train missing in age na and did the same thing in test. This is again warning and after this if I run x-train then you would see that we have a new column with missing indicator where there are corresponding values. So if there is a value in age then the value is false. If there is no value in age then the value is correct."
+    },
+    {
+      "start": 1644.93,
+      "end": 1675.63,
+      "text": "so here is the true value so now I have 3 input columns instead of 2 which is the 3rd one, the one with missing indicator I have done the same thing in test also like this and now I have done the same thing I have again called simple imputer and all the missing values in the age column I have replaced them with mean values in both train and test and some value error is coming"
+    },
+    {
+      "start": 1675.79,
+      "end": 1701.15,
+      "text": "And I don't know why this error was coming. But again I ran everything from top to bottom without changing any code. And now I have X-Train TRF2 and X-Train X-Test TRF2 as my input and output. And further I used the same code. Logistic regression one. And you can see my accuracy improved by 2%. Just by using this technique."
+    },
+    {
+      "start": 1701.15,
+      "end": 1725.02,
+      "text": "missing indicator so it works, it looks strange that why it is working but it works somehow if you can explain to your model that in rows there is missing value and in rows there is no missing value so sometimes your model can improve your accuracy with this knowledge so it depends, you can try it, it is an interesting technique, you just have to use missing indicator class"
+    },
+    {
+      "start": 1725.02,
+      "end": 1754.66,
+      "text": "The good part is that this technique has become so famous that even in your simple imputer there is a parameter called add underscore indicator which you keep by default as false but if you want you can keep it as true then you don't have to use this missing indicator class so I am showing you the code directly without using the missing indicator class I made it like this"
+    },
+    {
+      "start": 1754.66,
+      "end": 1780.38,
+      "text": "I have to run the X-test again because it has 3 columns now. So I ran it again and I went down and made changes in X-train and X-test and accuracy is the same. So either you can use the missing indicator class. If you are using Pandas workflow then you have to use the missing indicator class. But if you are using scikit-learn then you can directly turn on this parameter in the simple computer class."
+    },
+    {
+      "start": 1780.38,
+      "end": 1804.56,
+      "text": "This same parameter will be visible in KNM imputer and iterative imputer as well. So you can use this. Then you don't have to import a class or make an object. And then you don't have to merge the columns from that object. I mean this code is much cleaner than the previous one which I have shown you here. The whole merging of the columns."
+    },
+    {
+      "start": 1804.56,
+      "end": 1834.26,
+      "text": "So it's much better to use this flow. So this was an interesting technique. I have also used it and I have seen the benefits. I hope it will help you too. So now the last thing left in this video, we will discuss that is how can we automatically select the parameter values for any imputation technique. So let's start. So guys, there is nothing special here. Here what you do is you use a technique called grid search CV."
+    },
+    {
+      "start": 1835.76,
+      "end": 1865.15,
+      "text": "If you have read it before, then you will find it very easy. If you haven't read it, then read it. There is a video on it on my channel. It is a very simple technique. Here automatically your scikit-learn tries all the combinations and gives you the best results. That's it. So there is nothing to explain here as such concept wise. I will show you the code directly. You will understand. So what am I doing here? I have taken all the imports."
+    },
+    {
+      "start": 1865.15,
+      "end": 1894.16,
+      "text": "and I will complete the titanic project and in the same process we will find out that which imputation technique is giving us the best accuracy that's it so here we will use column transformers and pipelines I hope you have seen those videos so this is my data and here I have removed these 4 columns which I don't think will be of much use you can keep it if you want, you can process it, I have removed it now my data looks like this"
+    },
+    {
+      "start": 1894.22,
+      "end": 1915.81,
+      "text": "Now you should know that your missing value is in age and embarked. So I have extracted X and Y, except for survived, everything else is input, survived is output. I have split the train test, this is my X train."
+    },
+    {
+      "start": 1915.81,
+      "end": 1945.66,
+      "text": "These are the input columns."
+    },
+    {
+      "start": 1945.66,
+      "end": 1970.46,
+      "text": "I will do two things on both of them, first I will apply imputation on embarked and then one hot encoding on both of them and when both of these will be done, after that I will apply logistic regression on all the data so basically this is the funda, let me show you the picture first I am applying simple imputer on all my numerical columns with a strategy of medium and then I am applying standard scalar"
+    },
+    {
+      "start": 1970.46,
+      "end": 1999.5,
+      "text": "and at the same time I am putting simple imputer on my categorical columns with a strategy of most frequent and then I am putting one hot encoder and when these two will be ready then I am putting logistic regression on the whole data this is my strategy so it is very simple what we did first of all we took out my numerical columns and created a pipeline and the name of this pipeline is numerical transformer there are two steps in this pipeline"
+    },
+    {
+      "start": 1999.5,
+      "end": 2026.05,
+      "text": "only on numerical column first, if there is missing value in any of the two columns, then impute it using median technique and then scale it and in categorical, I am applying two step transformation on these two columns first, simple imputer, if there is missing value in any of the two columns then replace it with most frequent value and then apply one hot encoder so, I have applied this"
+    },
+    {
+      "start": 2026.05,
+      "end": 2053.79,
+      "text": "and now I am making a column transformer in which I will run these two transformers all numerical transformers on numerical columns and all categorical transformers on categorical features like this and lastly I am creating one more pipeline where step 1 will be this column transformer and step 2 will be logistic regression and I have written this code so that you can see this picture it has no other significance"
+    },
+    {
+      "start": 2053.79,
+      "end": 2081.57,
+      "text": "And this is the main step where you are applying grid search cv. In grid search cv, you send your entire pipeline and send a parameter grid. And in this parameter grid, you can see that the numerical imputer strategy that I have, I mean, if you look up here, then I have defined the parameters for this, mean and median."
+    },
+    {
+      "start": 2081.57,
+      "end": 2106.51,
+      "text": "For categorical one, most frequent and constant and these parameters are decided for logistic regression. It is called C value. You will understand when you will read logistic regression. And now I have defined gridsrcv and in next step I have fitted my x-train and y-train. It takes some time and after doing this you can print best parameters like this. So I have run it once."
+    },
+    {
+      "start": 2106.51,
+      "end": 2131.5,
+      "text": "it will take some time because you are trying all the combinations so it takes some time and this is our result, it is being said that c value should be 1 use most frequent in categorical and use mean in numerical this dataset is not that big that you can see a lot of variation so this is the result of all the combinations"
+    },
+    {
+      "start": 2131.5,
+      "end": 2159.2,
+      "text": "this combination was giving this much accuracy score this combination was giving this much accuracy score so you can see that in the beginning till a long time same accuracy is coming in the end by going somewhere from this place in 100 C some changes are coming so here in titanic you are not seeing much variation but if you use any other big data set or do some different transformations in titanic like for constant you use fill value here"
+    },
+    {
+      "start": 2159.2,
+      "end": 2187.65,
+      "text": "Here we have kept the strategy as most frequent. If you keep it constant and try different values of fill value, then maybe you can get different outcomes. But yeah, you have to keep this code with you as a reference material that in future if you have to decide the parameters of imputation by running the code, then you can use this code. I have taken this code from the website of scikit-learn and have done some manipulation according to my own. So this is a very standard code, this scikit-learn code."
+    },
+    {
+      "start": 2187.65,
+      "end": 2214.82,
+      "text": "Learn recommends you to use this code. So with that, yeah, this is the video. We discussed a lot. I think it's been around 35-40 minutes in this video. So it's okay. The good part is that we covered a lot of ground. There was a lot left. We covered it today. Now only two things are left. One is KNN imputer and second is iterative imputer. We will cover these two things in the next two videos. And with that, our"
+    },
+    {
+      "start": 2214.82,
+      "end": 2224.73,
+      "text": "missing data imputation topic will be covered. So that's it. That's it for the video. Thanks for watching. Bye."
+    }
+  ]
+}

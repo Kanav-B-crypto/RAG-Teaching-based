@@ -1,0 +1,253 @@
+{
+  "number": 3,
+  "title": "feature scaling normalization",
+  "video_id": "eBrGyuA2MIg",
+  "duration": 1411.0060625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.17,
+      "text": "Hello guys, welcome to my YouTube channel. In this video, we are going to discuss about another feature scaling technique called normalization. So in the last video, we saw standardization and we also discussed why feature scaling is important. And in today's video, we will see a second technique which is called normalization and we will also discuss the types of it. And through a code example, we will make whatever we have studied a little concrete. So let's start this video."
+    },
+    {
+      "start": 29.17,
+      "end": 55.92,
+      "text": "So let's first go through the formal definition of normalization. Normalization is a technique often applied as a part of data preparation for machine learning. The goal of normalization is to change the values of numeric columns in the data set to use a common scale without distorting differences in the ranges of values or losing information."
+    },
+    {
+      "start": 55.92,
+      "end": 84.5,
+      "text": "So if you are working with a data set, let's say you have height and weight in your input column and you have to predict something. Let's say that person will buy sports equipment or not. You have a data set like this. Now what is the weight of weights? Weight is a numerical quantity which has two things in any numerical quantity. One is magnitude and the other is units. Right? So weight will also have a magnitude and a unit. Unit can be anything. Grams, kilograms."
+    },
+    {
+      "start": 84.5,
+      "end": 110.18,
+      "text": "pound, anything can happen, right? So, in machine learning literature, it is said that if you are ever dealing with numerical quantities, then it's always a good idea that you eliminate units. Because if you work with units, then there is a problem, right? So, it's better that you bring things on a common scale and then apply machine learning algorithm on it. You will always get better results. And that is the whole idea behind machine learning."
+    },
+    {
+      "start": 110.18,
+      "end": 139.31,
+      "text": "normalization to eliminate the unit just keep the magnitude that too on a common scale. Now comes the question what are the types of normalization? So if you talk in terms of normal machine learning like day to day machine learning the most famous technique is min max scaling."
+    },
+    {
+      "start": 139.31,
+      "end": 171.09,
+      "text": "casually people call it normalization if you are being told to do normalization then you have to understand that you are being told to scale min max but apart from this there are many other scaling techniques there are many normalization techniques one of them is mean normalization mean normalization which we will study and there is max absolute scaling and there is one more"
+    },
+    {
+      "start": 171.09,
+      "end": 199.92,
+      "text": "Robust Scaling. We will cover these 4 in this video. Other than this, there are other techniques. If you go to Scikit-learn's documentation, you will find many other transformations which you can read. But we are only going to focus on these 4 techniques. In this also, we will focus on Min-Max Scaling. Because if you are applying normalization, 90% of the time you will do Min-Max Scaling."
+    },
+    {
+      "start": 199.92,
+      "end": 229.68,
+      "text": "So let's start with min-max scaling. Let's take its intuition. When does it work? What is the formula? Let's see all this. So let's say you have a numerical column called weight in your dataset. And let's say the weights are in kgs. So 130, 67, 81, 61, 32, 54. Let's say you have 100,"
+    },
+    {
+      "start": 229.84,
+      "end": 260.86,
+      "text": "Now if someone tells you that you have to normalize this or in simpler terms that you have to apply min-max scaling then it is very simple actually. You just have to apply a formula on every number. On every number of this distribution, you apply a simple formula that the transformed value"
+    },
+    {
+      "start": 260.86,
+      "end": 290.82,
+      "text": "that will be equal to the transformed value that will be original value minus the minimum value of the distribution divided by maximum value minus minimum value. This is the formula. So basically you just have to find out two things from these 100 numbers. What is the minimum value?"
+    },
+    {
+      "start": 290.82,
+      "end": 321.31,
+      "text": "you can take it out and see, for now it is 32 and the maximum value is 130 now what you have to do is, assume you have to convert 130 so how will it be? 130 minus minimum 32 divided by 130 minus 32 one came, assume you have to do this so this will be 67 minus 32 divided by"
+    },
+    {
+      "start": 321.31,
+      "end": 350.13,
+      "text": "130 minus 32. So that is how you do min-max scaling. It's a simple funda, that's all you have to do. Now if you notice a couple of observations here, you will understand when you apply this transformation, the new distribution that you will get, the scaled distribution that you will get, its range will be between 0 to 1. You won't be able to go out of it. Because think about it, when will xi be the smallest?"
+    },
+    {
+      "start": 350.13,
+      "end": 380.03,
+      "text": "In the case of xmin, your xi- will be 0. And when will this be the biggest? When xmax is here. And in the case of xmax, this and this will cancel out and become 1. So basically, for the maximum value of xi, 1 is coming. And for the minimum value of xi, 0 is coming. That is why whenever you apply min-max scaling, the output that you will get, the distribution that you will get, will be scaled between 0 and 1. Always."
+    },
+    {
+      "start": 380.03,
+      "end": 411.55,
+      "text": "the bottom line. If you want to see its geometrical intuition that what is happening exactly then I can show you that too. It is a very simple funda. Assume you have two quantities. Weight and height. Initially your data looks like this. Height is in cm and weight is in kg. So here is W and here is H. And this whole data is like this. These are all your customers or whoever they are."
+    },
+    {
+      "start": 411.55,
+      "end": 438.99,
+      "text": "Now when you apply min-max scaling on this, the transformation that happens, I hope you are understanding, here no mean is coming on 0, you are not talking about mean, you are just lifting this whole thing and squishing this whole thing between 0 and 1. So on the scale of weight, here is 1 and on the scale of height, here is 1."
+    },
+    {
+      "start": 438.99,
+      "end": 467.38,
+      "text": "So what I am saying is that whatever is the distribution of your dataset, you are taking this whole thing and putting it in this box. So this is the geometrical intuition of min-max scaling that you are putting this thing in a unit rectangle or square. If this was 3D data, then you would have put the whole data in a unit cube."
+    },
+    {
+      "start": 467.38,
+      "end": 497.06,
+      "text": "that is the geometrical intuition behind normalization"
+    },
+    {
+      "start": 497.06,
+      "end": 526.32,
+      "text": "I have an actual wine data which I downloaded from Kaggle. I don't remember from where I downloaded it. You can find it in my github repo. There we will really apply normalization and see how the whole thing is working. So if I go to my browser. Here I have already created a notebook. I will just go through the code. So I have imported libraries here."
+    },
+    {
+      "start": 526.32,
+      "end": 554.26,
+      "text": "This is my winedata.csv, it had a lot of columns, I am just taking 3 columns and their name is classlabel, alcohol, malic acid. So these two are input and output. Alcohol looks a little bigger in comparison to malic acid in terms of magnitude. And after that what we did, we just, just one second, after that"
+    },
+    {
+      "start": 555.06,
+      "end": 583.23,
+      "text": "I just want to show you that if you plot a dist plot at this point, a pdf plot of the alcohol column, then you get a bimodal distribution like this, which looks normal. And this is the distribution of malic acid. This is it. And I also plotted a scatter plot, a 2D scatter plot, where there is alcohol on the x-axis and malic acid on the y-axis."
+    },
+    {
+      "start": 583.23,
+      "end": 611.22,
+      "text": "and my class labels are of 3 different classes, 1, 2 and 3. So you can see them in 3 different colors. I just wanted to show you that this is how our data is, that's why I did it. Now we are starting from here. First of all, you have to remember that whenever you do scaling of any type, you have to first do a train test split. So that's what I have done here. I have done a train test split. And after doing the train test split, these are my shapes of X train and X test."
+    },
+    {
+      "start": 611.22,
+      "end": 639.34,
+      "text": "After that, I imported minmax scalar class from scikit-learn and made an object of it. I fitted it on training data. I told you in the last video that whenever you fit on training data, you will transform both training and test data. That is how you do it. So don't forget this. And then I imported both train and test data."
+    },
+    {
+      "start": 639.34,
+      "end": 668.8,
+      "text": "and transform the test data, whatever I have learnt. Now what I have learnt in this step when I have fitted? Minimum value, maximum value. I have just taken out two things of my distribution, of both the distributions. And after that, you might know that when you use scikit-learn classes, it converts your data frame into NumPy array. So to handle that problem, I have converted that NumPy array back into the data frame. And here I have described the old data."
+    },
+    {
+      "start": 668.8,
+      "end": 698.75,
+      "text": "So you can see in the old data, minimum value of alcohol was 11, maximum value was 14.8, malic acid was 0.9 and 5.6. Now obviously when you do this min-max scaling, after that you know that the minimum value of both the quantities will be 0 and the maximum value will be 1. You will see the same in the data here. Alcohol's minimum value is also 0. Yes, alcohol's value is also 0 and malic acid's value is also 0. And both the maximum values are also 0."
+    },
+    {
+      "start": 698.75,
+      "end": 727.94,
+      "text": "Mean and standard deviation will behave differently, we can't guarantee that. We can only guarantee about min and max. So I hope you understood this transformation. And then what I did, what I did in the last video, I plotted the old data before scaling and after scaling scatter plot again. And you can see, there is no difference. This scatter plot is exactly the same scatter plot that you saw above. Same scatter plot."
+    },
+    {
+      "start": 727.94,
+      "end": 757.02,
+      "text": "but here you will notice that the scale that I told you that you are compressing the data inside a unit rectangle, squishing it, here you see the same thing is happening. Retaining the original shape of the data, you are squishing it in a unit rectangle because it is 2D, you are squishing it, you are fitting it. There is no other change. The representation of the data is almost the same. If you notice, it is almost the same. Like I don't see any difference."
+    },
+    {
+      "start": 757.02,
+      "end": 783.23,
+      "text": "In some distributions, if it is not that normal, then there can be some changes. Here I will recommend you to generate some different distributions from yourself and try scaling on it. Then your own observation will be built. But mostly your data form can be retained by MinMax Scaler. After that, we did one more thing. I showed you that before scaling,"
+    },
+    {
+      "start": 783.23,
+      "end": 811.02,
+      "text": "I have plotted both the quantities so you can see here, malic acid was a little less in the range from 0 to 6 and alcohol was in the range of 10 to 16 and see the benefit of scaling, min-max scaling that both came in the same range from 0 to 1, now you will notice that it is going from negative to 1 that is because we are plotting KDE plot and KDE plot takes inference, that inference"
+    },
+    {
+      "start": 811.02,
+      "end": 839.28,
+      "text": "you don't have to be worried about that, just think that you brought both things between 0 and 1 and because of that now both are working on the same scale which is actually good, what you wanted is happening. So now what I did in the last step, I showed you the distributions individually, this is the distribution of alcohol before scaling and after scaling, I don't see any change apart from the scale and same with malic acid,"
+    },
+    {
+      "start": 839.28,
+      "end": 868.67,
+      "text": "I don't see any change in distribution in malic acid apart from the fact that the scales have changed. The shape of the distribution is exactly the same. But here the shape of the distribution can change. You have to keep this in mind. There can be a change in some distributions. It's not at all necessary that the shape will be maintained. So this is the thing. There is a problem in outlier. In outlier, since you are squishing in the range of 0 to 1."
+    },
+    {
+      "start": 868.67,
+      "end": 897.3,
+      "text": "so the impact of the outlier also gets squished. So that is a bad thing. Otherwise, for other things, min-max scaling is all fine. Now what I will do is, I will quickly show you 3 more normalization techniques. We are not doing a deep discussion in these. I will just tell you the formula and the use case where you can use these normalization techniques. And that's it. Rest you can go and try it yourself."
+    },
+    {
+      "start": 897.3,
+      "end": 928.11,
+      "text": "you will get classes in scikit-learn"
+    },
+    {
+      "start": 928.11,
+      "end": 959.01,
+      "text": "xmax-xmin"
+    },
+    {
+      "start": 959.01,
+      "end": 986.34,
+      "text": "You can try and see if any of your value is less than mean. If the value is less than mean, then you will get a negative number. If the value is greater than mean, then you will get a positive number. Okay, that's it. This is used very rarely. In fact, there is no class for this in scikit-learn. You will have to write the code yourself or you will have to arrange it."
+    },
+    {
+      "start": 986.34,
+      "end": 1014.77,
+      "text": "It is not supported in scikit-learn. You use it very rarely and it is said that it is useful in those algorithms where you need centered data. But then generally people use standardization instead of this. So this is used a little less. But since I had to tell you, I told you. So this was mean normalization. Let's discuss one more variant. Max absolute scaling."
+    },
+    {
+      "start": 1014.77,
+      "end": 1045.2,
+      "text": "This is a little interesting, if you have a distribution, let's say weight, and you have numbers like this, and you want to scale it to mean absolute, then its formula is xi dash is equal to xi divided by absolute value of x max. This is mean, I am sorry, max absolute scaling."
+    },
+    {
+      "start": 1045.2,
+      "end": 1074.54,
+      "text": "Divide it. That's it. That's all you have to do. And there is a class for this in scikit-learn called max abs scalar. Which you directly utilize in scikit-learn. Where is it used? It is said to be useful wherever you have sparse data. Sparse data means such data which has a lot of zeros. If you have such data where there are a lot of zeros."
+    },
+    {
+      "start": 1074.54,
+      "end": 1098.58,
+      "text": "So you can use max absolute scaling there. And apart from that, it is not used much. Personally, I have never used it much. But wherever I have studied, it was written that if there are more zeros than sparse matrices, if you are dealing, basically if there are more zeros in your input matrix, then you should go for max absolute scaling. I personally did not use that much."
+    },
+    {
+      "start": 1098.58,
+      "end": 1127.2,
+      "text": "What I have used is this one, robust scaling, the next one. This one is very interesting and it comes in handy many times. First of all, let me tell you what is robust scaling. Again, you will have any numerical distribution. If you want to scale it with robust scaling, then in this case, the formula of xi dash is xi minus xmedian divided by iqr."
+    },
+    {
+      "start": 1127.2,
+      "end": 1153.09,
+      "text": "What is IQR? Interquartile Range. You can write it as 75th percentile value minus 25th percentile value. This is IQR. So this is your robust scaling. You will also get a direct class for this in SKLN. This is called robust scalar class. You will get all this in SKLN's pre-processing module."
+    },
+    {
+      "start": 1153.09,
+      "end": 1182.54,
+      "text": "And the biggest feature of this robust scaling is that it is robust to outliers. If you have outliers in your data, then you should try this scaling. I am not saying that it will perform best, but it generally performs well if your data has got a lot of outliers. So you can try this if you have outliers in your data. Try this once."
+    },
+    {
+      "start": 1182.54,
+      "end": 1210.43,
+      "text": "and run the algorithm. See, this is all about experimentation. All these values, these are basically tools, right? You can't tell from the beginning which thing will perform better. Yes, there is a set of problems on which one thing performs well and the other thing performs less well. But in general, you have a tabular data. You can't tell by looking at it that min-max will do well or max-absolute will do well. You have to do all this there. Machine learning is all about performing experimentation. The more you perform experimentation,"
+    },
+    {
+      "start": 1210.43,
+      "end": 1240.7,
+      "text": "the more knowledge you get about the field. So one last thing that I will discuss before closing the video is normalization versus standardization. This seems very confusing to a lot of people. So I will just give you some of my personal practical tips that when you should use it. I always say that you should first understand that what kind of algorithm you are working with, what kind of data you are working with. And then the first question you need to ask"
+    },
+    {
+      "start": 1240.7,
+      "end": 1269.15,
+      "text": "Is feature scaling required? The first question you have to answer is this. You don't have to do it for no reason. If you are working with decision trees, then you don't have to do feature scaling. You don't have to do it. The first question you have to clear is whether you want to do feature scaling or not. And you will understand this knowledge honestly when you will study all the algorithms. You will understand the algorithm"
+    },
+    {
+      "start": 1269.15,
+      "end": 1299.25,
+      "text": "Internal working should be there to understand whether I need scaling or not. This is the first point. Second point. Now if you are sure that I have to do scaling. So now do I have to do standardization or normalization? So here I will tell you a practical tip. Most of the problems will be solved using standardization. Mostly you get better results in standardization only. And that is why standard scaler class is used the most. Trust me. So where is normalization used?"
+    },
+    {
+      "start": 1299.25,
+      "end": 1330.56,
+      "text": "In normalization, if you talk about min-max, min-max scalars are used when you already know the minimum and maximum value of a given quantity. For example, image processing. In image processing, when I used to work on CNN, Convolutional Neural Network, we used to run algorithms on images. And in images, there were color channels and the value of each color channel was minimum 0 and maximum 255."
+    },
+    {
+      "start": 1330.56,
+      "end": 1356.85,
+      "text": "And guess what, when you work on CNN, you will realize that everyone uses min-max scaler to do this scaling. So a very good tip is that if you already know that the value of your numerical quantity will be in this box, this is the minimum, this is the maximum, there you use min-max scaling. When you have no idea, use standard scaling. When you know there are outliers, use robust scaling."
+    },
+    {
+      "start": 1356.85,
+      "end": 1384.56,
+      "text": "When you know that it is a sparse matrix, use max absolute scaling These are some general tips, but if you are a beginner and you don't have an idea yet Then use everything, it won't cost you money, it will just take a little extra time to calculate your machine Your understanding will develop that I had this data, this algorithm, this scaling worked best And that knowledge that will develop will stick in your mind and will help you a lot in the future when you"
+    },
+    {
+      "start": 1384.56,
+      "end": 1411.01,
+      "text": "actual real-world data set in some company. So this was the whole discussion about normalization. I hope you understood. That's all we are studying in feature scaling. And now we are gradually moving forward to other feature transformation techniques. And after that we will move on to other feature engineering techniques. So I hope you liked the video. If so guys, please consider subscribing. Thanks for watching. Bye."
+    }
+  ]
+}

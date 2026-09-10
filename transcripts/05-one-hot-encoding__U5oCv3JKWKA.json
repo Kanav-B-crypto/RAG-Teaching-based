@@ -1,0 +1,318 @@
+{
+  "number": 5,
+  "title": "one hot encoding",
+  "video_id": "U5oCv3JKWKA",
+  "duration": 1811.8660625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 28.16,
+      "text": "Hello guys, welcome to my youtube channel. In today's video we are going to cover a very interesting topic which is called one hot encoding. So till now we were working on feature engineering. We did feature scaling and after that we started how to handle categorical data. And in categorical data we learned to handle nominal categorical data. I am sorry we learned to handle ordinal categorical data."
+    },
+    {
+      "start": 28.16,
+      "end": 54.32,
+      "text": "using ordinary encoding. Today we will learn how can we handle nominal categorical data using one-hot encoding. So let's start this video. So a quick revision. We always have to convert categorical data into numerical data whenever you are working in a machine learning project. The reason behind this is that many machine learning algorithms do not accept strings."
+    },
+    {
+      "start": 54.32,
+      "end": 86.19,
+      "text": "you have to provide numbers. And the problem with real-world data sets is that all the categorical variables you have are generally in the form of strings. So it's your responsibility as a data scientist that you bring those categorical variables, that data in the form of numbers using strings. Now I told you in the last video that the categorical data is of two types. One is nominal and one is ordinal."
+    },
+    {
+      "start": 86.19,
+      "end": 113.78,
+      "text": "so ordinal means there is an intrinsic order following in your data good, bad, excellent this is categorical data but it has an order similarly, what is nominal which has no intrinsic order male, female both are equal, there is no order so we had learnt that if you have ordinal data then you use ordinal encoding"
+    },
+    {
+      "start": 114.51,
+      "end": 141.04,
+      "text": "which we covered in last video and now we will focus in this video that if we have nominal data then how do we handle it using a thing called one-hot encoding which is the main topic of today's video so what all we will cover first we will see how exactly one-hot encoding works then we will read an interesting thing which is called dummy variable trap"
+    },
+    {
+      "start": 141.04,
+      "end": 169.81,
+      "text": "after that we will handle one more interesting case that if in our data, in our column there are many categories then how to handle that and finally I will run this code on a data so that's the plan for today's video so let's first discuss that if you have one such data which is nominal like here color"
+    },
+    {
+      "start": 169.81,
+      "end": 198.27,
+      "text": "so how do you want to encode it in numbers so here if you see we have 3 colors yellow, blue and red we have these 3 colors means we have 3 categories now one thing is clearly visible that color is nominal categorical data because there is no intrinsic order in these colors, all are equal so now if you want to convert them in numbers then you"
+    },
+    {
+      "start": 198.27,
+      "end": 227.58,
+      "text": "you will not use ordinal encoding because if you use ordinal encoding you will give 0 to yellow, 1 to blue and 2 to red then your machine learning algorithm will think that red is more important or rather quantitatively speaking is bigger than blue and blue is bigger than yellow you can't do this so the solution to this is that you do encoding like this so what you do is that in your data all the categories like here there are 3 categories"
+    },
+    {
+      "start": 227.58,
+      "end": 256.46,
+      "text": "for every category you make a column, like if you focus here color underscore y is my first column for yellow color color underscore b is my second column for blue color and color underscore r is my third column for red color now we will pick up the first data which is yellow so in yellow column 1 will come because it is yellow and in blue column 0 will come"
+    },
+    {
+      "start": 256.46,
+      "end": 289.62,
+      "text": "Red will also have 0 If you talk about blue, the third one, then yellow will be 0, blue will be 1, red will be 0 again If you talk about red, then yellow 0, blue 0, red 1 So basically what you did is, you converted kind of a string into a vector This vector means yellow This vector means blue And this vector means red"
+    },
+    {
+      "start": 290.1,
+      "end": 321.2,
+      "text": "Red. And that is how you do one-hot encoding. This is how you do one-hot encoding. And that's the whole idea."
+    },
+    {
+      "start": 321.2,
+      "end": 350.03,
+      "text": "The more categories you have, the more columns you make. The more terms you add to the vector, and that is how you do it. I know dimensionality is increasing, but this is the only way you can solve this problem. Now, here we will discuss an interesting thing, which is called Dummy Variable Trap. Now, what is Dummy Variable Trap? Generally, whenever you do one-hot encoding,"
+    },
+    {
+      "start": 350.13,
+      "end": 375.84,
+      "text": "like you did here, so after doing one hot recording, what you have to do is, like you had 3 categories, so you have 3 columns, you remove one column from those 3, generally that first column is removed, generally speaking, you can remove the second one or the last one, but you have to remove one column, means if you have n categories, so your n columns will be made, then you have to remove one column from that,"
+    },
+    {
+      "start": 375.84,
+      "end": 404.98,
+      "text": "you will have n-1 columns only after removing one column. That is how you do it. Now, this looks a little weird. When I read this for the first time, I was wondering why one column is being removed. The answer is, there is a concept here, which we have not seen yet. This is called multicollinearity. We have not studied multicollinearity properly yet. And I have planned to make a full video on this later. But I will give you a rough idea."
+    },
+    {
+      "start": 404.98,
+      "end": 432.0,
+      "text": "I can give you an idea. Multicollinearity is that your input columns, like here color Y, color B and color R. These three are your input columns. Is there any mathematical relationship between them? If there is, then these three are dependent on each other and this should not happen. In machine learning, your input columns"
+    },
+    {
+      "start": 432.0,
+      "end": 461.07,
+      "text": "it should be independent from each other that's why you call it independent columns and you call y as dependent column because it depends on independent columns so in machine learning it's a general wisdom that your columns in input should not have any relationship with each other but here if you notice here you will immediately see a relationship that if you add these three in any row sum is always 1"
+    },
+    {
+      "start": 461.26,
+      "end": 490.08,
+      "text": "and this thing is very annoying if you are working on linear models linear model means linear regression and logistic regression when I will make a video on this, I will explain what is the problem with multicollinearity but for now you can understand that you cannot let your input columns to have a mathematical relationship, there should not be interdependence"
+    },
+    {
+      "start": 490.08,
+      "end": 520.08,
+      "text": "So what you do is, you remove a whole column. If you remove a whole column, then you may have a question in your mind that how will we represent all the three colors? Meaning, if yellow was 1, 0, 0, blue was 0, 1, 0 and red was 0, 0, 1. Now if I remove this column, the first one, then how would I be able to represent these three categories? The answer is very simple."
+    },
+    {
+      "start": 520.08,
+      "end": 547.02,
+      "text": "by the way this is blue column and this is red column so you are able to represent blue and red but there is a problem in yellow, there is no problem in yellow if both are 0, blue is 0 and r is 0, red is also 0 then it means yellow so anyways you didn't need that many columns so in machine learning whenever you use one-hot encoding so if you have n categories then you have n-1, n-2, n-3"
+    },
+    {
+      "start": 547.02,
+      "end": 577.02,
+      "text": "by using n-1 columns you can easily represent n categories if you don't do this then you will face a problem of multicollinearity by the way, these columns are called dummy variables so this is why it is called dummy variable trap so the only way to avoid this is to remove the first column"
+    },
+    {
+      "start": 577.02,
+      "end": 604.26,
+      "text": "Multicollinearity, we will discuss in detail in a separate video, so don't worry about it. Now, let's focus on one more question that came to your mind. What if I have a dataset, let's say this is the dataset. I have a dataset of cars, second hand cars, and how much will it sell, we have to predict this. Now, there is a column called brand."
+    },
+    {
+      "start": 604.26,
+      "end": 633.3,
+      "text": "Now the brand column is a nominal categorical data. You can't say that there are more than one brand in the real world. So the brand here is a nominal categorical data. Now in the brand, I will show you that there are around 40 different brands in the dataset."
+    },
+    {
+      "start": 633.39,
+      "end": 664.75,
+      "text": "This means that if I put one hot encoding on it, then every brand will have one column. Maruti, Suzuki, Hyundai, and other car brands will have one column. So obviously, the dimensionality of your data, the number of columns will increase and the processing will be slow. So in such scenarios, what you should do is that the most frequent categories, you just keep them."
+    },
+    {
+      "start": 664.75,
+      "end": 695.17,
+      "text": "and all the other categories, you transform them into a completely new category, let's say others. Let's say Maruti Suzuki is a very important category, it has a lot of cars, Hyundai has a lot of cars, but let's say Land Rover has very few cars, right? Whichever is a very costly brand, it has very few cars. So you combine all those costly brands and create a new category, by saying others."
+    },
+    {
+      "start": 695.17,
+      "end": 724.0,
+      "text": "and now you are working on just 10 categories instead of 40 categories. So that is how you reduce the dimensionality of your dataset and your problem gets solved. But obviously the assumption here is that some categories are increasing and some are decreasing. Then you can use this approach. The dataset that I will show you today, you will have to apply this approach. So we had to discuss these three things. There is not much more in one-hot encoding. It's a simple funda."
+    },
+    {
+      "start": 724.0,
+      "end": 753.12,
+      "text": "and it is done in a very simple way. Now let's do one thing. Let's take a practical example on the same dataset. I have taken it here. I will show you here step by step how one-hot encoding is implemented. And in the last, I will show you how you can apply the logic of top frequent categories on this brand. So let's start. So first of all, I am importing libraries. I have imported the dataset."
+    },
+    {
+      "start": 753.12,
+      "end": 782.14,
+      "text": "I have a brand, how many km has the car driven? What is the fuel type? There are 4 fuel types here if I remember correctly. There is diesel, petrol, CNG, I don't remember anything else. How many owners does the car have? 1st owner, 2nd owner, 3rd owner, test drive car and finally what is the selling price? So if I quickly show you some interesting things then you will see that first of all"
+    },
+    {
+      "start": 782.14,
+      "end": 812.91,
+      "text": "df.brand.valueCounts You can see, there are a lot of brands here. I haven't counted yet, but you can see some brands have a lot of cars and then there are certain brands where there are very few cars. So you might be understanding this. If I tell you by counting, then we can run nunique here."
+    },
+    {
+      "start": 813.36,
+      "end": 846.91,
+      "text": "This will help us understand that we have a total of 32 different brands. I said 40 wrongly. Now let's quickly see how the fuel column is. So if I write here fuel and here we quickly do value counts. So you can see there are 4 different types of fuel. Diesel, petrol, CNG, LPG. Now here also 2 categories are too much and 2 categories are too less. But I am not considering that right now."
+    },
+    {
+      "start": 846.91,
+      "end": 876.5,
+      "text": "and next is owner so if we talk about owner then there are 5 different categories 1st owner, 2nd owner, 3rd owner, 4th and above owner and test drive car there are 5 categories the remaining 2 columns are numerical columns we don't care about them now so now we will do one thing first of all first of all I will show you how you can implement one hot encoding using pandas itself pandas also have a function which you can use to do one hot encoding"
+    },
+    {
+      "start": 876.5,
+      "end": 905.63,
+      "text": "The name of that function is get dummies. So you don't have to do anything. You just have to write this code pd.get dummies pd.get dummies. Here you have to tell the name of your data frame and the list of those columns on which you want to put one hot encoding. So there are three columns here, brand, fuel and owner. But I am not putting it on the brand yet."
+    },
+    {
+      "start": 905.63,
+      "end": 934.46,
+      "text": "Because if I put it on brand, it will become a lot of columns, I will show you that at the end For now, I am assuming that I have only two categorical columns Fuel and Owner So what I will do is, I will just pass Fuel and Owner Now pay attention guys, the dimensionality of our data that is 5, I have 5 columns Now what will happen is, this fuel column will be removed"
+    },
+    {
+      "start": 934.46,
+      "end": 963.38,
+      "text": "and instead of this we will get 4 columns, so 1 out of 5 is 4 and 4 new columns means 8 columns will be there then owner will be removed, so 7 columns will be there and instead of owner 5 columns will be there so when we will run this operation so the new data frame that we will get will have 12 columns so let's try once, let's check if this is right or not so I run this and here you will notice that we have 12 columns and now look at our data, brand"
+    },
+    {
+      "start": 963.38,
+      "end": 991.38,
+      "text": "kilometer driven, selling price, which is our target variable, came first after that see here, these are my 4 columns of fuel, 4 categories CNG came first, see how the naming is happening column name, underscore category name, column name, underscore category name so these are my 4 columns of fuel and after this, my next 5 columns are of owner"
+    },
+    {
+      "start": 993.01,
+      "end": 1022.98,
+      "text": "and that is how you do one hot encoding using pandas"
+    },
+    {
+      "start": 1022.98,
+      "end": 1052.86,
+      "text": "we will set it as first and when we will set it as true now we will get 10 columns because each category is reduced from both so if you notice here, fuel is diesel, LPG and petrol CNG is removed CNG is removed and similarly if you see here 4th, 2nd, test car and 3rd owner I guess your 1st owner is removed"
+    },
+    {
+      "start": 1052.86,
+      "end": 1082.42,
+      "text": "The first column is removed. Fuel CMG is removed and owner first is removed. So that is how you implement one hot encoding using pandas. Now there is a problem in this. Generally while doing data analysis you use pandas and get dummies but while doing machine learning project you don't use pandas. What is the reason behind this?"
+    },
+    {
+      "start": 1082.42,
+      "end": 1111.68,
+      "text": "It doesn't remember which column it placed on which position. Basically, if you do it again, you can get a different result. So, it doesn't remember. So, we can't implement it in machine learning project. So, to implement it in machine learning project, we use a class of scikit-learn. OneHotEncoder class. It remembers everything. So, what I'm going to do now is, I'll show you the same thing using scikit-learn."
+    },
+    {
+      "start": 1111.68,
+      "end": 1141.17,
+      "text": "To do it in scikit-learn, first of all, we will split our data in train test split So first, I am giving 4 columns in input and the last column, the selling price, I am giving it in output By the way, whatever I have done, these are not permanent changes Even now, at this point, if I show you, my data frame looks exactly the same as it was seen above There are no changes"
+    },
+    {
+      "start": 1141.17,
+      "end": 1169.94,
+      "text": "0 to 4 means these many columns are given in input and minus 1 means these columns are given in output and when I run this code so now I have x-train which is this this is my x-train and my x-test is this you can see I have only input columns now what you have to do is first of all"
+    },
+    {
+      "start": 1169.94,
+      "end": 1200.46,
+      "text": "you have to import one hot encoder class from preprocessing okay after that what you do I am adding some cells here you make an object of it OHE is equal to one hot encoder this is your object now what you do here is a little tricky thing why is it tricky? because here you are not going to put one hot encoding on all the columns so it means you will not put it on brand"
+    },
+    {
+      "start": 1200.46,
+      "end": 1225.28,
+      "text": "you will not apply it on km driven, you are just applying it on fuel and owner so the problem is that you have to remove fuel and owner separately and apply one hot encoding on it and then you have to connect it with these two by going back then only you get the complete input now obviously this is difficult and problematic so the solution for this is column transformer"
+    },
+    {
+      "start": 1225.28,
+      "end": 1254.53,
+      "text": "we will study that in tomorrow's video. So what you will do in that is, you will write a code in a single line and you can put any other transformer on any other column and you will get your result in one line. But now unfortunately, what we will have to do is, we will first put one-hot encoding on these two and then with these two, we will join it again. Then only I will get my x-train. Okay? It's a bit tricky, I will show you. So,"
+    },
+    {
+      "start": 1254.53,
+      "end": 1284.99,
+      "text": "we have to write ohe.fit transform I am writing fit and transform in same line and here I am passing two columns fuel and owner and when I run this code what happens is that one hot encoder by default produces a sparse matrix if I run it"
+    },
+    {
+      "start": 1284.99,
+      "end": 1316.99,
+      "text": "So here it is written that a sparse matrix is being produced in which there are 9 columns. Obviously, 9 columns will come from 4 fuels and 5 owners. If you want to see it then you can write it as this. And you can see that I have a NumPy array in which there are 9 columns and the number of rows is the same. So I will store this as XString new. And similarly what I will do is"
+    },
+    {
+      "start": 1316.99,
+      "end": 1346.91,
+      "text": "test new is equal to one hot encoding dot transform and here i will pass x test and in x test the same two columns fuel and owner and i will convert this to two array and i converted train and test both now what i have to do this x train"
+    },
+    {
+      "start": 1346.91,
+      "end": 1377.63,
+      "text": "I have to extract these two columns from here and the array I got here I have to append it with Xtrain new I have to do this work. So here we have 9 columns and I need these two. So what I will do is I will write this code. It is simple actually. What I will do is I will write Xtrain I will fetch"
+    },
+    {
+      "start": 1377.63,
+      "end": 1408.9,
+      "text": "The first two columns, Brand, Kilometer Driven. I have taken out these two columns. And I will apply dot values on this. So I got this NumPy array. Now obviously, I had to do one-hot encoding for this brand. But I am not doing it now. I will do it later. Assume that this Hyundai has been converted to a number. Now this is a NumPy array."
+    },
+    {
+      "start": 1408.9,
+      "end": 1441.57,
+      "text": "This is also a NumPy array. I want to stack these two horizontally. So what I will do is I will write this code np.xstack and inside a tuple I will pass this code. And you can see now if I take out its shape. So this is 6520211. I hope you are understanding this thing. Now one more thing I will show you quickly."
+    },
+    {
+      "start": 1441.57,
+      "end": 1473.89,
+      "text": "what happened here is that the more categories you have, the more columns you have but if you want, you can remove the first category, you can drop through you can remove the first column to remove multicollinearity you can do that run this, run this as well this is the documentation by the way"
+    },
+    {
+      "start": 1473.89,
+      "end": 1504.27,
+      "text": "and here is the drop parameter. I will quickly run the code one more time because we have done a lot of changes. Everything is fine till here. Before one-hot encoding, we took the train test split and after that we came here. Here we drew the drop and now we made the x-train new."
+    },
+    {
+      "start": 1504.27,
+      "end": 1534.32,
+      "text": "The reason for this is that your drop's input is either first or if binary. So we will give first here. And what will happen by giving first is that the first category of both the columns will be removed. So I am running this. And I am running this as well. And now if I show Xtrain new, then its shape is only 7. I hope you are understanding this. Now what we will do again is"
+    },
+    {
+      "start": 1534.67,
+      "end": 1563.58,
+      "text": "we will do stacking and now I have 9 columns so this was one thing, one last thing I want to show you there is one more parameter here which we call sparse equal to true so if you keep this sparse true then sparse array is made sparse matrix is made because of which we have to do 2 array here if you do sparse equals false then you don't need to do this 2 array"
+    },
+    {
+      "start": 1563.58,
+      "end": 1593.52,
+      "text": "then you will get this simple numpy array and you will be able to do the same thing without doing that extra step like this everything is the same and here there is one more thing you can control the data type like now this array you have everything in float so you can specify here dtype equals np."
+    },
+    {
+      "start": 1593.52,
+      "end": 1623.06,
+      "text": "integer 32, what will happen with this? that your categories will become integer so that's all there is to it now we are going to do one last thing and that is that our brand column which has a lot of categories we will encode that now what will be the logic of encoding in that? let me show you first of all let me show you that if I put value counts on brand then"
+    },
+    {
+      "start": 1623.06,
+      "end": 1652.02,
+      "text": "here it is, how many cars are there in each category I am taking a threshold, threshold is 100 so below 100, in the categories where there are cars below 100 I am clubbing them to make other category and I am taking all the others as individual category means this category will be made upto Skoda but Nissan, Jaguar, Volvo, Datsun all these will not be their separate categories, I will club them to make other so what I will do is"
+    },
+    {
+      "start": 1652.11,
+      "end": 1686.93,
+      "text": "I will first store this series in a variable called counts."
+    },
+    {
+      "start": 1687.22,
+      "end": 1716.62,
+      "text": "I am storing it in variable, replace and here what logic I am applying, in pandas.getdummies I am just passing this particular column, I am not sending it in other columns, only this particular column and here I have written, in this wherever your replace will come, replace means those brands which have less than 100 cars I am replacing that brand with uncommon and now I am applying getdummies on it and here is my output"
+    },
+    {
+      "start": 1716.62,
+      "end": 1746.9,
+      "text": "So you can see BMW, Chevrolet, Ford, Honda, Hyundai, Mahindra, Maruti, Renault, Skoda, Tata, Toyota, and Volkswagen. These are the categories which have more than 100 cars. And then, I have an uncommon category which has less than 100 cars. So, whichever row, like here, I can't see any row. If I take a sample of 5,"
+    },
+    {
+      "start": 1747.12,
+      "end": 1774.38,
+      "text": "no one is coming in uncommon because there are really very few cars in uncommon but there will be a car where 1 will come here so it will come in such a brand which has less than 100 cars like this car this 5335 row is actually of such a brand which has less than 100 cars so that is what you do when you have a lot of categories in your categorical column so I wanted to show you this small thing"
+    },
+    {
+      "start": 1774.38,
+      "end": 1800.82,
+      "text": "You should try this whole thing. You will get the real fun of this thing when you will read column transformers. Then you will not have to do this forcibly, which I have done here. You will not have to do this. You will put different transformers on different columns in a single code. And you will be able to define your entire pipeline at once. We will see that in the next video. So I hope you understood all this."
+    },
+    {
+      "start": 1800.82,
+      "end": 1811.7,
+      "text": "This is a very important thing guys. You have to do this in every project. So please make sure you don't have any doubt related to this. So that's it for today's video. Thanks for watching. Bye."
+    }
+  ]
+}

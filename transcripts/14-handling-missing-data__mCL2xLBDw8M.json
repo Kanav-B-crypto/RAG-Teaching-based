@@ -1,0 +1,343 @@
+{
+  "number": 14,
+  "title": "handling missing data",
+  "video_id": "mCL2xLBDw8M",
+  "duration": 1880.6060625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 21.87,
+      "text": "Hi guys, welcome to my youtube channel. We are studying missing data imputation. In last video, we studied complete case analysis where we learned that if you have data missing in any column then you can remove the whole row if you want. From today onwards, we will make 3-4 videos"
+    },
+    {
+      "start": 21.87,
+      "end": 54.83,
+      "text": "we are going to focus on how to fill missing values. Today's video will be totally dedicated to numerical data. In another video, I will tell you how to impute categorical data. So let's start the video. Guys, if you talk about numerical data, there are two ways using which you can impute missing values. One is univariate imputation."
+    },
+    {
+      "start": 54.83,
+      "end": 86.38,
+      "text": "and the second one is multivariate imputation. What is the difference between the two? If you have multiple columns, let's say 1,2,3,4 and in a particular row, in column no.2, some value is missing. Now if you use the remaining values of this column to fill this value, then that is univariate imputation."
+    },
+    {
+      "start": 86.38,
+      "end": 114.61,
+      "text": "So you can take out the mean of the remaining values, you can take out the median, you can select a value randomly from them. Basically, if you are applying any statistical technique on the same column, then you are doing univariate imputation. Whereas if I extend the same example, let's say these are our four columns and again in a particular row, we have a single missing value and to fill it, if you"
+    },
+    {
+      "start": 114.61,
+      "end": 144.37,
+      "text": "3, 4 and 1, you are taking the help of all 3 values. Then this is multivariate imputation. Here we will study 2 techniques in multivariate. We will study KNN imputer and we will study iterative imputer. We are studying these 2 in different videos. So in today's video, we are focusing on univariate imputation and that too on top of numerical data."
+    },
+    {
+      "start": 145.26,
+      "end": 172.4,
+      "text": "This is applicable to Univariate and Multivariate Categorical Data but what we are going to study today is going to be all about Numerical Data. Now we will see 4 different cases. We will learn to fill values in 4 different ways. First would be fill mean and median values. This is the simplest technique. Second we will learn Arbitrary"
+    },
+    {
+      "start": 173.04,
+      "end": 201.25,
+      "text": "fill any value, 100, 99, 999, minus 1 fill any one value, third we will learn how to use end of distribution to fill missing values, I am not telling about this yet and lastly randomly fill any value and lastly I will also teach you how to select best technique out of these 4"
+    },
+    {
+      "start": 201.25,
+      "end": 231.25,
+      "text": "uh using scikit-learn okay so that is the agenda for this video and there is a chance to be a bit patient so let's start with mean and median imputation"
+    },
+    {
+      "start": 231.25,
+      "end": 259.74,
+      "text": "median imputation means wherever you have a missing value instead of that you can replace this whole distribution with mean or median value. You can use any of the two. Now many people ask when to use mean and when to use median. It is a very simple thing. If your distribution is very normal normally distributed then"
+    },
+    {
+      "start": 259.74,
+      "end": 289.94,
+      "text": "So it is very simple, you can use mean, actually mean, median and mode will behave the same. If your distribution is a little skewed, like this, then in this case your mean shifts a little, so median is a better candidate. So I hope you are understanding this thing. Now what is the benefit of mean and median imputation? What is the benefit? The first benefit is that this imputation technique is very simple."
+    },
+    {
+      "start": 290.38,
+      "end": 316.85,
+      "text": "i.e. simply calculate mean or median and replace all the missing values. This is very very easy to implement. Second, when you deploy your machine learning model on server, then it becomes very easy to re-create or re-use it. Simplicity is very important. Second, actually there is no other benefit of it."
+    },
+    {
+      "start": 316.85,
+      "end": 345.31,
+      "text": "It's just simple. There is no other reason. It will give you a good result if you have less missing values. If you have more missing values, let's say more than 5% missing values, then it won't be as reliable. So sometimes you can do it in a hurry, but mostly you won't use it. At least you won't use it in production. What is its disadvantage? Its biggest disadvantage is that"
+    },
+    {
+      "start": 345.31,
+      "end": 372.24,
+      "text": "that it changes the shape of the distribution when there were missing values, the distribution was like this and when you replaced it with a mean value, the shape of the distribution was like this so it changes the distribution and this is obvious if you replace everything with a mean, the shape of the distribution will change second, outliers come here"
+    },
+    {
+      "start": 372.59,
+      "end": 403.68,
+      "text": "I will show you practically, there are some extra outliers which are not outliers. Your system starts considering them as outliers. Third is, the age of your column, its relationship with other columns, there are some changes in that also. So this is called co-variance or in co-relation, changes. And all these three things are not good."
+    },
+    {
+      "start": 403.68,
+      "end": 434.22,
+      "text": "if you talk about machine learning, your distribution should not change a lot, outliers should not come without talking and your variable, whose values you are filling, its relationship should not change with others when you are filling values. So all these three things are wrong. So you have to do it by looking at it. Sometimes you will get this work, but it is mostly risky. Now when should you use it? When to use? In two cases, first when data is"
+    },
+    {
+      "start": 434.38,
+      "end": 463.98,
+      "text": "missing completely at random"
+    },
+    {
+      "start": 463.98,
+      "end": 493.68,
+      "text": "So now let's just see how the practical coding of mean and median is done. So this is the whole thing related to mean-median. Now let's switch to the coding part. Here I will show you two different ways of imputation of mean-median encoding. One using pandas. There is a function called fill enable, you can use that. Or you can use scikit-learn. Now honestly you should use scikit-learn."
+    },
+    {
+      "start": 493.68,
+      "end": 522.67,
+      "text": "But the problem with scikit-learn is that the code is a little difficult to write. And when you transform your columns, it turns your data frame into a numpy array. So it's hard to see. So these are the two key disadvantages. But apart from that, it is useful when you use scikit-learn because you can put the same thing in the pipeline. You can put a grid search cv on it. You can use the same thing"
+    },
+    {
+      "start": 522.67,
+      "end": 552.9,
+      "text": "you can put it in production so you should do it in the end using scikit-learn so I am telling you both approaches I will also show you how to do it in pandas and I will also show you how to do it in scikit-learn rest you decide on your own which one you want to do I would suggest do it with scikit-learn anyways I have imported these libraries and I have taken a dataset of titanic I have made some changes in it I have kept only 4 columns I have removed the rest this kind of"
+    },
+    {
+      "start": 552.9,
+      "end": 580.03,
+      "text": "This is my version of Titanic. Age, fare, family. Family is actually the summation of parent, child and sibling spouse. And survived column. So I have these 4 numerical columns. And what I have done intentionally is that there was already missing data in age. You must know. I have randomly introduced missing data in fare. Around 5%. I will show you. So if I show you this."
+    },
+    {
+      "start": 580.03,
+      "end": 609.06,
+      "text": "df.isnull.mean you can see in age 19% data is missing in fair I have removed 5% data from myself in family no data is missing, in survive no data is missing so what is my work, what is my target in this video that I have to impute the missing values of age and fair, have to fill using mean median imputation so first I will show you, first of all what you do is you do train test split"
+    },
+    {
+      "start": 609.06,
+      "end": 638.72,
+      "text": "You have always done this. After doing train test split, this is my shape. 712 rows are coming in X train and 179 rows are coming in X test. I don't know what I said but whatever it is. And now if you see in X train, there are so many missing values. Around 20% in age and around 5% in fare. It is uniformly divided in train and test. Now what did I do? I took out the mean of age and median of age."
+    },
+    {
+      "start": 638.72,
+      "end": 667.26,
+      "text": "I took out fair's mean and fair's median because I have to fill it with these values and I stored it in these 4 variables. The code after that is very simple. I made 4 new columns for 2 for age and 2 for fair. So in the first age column I am replacing it with median and in the second one I am replacing it with mean and I am applying the same thing on fair. So you can see x strain's age"
+    },
+    {
+      "start": 667.26,
+      "end": 692.08,
+      "text": "Fill NA, medium age. X-strain's age, fill NA, mean age. Okay? And when I run this, you can ignore the warnings at this point. We are actually making changes on a portion of the data frame, so that warning is coming. It's okay. There is no problem. And now I have sampled X-strain. So you can see, this is my original age column, which has missing values. And this is my"
+    },
+    {
+      "start": 692.08,
+      "end": 722.02,
+      "text": "imputed age column mean ke hisaab se toh isme jitne bhi missing values hongi jaise yaha pe dekho let's hope ki aa jaye jaise haan yeh dekho age mein yeh missing value hai yaha pe yeh impute ho gaya mean value se aur baaki sari values as it is same rehenge jaha bhi missing values hongi waha pe bas aapka sorry this is median yeh median se replace hua yaha pe yaha pe aapka mean se replace hua take hai aur bilkul same cheez maine apply kiya hai fair ke upar"
+    },
+    {
+      "start": 722.02,
+      "end": 751.98,
+      "text": "So I used pandas to do my work Now after that what you should do, whenever you do these imputations You should look at 3-4 things, first of all you should look at variance that what has changed in variance Variance means how much you are deviating from the mean Generally when you do mean-median imputation, then what happens is that your variance shrinks Because if your higher values go to the mean, then obviously your variance will reduce, because what is variance?"
+    },
+    {
+      "start": 751.98,
+      "end": 779.3,
+      "text": "the squared sum of the distance from the mean. So here you can see that the age variable in the original data had a variance of 204. But when I applied the median imputation, it became 161.98. And when I applied the mean imputation, it became 161.82. So you always have to remember this thing that whenever you apply the mean or median imputation on any distribution or numerical data, your variance will shrink."
+    },
+    {
+      "start": 779.3,
+      "end": 803.7,
+      "text": "You just have to be careful that it doesn't shrink too much. There shouldn't be drastic changes. If drastic changes are happening, then that is a red flag. Same with FAIR. In FAIR, we have 2, 4, 4, 8 variants. And it didn't reduce too much. And the reason for this is that there are very few missing values in FAIR. So that's why there weren't many changes. In AIR, in age, there are 20% missing values."
+    },
+    {
+      "start": 803.7,
+      "end": 832.26,
+      "text": "then there is a big change. I am repeating again and again, I am sorry. In the case of age, you have to be a little careful that what you have done may not give you such good results. So I hope you are understanding till here. The second thing you should know is how the distribution has changed. So I have written this code and this is the change of fare and this is the change of age. So in age, you can see that the blue curve is my original age."
+    },
+    {
+      "start": 832.26,
+      "end": 862.11,
+      "text": "the original distribution which has missing values and this orange and this green this is my median and mean distribution and you can see your distribution has changed a lot i.e. at the center it has become a little bigger, it has become longer the reason for that is that at your mean and median there are more values so because there are more values at the center the probability there is higher so this is a little red flag this type of drastic change should not happen if I am applying the same thing on fair"
+    },
+    {
+      "start": 862.11,
+      "end": 885.15,
+      "text": "So you would see that you are seeing only one curve, and the reason is that all three curves are overlapping on each other. This means that the distribution before and distribution after imputation, both in the case of mean and median, both are exactly almost same, almost same in fact. I can see a little bit of orange shade here and there."
+    },
+    {
+      "start": 885.15,
+      "end": 911.86,
+      "text": "But apart from that, it's good. You should not be afraid of this. This is fine. If the distribution is same, that is a green flag that you can do this thing. And lastly, you should check the co-variance that how is your co-variance. Means your column has not changed its interaction with the rest of the columns. For example, if you look at the age interaction with fair, it was 70."
+    },
+    {
+      "start": 911.86,
+      "end": 933.71,
+      "text": "covariance was 70, with family it was minus 6.49, if you talk about age mean, now it is 55, so the interaction with fair was reduced, and with family also there are some changes, and same goes with age median, here also there are changes,"
+    },
+    {
+      "start": 933.71,
+      "end": 962.96,
+      "text": "Again, changes are not good. A lot of changes are not good. And you can run the same thing on correlation. Although, you will see small changes in correlation. Because correlation is between minus 1 to 1. There is no such limit in covariance. So, yeah. And lastly, you should run boxplot. Like here, when I run boxplot on age median and age mean. So you can see, in my original data, there were very few outliers."
+    },
+    {
+      "start": 962.96,
+      "end": 990.66,
+      "text": "but as soon as I ran age median, I mean I imputed the missing values from median so my IQR, interquartile range, shrank and because of that, both my sides got outliers which are not normally considered as outliers so again, this is also not good and this same behavior is in the case of mean and median so this is also a red flag and if you talk about this, if you talk about fair then in fair, you would see that there are no changes in before and after"
+    },
+    {
+      "start": 990.66,
+      "end": 1019.2,
+      "text": "your IQR is the same, your outliers are the same, so there is no major change. So in short, if we talk about now, so if you ask me, I would have used mean-median imputation for fair because there were no red flags whereas for age, I don't do it because consistently I am getting red flags. Covariance correlation is changing, outliers are coming, distribution is changing, all this is not good. You will find a better imputation technique than this."
+    },
+    {
+      "start": 1019.2,
+      "end": 1047.63,
+      "text": "Lastly, I will show you how you can use scikit-learn. I did the same thing again. I took the train test split on the same data. Now I made two imputers. By the way, I am going to use this class called Simple Imputer. It is a scikit-learn class. In this, you have only these values. These are the parameters. Missing values. If you want, you can do it on NAND or you can replace 0. You can replace any value. You can consider any value as a missing value."
+    },
+    {
+      "start": 1047.63,
+      "end": 1076.3,
+      "text": "But generally people keep np.nan, that is the default value. You don't have to do anything more than this. After that, you are asked what is the strategy? In strategy, you have options mean, median, most frequent. You use most frequent when you have categorical data. Basically mode. And lastly constant. We will use this when we use arbitrary. After a while. I will show you, don't worry. Fill value you use when you have a constant strategy. Which we will discuss after a while."
+    },
+    {
+      "start": 1076.3,
+      "end": 1105.66,
+      "text": "And apart from this, what else is there? There is one thing called an ad indicator. I will tell you this separately. But yeah, this is what simple imputer is. So what did I do? I have two different simple imputers. Now what am I doing? I just want to show you that you can use a simple imputer in two different columns in a single data and use two different strategies to impute missing data. Basically, in simple words, I am on the age column."
+    },
+    {
+      "start": 1105.66,
+      "end": 1132.21,
+      "text": "I am applying median and I am applying mean on fair column. I just wanted to tell you this, I said a very complex statement. But what I want to do is, I want to show you that if you want to use different strategies on different columns in the same data, then how can you do it. So that's what I have done here. I made imputer 1, simple imputer, strategy median, simple imputer, strategy mean. There are two different imputers and then I made a column transformer."
+    },
+    {
+      "start": 1132.21,
+      "end": 1160.54,
+      "text": "In column transformer, I have passed these two things. So in the first imputer, I have passed age and in the second imputer, I have passed fare. So this will make sure that on age, it will be median and on fare, it will be mean. It is random, I have not decided anything just to show it. Then what we did is trf.fit. In this step, it will be trained and here you can see what is the statistics of imputer 1."
+    },
+    {
+      "start": 1160.54,
+      "end": 1186.59,
+      "text": "you can see 28.75, so this is actually median value of age and similarly when I put statistics on second one, so this is 32.61 this is your mean value of fare, now you don't have to do anything in last step, you have to put this transform on x train and also on x test and by doing this your work will be done, here is your data"
+    },
+    {
+      "start": 1186.59,
+      "end": 1214.3,
+      "text": "So always remember one thing, never forget this, you will fit on training data, you will take out mean and median of training data, but you will transform on x-test also, to transform x-test also you will use mean value of training data. So always remember this, some people make mistakes here. Now we are done with the first strategy, now we will move on to the second one."
+    },
+    {
+      "start": 1214.3,
+      "end": 1240.98,
+      "text": "Arbitrary value imputation. So in arbitrary value imputation what you do is that you fill all the missing values with a value. It could be any value. Mostly this technique is used in the case of categorical variables. There you replace all the missing values with the word missing."
+    },
+    {
+      "start": 1242.67,
+      "end": 1271.12,
+      "text": "so that your ML model can understand that data was missing here and it can somehow differentiate your ML model from those observations which had data vs those observations which did not have data. So that is why you use this technique in categorical data but you can use this same technique in numerical data as well."
+    },
+    {
+      "start": 1271.12,
+      "end": 1298.94,
+      "text": "In the case of numerical what you do is you use some arbitrary number. So it could be 0 or it could be minus 1 or it could be 99 or 999. Something which is not in your data. Like if you are talking about age then you can put 99 or minus 1. So it is up to you. The whole idea is that you want to create a difference between such observations."
+    },
+    {
+      "start": 1298.94,
+      "end": 1329.84,
+      "text": "where there is data vs such observations where there is no data. That is the whole idea behind this technique. The benefit here is that you can apply this very easily. Easy to apply. And the disadvantages are the same as in your last technique. First, your graph or pdf"
+    },
+    {
+      "start": 1330.1,
+      "end": 1352.82,
+      "text": "it gets distorted. Second, your variance also changes. And third, your co-variance or correlation with other columns also changes. So co-variance also changes. But still you do it because you want to create difference."
+    },
+    {
+      "start": 1352.82,
+      "end": 1381.55,
+      "text": "Again, this technique is not used that much, especially if you are talking about numerical data. But since we are covering everything, I am telling you this technique too. Now I will quickly show you how the whole thing will look in the code. I have written exactly the same code on the same dataset. What I will do this time, you can see what I am doing this time, I am making two new columns per missing column."
+    },
+    {
+      "start": 1381.55,
+      "end": 1410.59,
+      "text": "per missing value column. For age, I am creating age underscore 99 column in which I am replacing all the missing values with 99 and age minus 1 is a new column where I am replacing all the missing values of age with minus 1 and same with fare, in fare I am replacing it with 999 and minus 1 and after doing this if you notice then your variance will change you can see"
+    },
+    {
+      "start": 1410.59,
+      "end": 1438.08,
+      "text": "Variance was 204 initially, after doing 99, it became 951 and after doing minus 1, it is still more and same goes with your fair column, it became 2448 to 47000 but again there is no problem in this, this whole technique is done so that you can create a difference if you talk about distribution, you can see the distributions here"
+    },
+    {
+      "start": 1438.08,
+      "end": 1467.6,
+      "text": "the blue one is your normal with missing values the orange one is your 99 and here you can see that you have come down from the mean and you have another kind of peak on the side of 99 because there are a lot of values of 99 similarly in the case of age-1, you have this peak because there are a lot of values of negative 1 and I have run the same thing on a fair"
+    },
+    {
+      "start": 1467.6,
+      "end": 1493.58,
+      "text": "You can see it once. If you analyze covariance, you will see that it changes. So there is nothing new here. And same goes with correlation. And if you want to use it in scikit-learn, then this is exactly the same technique. What do you do here too? When you are simply calling the class, you make the strategy constant. And whatever fill value you want to give, you can give it. I have written a code here that you"
+    },
+    {
+      "start": 1493.58,
+      "end": 1525.09,
+      "text": "how to fill two different values on two different columns you can just go through the code you won't find anything new here so in summary when you replace with an arbitrary value there are two conditions, I forgot to mention one important thing you do this especially when you feel that data is not missing at random this is very important"
+    },
+    {
+      "start": 1525.09,
+      "end": 1554.82,
+      "text": "you replace it with mean and median when you feel that data is completely missing at random here if you feel that data is not missing at random means it is missing in chunks here it is not random then there you use this technique that you just tell that data is missing here rest of the work is handled by algorithm but again this technique is not used that much considering there are better techniques available than this but if you wanted to study then you studied"
+    },
+    {
+      "start": 1554.82,
+      "end": 1582.02,
+      "text": "Now we are going to discuss next, end of distribution imputation. See, this imputation technique is just an extension of last one. Arbitrary value imputation, which we have seen before. In arbitrary value imputation, you replace missing values with any arbitrary number. Now what happens is, finding arbitrary value is little difficult."
+    },
+    {
+      "start": 1582.02,
+      "end": 1612.1,
+      "text": "best possible value is difficult to find. So in this comes the end of distribution imputation. Here what you do is that you take the value of the end of your distribution instead of 99 or 999 or minus 1. Meaning there are two cases here. If the column on which you are putting this imputation is normally distributed. Then you"
+    },
+    {
+      "start": 1612.1,
+      "end": 1641.34,
+      "text": "use this value to do imputation mean plus 3 times sigma sigma means standard deviation or you use mean minus 3 times sigma because you might know that on one standard deviation 34% population is there 64% here and on two standard deviation"
+    },
+    {
+      "start": 1641.34,
+      "end": 1664.75,
+      "text": "3 goes to 87 and 3 goes to 97. So whatever is on this side of 3 is the outlier. So you replace all the missing values with that outlier value if your data is normally distributed. If your data is skewed, then you use the IQR proximity rule. You call it IQR proximity rule."
+    },
+    {
+      "start": 1664.75,
+      "end": 1695.22,
+      "text": "Q1-1.5 times IQR if you have skewed data Q3-Q1"
+    },
+    {
+      "start": 1695.22,
+      "end": 1724.74,
+      "text": "This is basically 25th percentile Q1 and 75th percentile is Q3. So in short, if I summarize, End of Distribution Imputation and Arbitrary Value Imputation are same thing. In Arbitrary, you replace missing value with any number. Because end goal of both the imputations is to tell that there is missing value here. The importance of missing value"
+    },
+    {
+      "start": 1724.74,
+      "end": 1746.83,
+      "text": "you have to bring it to the surface, so either put this value which is not in your data or you can take these extreme values which are at the end of your distribution so that it doesn't mismatch with the values of the data. So in both the cases you are doing the same thing, you are just taking the missingness, the missingness feature in the data"
+    },
+    {
+      "start": 1746.83,
+      "end": 1775.15,
+      "text": "you are presenting it in front of your model. So either you do it using arbitrary where you take any random number which is not in the data or you use end of distribution imputation where you use these techniques to find out that number. So I am not coding it separately. Here the same things are applicable. Here also when you will apply it, the benefit is that again it is easy to use. Calculating these values is not a big deal."
+    },
+    {
+      "start": 1775.15,
+      "end": 1804.88,
+      "text": "and this advantage will remain the same your pdf will change, your covariance will change your variance can increase and when to use this specially? when your data is not missing at random if you are understanding that your data is not randomly missing then you will use this just like arbitrary one"
+    },
+    {
+      "start": 1804.88,
+      "end": 1833.89,
+      "text": "third technique. Now let's discuss our fourth technique that is random sample imputation. In fact, let's do one thing guys. These two remaining topics, random sample imputation and how to select best imputation technique automatically. I will make a separate video on these two topics because I think this video has already become too long, almost 30 minutes or more. And the good part is that random sample imputation is a special technique."
+    },
+    {
+      "start": 1833.89,
+      "end": 1862.56,
+      "text": "This is applicable to categorical data as well as numerical data. There are some great things in this. We will discuss this in another video. And same with this topic, automatically select best imputation technique. Let's not cover these topics in this video. In this video, you just need to understand these three techniques. Mean, Median, Arbitrary and End of Distribution."
+    },
+    {
+      "start": 1862.56,
+      "end": 1880.61,
+      "text": "Yeah, I hope you understood the video. It might have been slightly technical, but if you use the notebook properly, then I think you will understand. So, that's it for today's video. Thanks for watching. Bye."
+    }
+  ]
+}

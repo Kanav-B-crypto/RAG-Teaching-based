@@ -1,0 +1,16 @@
+# Core RAG pipeline
+langchain-core==1.6.0
+sentence-transformers==6.0.1
+chromadb==1.5.9
+numpy==2.2.6
+groq==1.7.0
+python-dotenv==1.2.3
+streamlit==1.63.0
+
+# Speech-to-text (stt.py). Only needed for a full rebuild from the videos.
+faster-whisper==1.2.1
+
+# CUDA libraries faster-whisper loads on Windows (see the PATH fix in stt.py).
+# Skip these if you run stt.py on CPU.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.24.0.43

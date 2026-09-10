@@ -1,0 +1,188 @@
+{
+  "number": 19,
+  "title": "what are outliers",
+  "video_id": "Lln1PKgGr_M",
+  "duration": 1026.9060625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.73,
+      "text": "Hi guys, welcome to my YouTube channel. We are doing feature engineering and now we will cover a very important aspect of feature engineering in the next 3-4 videos. That is outlier detection and removal. I hope you know about outliers, what are outliers and how to create problems in machine learning. If you don't know, it's okay. In the next 3-4 videos, we will study everything about outliers. What are outliers? Why do outliers appear in data?"
+    },
+    {
+      "start": 29.73,
+      "end": 56.98,
+      "text": "What difference does it make and how to remove them? We will discuss all this in the next 3-4 videos. In today's video, our entire end goal is to learn about outliers. A quick introduction about outliers. What kind of scenarios can trouble you? How can we remove them? We will take an overview of them. So let's start. So what are outliers? I guess you must have heard about it."
+    },
+    {
+      "start": 56.98,
+      "end": 83.54,
+      "text": "Whenever I take a class, I always want to tell the students through an analogy, Sharma ji ka beta, it's basically that guy in your class, who is crying even after getting 99 marks, even though the entire class is ready to pass, that guy is the outlier. So in simpler words, a data point or an observation, which behaves very differently from the rest of the data points,"
+    },
+    {
+      "start": 83.54,
+      "end": 110.75,
+      "text": "Think about how problematic this is. If you are training a machine learning model and there are outliers in your data, then your machine learning model can get distracted by those outliers. It's very simple. Everyone is sitting in a class and we thought let's find out how much is everyone's salary. Everyone's salary is 20,000, 30,000, 40,000. And Bill Gates sat in that class or Elon Musk sat in that class. Now imagine the mean salary of that class."
+    },
+    {
+      "start": 110.75,
+      "end": 139.71,
+      "text": "Salary will be in crores, maybe more than that. But is it a true representation of your data? No. So you can see how simply outliers can come into your system and spoil your system. So that is why in machine learning, outliers are treated very carefully. It is removed or it is improved. Okay, so let me give you an example of how outliers are problematic for your machine learning model. So let's say we have"
+    },
+    {
+      "start": 139.71,
+      "end": 168.91,
+      "text": "a data where we have student's data that how many hours students studied in a semester and how many marks they got let's say simple regression task and we noticed after collecting the data that our outcome i.e. our data is kind of linear here are hours and marks"
+    },
+    {
+      "start": 168.91,
+      "end": 198.06,
+      "text": "So you can see that there is a linear trend in our data that the more hours you are studying, the more marks you are getting. But then we realized that in our data, one or two students are here. Meaning they studied very little, but their marks have increased a lot. Basically, Einstein's students, whoever they are. I mean, there are such people who study very little and get more marks and make us jealous."
+    },
+    {
+      "start": 198.06,
+      "end": 225.7,
+      "text": "But what will be the problem with this? Let's say if you are fitting a linear regression model on this, then the linear regression model without outliers would be something like this. Right? But just because there are outliers in your data, there is a great chance that your model will be something like this. Right? Now obviously this is not the correct representation of your data. These two outliers are pulling your line towards them. Because"
+    },
+    {
+      "start": 225.7,
+      "end": 255.18,
+      "text": "Linear regression works like this. But this line should have been there. So you can clearly see that your model failed. Now when new test data will come, it will be here. Your linear model will perform badly. Just because when you trained it, there were outliers in the data. So outliers are quite dangerous. The worst thing is that they are hidden. They are not visible. But they will make your life difficult."
+    },
+    {
+      "start": 255.22,
+      "end": 284.83,
+      "text": "One more thing about outliers is that outliers are not always dangerous. Whether outliers are dangerous or not is also a very important thing. As a data scientist, you should know when an outlier is dangerous and you should remove it and when it is not dangerous and it is a part of data and you should keep it. This is also a very important part. So let's discuss when you should remove outliers."
+    },
+    {
+      "start": 284.83,
+      "end": 312.35,
+      "text": "of keeping them. For example, if you take a scenario here, let's say you were collecting age data and by mistake someone told you their age is 300. Now this is a pure outlier because someone's age cannot be 300. It cannot be a human being's age at all. So 300 is wrong. Now that person's age is 30 or 3."
+    },
+    {
+      "start": 312.35,
+      "end": 343.34,
+      "text": "or what is it, I can't guess. Basically, I don't have any way left to find out what should I put there. So in such scenarios, you should remove these outliers. But sometimes what happens is that outliers are important for the system. In fact, sometimes there are anomaly detection algorithms. Anomaly detection algorithms. Right, like you want to find out that something is going wrong in the credit card. Something is going wrong in the credit card transactions."
+    },
+    {
+      "start": 343.34,
+      "end": 373.06,
+      "text": "So there you actually want to catch the outliers. So if you remove the outliers, then you will not see any problem. So that's what I am saying, whether to keep the outliers or not, this is something to think about. And it will take a lot of your mind, what is the problem statement and how did it come in the outlier system, you will have to think about all this. Sometimes the outliers turn you around and give you a little more knowledge."
+    },
+    {
+      "start": 373.06,
+      "end": 402.38,
+      "text": "For example, if we discuss the previous example here, these two students are actually outliers, no doubt they are outliers, but they are the students studying in the college. So if you want to remove the outliers here, then one way can be that you remove these two students. Or another way can be that you make a column by saying people's IQ and take reading from it."
+    },
+    {
+      "start": 402.38,
+      "end": 431.62,
+      "text": "then maybe their outlier behavior can be justified from this IQ column. So I am saying that the worst thing about outliers is that what to do with outliers is very difficult to understand. You will know that there is an outlier. What to do with an outlier, it takes a lot of effort to think about it. You have to keep it, you have to remove it, or you have to make changes in it, you have to look at it very carefully."
+    },
+    {
+      "start": 431.62,
+      "end": 462.8,
+      "text": "So what is the effect of outliers on machine learning algorithms? I have clearly shown you that my linear regression model is going like this, obviously the performance will be bad. So there are certain set of machine learning algorithms on which outliers have a very bad impact. Their examples are linear regression, logistic regression, adaboost which is a very famous algorithm."
+    },
+    {
+      "start": 462.8,
+      "end": 493.15,
+      "text": "It is an ensemble technique. Outliers have a lot of impact on this too. And even in deep learning, outliers make a lot of mistakes. So these are 3-4 classes of algorithms where outliers create a lot of impact. And what is a common pattern in all these algorithms is that you calculate weights here. So if you ever want to know whether outliers will impact my machine learning algorithm or not,"
+    },
+    {
+      "start": 493.15,
+      "end": 514.69,
+      "text": "So a simple way to think about it is, are you working on a weight based algorithm? Linear regression, logistic regression, even AdaBoost and in deep learning, weights are calculated. So on all of these, outliers have an impact. Then there are some algorithms like tree based algorithms, decision trees,"
+    },
+    {
+      "start": 514.69,
+      "end": 541.82,
+      "text": "Random Forest, Gradient Boosting, XGBoost, they don't have much impact on outliers because they actually cut your data space, like depending on the condition, they cut your access. So here actually outliers don't have as much impact as they do on linear models and such models. Anyways, if you have outliers in your data, then you will have to treat it, you will have to fix it."
+    },
+    {
+      "start": 541.82,
+      "end": 570.96,
+      "text": "It is a good practice. Because you don't do this that you apply only one class algorithm in a problem. You try all the algorithms. So in that case, you have to treat outliers. Next question is how to treat outliers? Let's say you know that there are outliers in the data. So what do you have to do? Precisely, you do two main things. First is trimming. The first thing that you do is trimming. Basically, your outliers"
+    },
+    {
+      "start": 570.96,
+      "end": 601.04,
+      "text": "2 students were outliers, remove them completely. Now the problem with this approach is that if there are too many outliers, then your data will become thin. Thin means less. And the benefit of this approach is that it is very fast. The second approach is called capping. Capping means"
+    },
+    {
+      "start": 601.04,
+      "end": 630.26,
+      "text": "Always remember one thing, your outliers are always on the side of less or more. There won't be an outlier in the middle. If we talk about salary, who will be the outlier? The one who earns a lot or earns very less. There can't be an outlier who earns less in the middle. If we talk about marks term, there is an outlier with more marks and an outlier with less marks. There is no average marks outlier. So what you have to do is put a limit on the outlier. Everything above this is an outlier, everything below this is an outlier."
+    },
+    {
+      "start": 630.26,
+      "end": 659.66,
+      "text": "give this number to all the points in front, say this is 1 so whatever was less than 1, you gave 1 to all and you said this is 90 so whatever was more than 90, you gave 90 to it so this is called capping so this is also used a lot, trimming and capping and apart from this, there are 1-2 techniques which are used sometimes but not that much 1st is to treat like missing value"
+    },
+    {
+      "start": 659.66,
+      "end": 684.4,
+      "text": "consider your outlier as missing value and treat it accordingly we have done a lot of discussion on missing values you can apply all those techniques assuming outlier is missing and the fourth one is that you do discretization we have also studied this what do you do in discretization you take a numerical data like age"
+    },
+    {
+      "start": 684.4,
+      "end": 713.82,
+      "text": "If you discretize it from 0 to 10, 10 to 20, 30 to 40, then it will become a bracket of 90 to 100. So 90 and 100, you are considering them to be the same. So if 100 was an outlier, then it merged in the range of 90, so it is no longer an outlier. So this is also a way, but these two are used less. These two, trimming and capping, are used more."
+    },
+    {
+      "start": 713.82,
+      "end": 743.12,
+      "text": "In the next 3-4 videos, we will focus on trimming and capping. We will work more on these two. Next, you might think that there are outliers in the data. So how will we find out? There are 3 main ways to find out. Actually, there are more ways. But I will tell you the 3 most important ways. By using which you can find out that in which column you have outliers. First of all, if your column"
+    },
+    {
+      "start": 743.15,
+      "end": 773.01,
+      "text": "the column you are working on is normally distributed means its distribution is like this then it is very simple because what is the speciality of normal distribution that your this is normal distribution right so you can see that in one standard deviation means between minus one standard deviation to plus standard deviation there are 68% observations between two standard deviations"
+    },
+    {
+      "start": 773.01,
+      "end": 802.82,
+      "text": "I guess 95% observations are there and between 3 standard deviations 99% observations are there. So if any of your particular observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus 3 standard deviation, means if any of your observation is outside the mean plus minus"
+    },
+    {
+      "start": 802.82,
+      "end": 829.42,
+      "text": "If it is outside this range, means if it is bigger than this and smaller than this, then in that case you can treat it as an outlier. So this is a very famous technique. We will read a little further, Z-score based treatment. There you will see that we are finding outliers in exactly this way and then we are treating them. But this is strictly applicable when your data is outside this range."
+    },
+    {
+      "start": 829.42,
+      "end": 857.73,
+      "text": "normally distributed or close to normally distributed means either it is a perfect normal distribution or if there is a little plus or minus then it will work. The second way is that suppose you don't have a normal distribution in the data and your data is a little skewed something like this or something like this. The data is skewed, right or left skewed. In that case, you can use interquartile proximity"
+    },
+    {
+      "start": 857.73,
+      "end": 887.58,
+      "text": "We have already discussed this. You basically plot a box plot and in box plot you use this formula of minimum value and this is of maximum value. Here Q3 is 75% and Q1 is 25%. So your minimum value is Q1-1.5 times IQR. What is IQR? This is Interquartile Range."
+    },
+    {
+      "start": 887.58,
+      "end": 915.84,
+      "text": "If any number is smaller than this, then it is an outlier. And if any number is greater than Q3 plus 1.5 IQR, then you can also treat it as an outlier. This is also a very famous method. And you use this when you have skewed distribution. One last method that you use sometimes, that is percentile based approach. So if you have any distribution,"
+    },
+    {
+      "start": 915.84,
+      "end": 945.26,
+      "text": "you can apply this approach on it that if your observation is 97th or in some cases even 99th percentile if it is outside 99th percentile then it is an outlier and if it is below 5th percentile like here it is given 2.5 it is on its own, you can select according to you depending on the business problem so if it is before 2.5 or before 5 then you can treat it as an outlier"
+    },
+    {
+      "start": 945.26,
+      "end": 977.14,
+      "text": "So these three are the most important techniques that you will see when you study on this topic. There are some other techniques as well, but they are outside the scope of our course. Now, I will quickly tell you which techniques we are going to use. Actually, we will use four techniques for this whole thing. We will study one, Z-score treatment, which we studied in the first one."
+    },
+    {
+      "start": 977.14,
+      "end": 1008.56,
+      "text": "normal distribution IQR based filtering boxplot percentile vincerization"
+    },
+    {
+      "start": 1008.56,
+      "end": 1026.91,
+      "text": "So, that's it about this video. I hope you got an introduction on what are outliers. Now, we will study all the techniques one by one and learn how to handle outliers. So, that's it for the video guys. Thanks for watching. Bye."
+    }
+  ]
+}

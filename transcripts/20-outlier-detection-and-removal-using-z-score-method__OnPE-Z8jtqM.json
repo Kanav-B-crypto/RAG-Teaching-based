@@ -1,0 +1,193 @@
+{
+  "number": 20,
+  "title": "outlier detection and removal using z score method",
+  "video_id": "OnPE-Z8jtqM",
+  "duration": 1065.9060625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.97,
+      "text": "Hey guys, welcome to my YouTube channel. We are studying Outlier Removal and Detection. And in the last video, we studied Introduction to Outliers. In this video, we are going to learn various techniques which you can use to detect and remove outliers. So, first of all, we will study the most famous technique that is Z-score technique. It's called Z-score Outlier Detection and Removal. So, let's start the video."
+    },
+    {
+      "start": 29.97,
+      "end": 59.94,
+      "text": "So this technique has an assumption that whichever column you are working on, that column should be normally distributed or almost normally distributed. So I hope you already know what normal distribution is. It's a very famous thing in statistics. A normal bell curve looks like this. It means that many of your values are in the center and less values"
+    },
+    {
+      "start": 59.94,
+      "end": 88.18,
+      "text": "both are at the end. So this is a bell curve and in nature it shows a lot of places. Your people's height, weight, marks in the exam. All these things follow a bell curve in nature, follow a normal curve. Now, what is the best part of the normal curve? Here you can always believe like a rule that from your mean"
+    },
+    {
+      "start": 88.18,
+      "end": 119.14,
+      "text": "at a distance of 1 standard deviation from your mean at a distance of 1 standard deviation from both sides 68% population will lie means if you take out a range if you have any data you can take out its mean you can take out its standard deviation so if you do this calculation mean plus 1 multiplied by standard deviation"
+    },
+    {
+      "start": 119.14,
+      "end": 149.84,
+      "text": "mu plus standard deviation mu minus standard deviation"
+    },
+    {
+      "start": 149.84,
+      "end": 176.56,
+      "text": "so your 99.7 values comes under this range so people took an assumption, mathematicians, computer scientists took an assumption that if any value is out of these boundaries, sorry, if any value is out of these boundaries, this side or this side then you can treat it as an outlier"
+    },
+    {
+      "start": 176.56,
+      "end": 205.5,
+      "text": "And guess what, this assumption works very well in many scenarios. So this whole technique is actually quite simple. You just have to check on your column whether it is normally distributed or not. Or whether it is close to normally distributed or not. If it is, then what you do is you find this range. You find out this range. Mu minus 3 standard deviation. Mu plus 3 standard deviation."
+    },
+    {
+      "start": 205.5,
+      "end": 234.91,
+      "text": "and outside that range, all the rows are considered as outliers. Now you might be thinking, then why is this technique called Z-score? We have not calculated Z-score. If you know Z-score, then the formula to calculate Z-score is actually this. You get the transformed value of all your values by doing this."
+    },
+    {
+      "start": 234.91,
+      "end": 261.94,
+      "text": "divided by sigma means if you have a column called age and it has different values then for every value you will get x' you will get the transform value of 27, 32 and that is how you z transform the entire data but if you look carefully and if you consider this number as 3, transformed value as 3 then in a way you are doing the same thing"
+    },
+    {
+      "start": 261.94,
+      "end": 288.05,
+      "text": "Think about it, both are the same. When you are keeping things in this range, you are calculating Z-score of all the values and checking whose Z-score is between minus 3 to 3. Whenever you calculate this, you are actually calculating Z-score. And if it is between minus 3 to 3, because you are taking 3th standard deviation,"
+    },
+    {
+      "start": 288.05,
+      "end": 320.59,
+      "text": "it means it is not an outlier, if it is out of this range, it means it is an outlier now the question is, if a point is out of this range means it is an outlier, then what to do? then you have two possibilities, outlier detection is done but how to treat outlier? it has two possibilities, one is trimming and second is"
+    },
+    {
+      "start": 320.62,
+      "end": 352.22,
+      "text": "Assume that there are 5 values between these values. 5 observations are outliers. In case of trimming, you will remove those 5 rows. Assume that you had 1000 rows in the beginning. Out of those, 5 rows are outliers. You will trim them. In your new dataset, there will be 995 rows."
+    },
+    {
+      "start": 352.22,
+      "end": 381.5,
+      "text": "It's simple. Now in trimming sometimes the problem is that if there are too many outliers then a very significant portion of your data is being removed. So that is bad. So the way to avoid that is capping. In capping what you do is that these 5 people, depending on whether they are lower side or upper side, you cap their values. If it is maximum then it will be 3 and if it is minimum then it will be minus 3. That is what you do."
+    },
+    {
+      "start": 381.5,
+      "end": 409.42,
+      "text": "I will show you, suppose this is your age curve and your value of mu plus 3 standard deviation is 80, the upper limit of not being an outlier is 80 and mu minus 3 sigma is 5, the lowest limit of not being an outlier is 5. Now suppose your 3 values are outliers, one value is 85, one is 3 and one is 90."
+    },
+    {
+      "start": 409.52,
+      "end": 436.59,
+      "text": "So how will you transform these three, how will you cap? You will make 85 as 80, 3 as 5 and 90 as 80. This is what you do in capping. It is very simple, you are putting a cap that you can't go above this. If you go above this, then this will be your maximum value. And that's it. In this outlier removal technique, you just have to do this. I will quickly summarize this. First of all, you have to be sure that the column on which you are working,"
+    },
+    {
+      "start": 436.59,
+      "end": 461.18,
+      "text": "it is normally distributed or close to normally distributed it should not be very skewed because if it is very skewed then we have another technique for that which we will cover in the next video so you have to be sure that the data you have is normally distributed step 2, find out mean plus 3 standard deviation or mean minus 3 standard deviation, find out upper limit and lower limit"
+    },
+    {
+      "start": 461.18,
+      "end": 488.58,
+      "text": "and after that decide whether you want to trim or cap. Trim is very simple, remove everything and if you want to cap then replace outlier values with maximum and minimum values. That's it. It's that simple. Now I will quickly show you a code where I have used the same technique. So I have a dataset placement.csv"
+    },
+    {
+      "start": 488.58,
+      "end": 516.69,
+      "text": "In this dataset, if you see, we have 3 columns. This is a college dataset. In one column, there is a student's CGPA after 6 semesters. In 7 semesters, engineering students are placed in India. These are placement exam marks. If you are from an engineering college, you might know that before placement, there is an exam."
+    },
+    {
+      "start": 516.69,
+      "end": 543.73,
+      "text": "the aptitude test, coding test, English, etc. So these are the marks out of 100 in that test, how much did that child get. And after that, it is told whether that child got a placement or not. So you can see a child whose CGPA is 7.09, he scored only 19 marks, but he got a placement. This is a child whose CGPA is 6.98 and placement marks are 41, but he did not get a placement."
+    },
+    {
+      "start": 543.73,
+      "end": 571.55,
+      "text": "So whatever it is, this is the dataset that we have. Obviously, I have two columns about which I have to think whether there are outliers or not. One is CGPA, second is placement exam marks. So what I did first is I plotted the distribution of both. So this is the distribution of CGPA and this is the distribution of placement exam marks. And by doing this, I can clearly see that my CGPA is very well normally distributed."
+    },
+    {
+      "start": 571.55,
+      "end": 601.22,
+      "text": "But my marks are a little skewed. I mean, looking at this distribution, it seems that the exam was difficult because a lot of people scored less marks and then a lot of people scored more marks. So, it's a difficult exam, I guess. CGPA is uniformly distributed, so that is fine. So, I understood that we can apply our Z-score technique only on the first column, that is, the CGPA column. We cannot apply it on placement marks because this is skewed."
+    },
+    {
+      "start": 601.22,
+      "end": 630.3,
+      "text": "Okay, so what did I do now? I quickly showed you some statistics. What is the mean of CGPA? What is the standard deviation? What is the minimum value? What is the maximum value? And by doing all this, you can see that the mean value is 6.96. Means on an average 6.96 CGPA of children. In that, the standard deviation is 0.61. Minimum value of a child's mark is 4.89. And the mark of a child is 9.12."
+    },
+    {
+      "start": 630.3,
+      "end": 658.1,
+      "text": "and now what I did, I found boundary values, how? I did mean plus 3 standard deviation, this will be my upper limit and then I did mean minus 3 standard deviation, this will be my lower limit and you can see, this is my higher limit everything above this is outlier and 5.11 everything below this is outlier so now let's detect how many outliers are there in our data, I wrote a very simple code"
+    },
+    {
+      "start": 658.1,
+      "end": 685.26,
+      "text": "that if CGPA is more than 8.80 or CGPA is less than 5.11 show me those rows and after coding this you can see that I have seen 5 such kids whose marks are outside the allowed range so one kid has 4.92 and 8.87 is upper side 9.12 is topper 4.89 and 4.90 these are 5 kids"
+    },
+    {
+      "start": 685.26,
+      "end": 713.89,
+      "text": "and out of these 5, 4 has been placed, that is surprising but surprising in the sense that the lesser ones should not have been placed but I guess they are fordu so they are done, whatever it is, here are our outliers so now we know our outliers row no. 485, 995, 996, 997 and 999 these kids are our outliers, we have to remove them and there are 2 ways to remove them either we can go for trimming or we can go for removing"
+    },
+    {
+      "start": 713.89,
+      "end": 742.19,
+      "text": "So first I will show you trimming. So in case of trimming, you don't have to do anything. I wrote this simple condition that I only need those rows where CGPA is below 8.80 and above 5.11. And I put this data in a new data frame. And you can see there were 5 outliers. By the way, I had total data of 1000 students. You can see that. Maybe I didn't write it here."
+    },
+    {
+      "start": 742.19,
+      "end": 774.9,
+      "text": "The total data I have is of 1000 students. So there are 5 outliers, which means the new df will have less than 5 students. So our new data frame will have 995 rows. And there is a second approach too. Here you can create a new column. Calculate the z-score for each student. How is the z-score calculated?"
+    },
+    {
+      "start": 774.9,
+      "end": 805.25,
+      "text": "I have told you that this is the formula to calculate Z-score. This is the formula. Subtract every value from its mean value and divide it by standard deviation. So I did the same. I subtracted the entire CGPA column from its mean value and divided it by standard deviation. And after doing this, you can see that now I have a Z-score for every child. Now I have to keep only those children whose Z-score is in the range of minus 3 to 3."
+    },
+    {
+      "start": 805.25,
+      "end": 835.14,
+      "text": "Outside of that, both sides are outliers. So I checked how many people are ahead of 3. So you can see there are 2 kids, 8.87 and 9.12. Their z-score is more than 3. And less than minus 3 is of these 3 kids. 4.92, 4.89, 4.90. Okay. Now we don't have to do anything. We simply have to write this code. By the way, this is the way to show both of them together. 5 kids. And we don't have to do anything for trimming. We have to apply this logic again."
+    },
+    {
+      "start": 835.14,
+      "end": 865.07,
+      "text": "and when we applied this logic to our new df, we have exactly 995 rows so both the methods are same, there is no difference, I just showed you both now the thing is what if I want to cap them means I don't want to let them go out of maximum and minimum value without dropping them so what I did for that, I put upper limit and lower limit in a variable look at this, I put both of them in a variable"
+    },
+    {
+      "start": 865.07,
+      "end": 895.87,
+      "text": "so at this point if I show you then my upper limit is 8.80 and my lower limit is 5.11 now I have written a piece of code which is very simple I have written np.where in np.where you provide three things first condition second if that condition is true then with what value you have to replace that value and third if that condition is true"
+    },
+    {
+      "start": 895.87,
+      "end": 925.74,
+      "text": "if the condition is false then what to do? when you write np.where in np.where you pass three things x, y and z what is x? x is a condition what is y? y is if the condition is true then what to do? and what is z? if the condition is false then what to do? so I wrote here that np.where this is my condition"
+    },
+    {
+      "start": 925.78,
+      "end": 956.05,
+      "text": "that if my CGPA column's particular row's value is more than the upper limit then replace that value with the upper limit i.e. if the upper limit is 9 then replace it with 8.80 and if it is false then I added one more np.where condition and I wrote that if that value is less than the lower limit then replace it with the lower limit"
+    },
+    {
+      "start": 956.05,
+      "end": 984.64,
+      "text": "If both these conditions are not happening, then let the value be as it is. I hope you are understanding. Through very efficient code, I applied this logic that I am going row by row. I am checking the value of CGPA. If the value of CGPA is more than the upper limit, then I am converting it to the upper limit. If it is less than the lower limit, then I am converting it to the lower limit. If there is nothing between these two, means it is in the middle, then I am letting it be as it is."
+    },
+    {
+      "start": 984.64,
+      "end": 1013.92,
+      "text": "whatever value is coming from this, I am putting it back in the CGPA column and you can see that now when I am on the CGPA column, first of all, if I look at the CGPA column, if I take out the df.shape, you can see that I still have 1000 rows, nothing has been deleted and if I put describe on CGPA, you would see that our mean is almost the same, standard deviation is almost the same"
+    },
+    {
+      "start": 1013.92,
+      "end": 1044.32,
+      "text": "our minimum value is now 5.11 instead of 4.89 you can see up here we took out that our minimum value is 4.89 maximum value is 9.12 and after doing this step you would see maximum is 8.80 and minimum is 5.11 so we did capping so this is it guys this technique is very simple and very effective"
+    },
+    {
+      "start": 1044.32,
+      "end": 1065.91,
+      "text": "There is a restriction that it works only on normal distribution. But if you get normal distribution, then you can apply it without any tension. It is a very simple technique. It will give you good results. Now in the next video, we will discuss how to handle non-normal distributions. So that's it for this video. Thanks for watching. Bye."
+    }
+  ]
+}

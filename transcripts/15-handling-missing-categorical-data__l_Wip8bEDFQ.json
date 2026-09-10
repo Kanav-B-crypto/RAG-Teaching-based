@@ -1,0 +1,153 @@
+{
+  "number": 15,
+  "title": "handling missing categorical data",
+  "video_id": "l_Wip8bEDFQ",
+  "duration": 813.7060625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 31.25,
+      "text": "Hi guys, welcome to my youtube channel. We are studying how to impute missing values. In the last video, we studied how to impute numerical data. In this video, we will focus on categorical data. So let's start the video. So just like numerical data, you have 2-3 techniques in categorical data. Primarily, we will focus on 2 techniques. First is, replace most frequent values."
+    },
+    {
+      "start": 31.34,
+      "end": 58.78,
+      "text": "And second is to create a new category by the name of missing. There are some other techniques like filling with random values. But these techniques are applicable on numerical data as well. That's why I will cover them in a separate video. So let's start with the first one. Most frequent missing imputation."
+    },
+    {
+      "start": 58.78,
+      "end": 85.1,
+      "text": "so if you remember in numerical data if you had data which was missing completely at random and only 5% or less values were missing then it was suggested that you do mean or median imputation basically replace all missing values with mean or median in categorical data"
+    },
+    {
+      "start": 85.1,
+      "end": 113.52,
+      "text": "You cannot have mean or median. That's why you replace it with mode. Mode means the data which is frequently in your variable. Like if you are talking about a column called city, which has different values. Mumbai, Delhi, and Kolkata. Most of the time, Mumbai has come, then Delhi, and then Kolkata. So all the missing values,"
+    },
+    {
+      "start": 113.52,
+      "end": 136.78,
+      "text": "you will replace them using Mumbai. Now you can apply this same technique on numerical data because numerical data will also have some mode but there actually mean and median approach performs better that's why no one uses mode approach in numerical data but mode approach is quite useful"
+    },
+    {
+      "start": 136.78,
+      "end": 167.3,
+      "text": "used in categorical data. Here you should have one or two approaches, one or two assumptions. First again, what I told you, missing completely at random. Second thing should be that your different categories like Mumbai, Delhi and Kolkata. So your mode should come in data many times more than others. I hope you are understanding this."
+    },
+    {
+      "start": 167.3,
+      "end": 196.02,
+      "text": "The good part about this technique is that it is very easy to implement. So you can easily replicate it in the production environment. And the downside of this is that it changes the distribution of your data. I will show you in a while. And yeah, that's it. That's all there is to it. And I will quickly tell you another technique. Missing category imputation. Assume you have some data, say city."
+    },
+    {
+      "start": 196.88,
+      "end": 224.21,
+      "text": "and it has 3 values Mumbai, Delhi, Kolkata but it has a lot of values missing like 10% or more than that value is missing so in this case you don't replace it with a mode because if you replace it with a mode then you don't get the right results so instead what you should do is you make it a new category by the name of missing"
+    },
+    {
+      "start": 224.21,
+      "end": 255.12,
+      "text": "So wherever your NA values are, you write missing. So in a way, now there are 4 categories in your data. Mumbai, Missing, Kolkata, and Delhi. So you are doing this specially so that you can tell your machine learning algorithm that this data was missing. And the rest of the data was not missing. We used the same approach in the case of numerical data if you remember. There too we used two methods. One was arbitrary"
+    },
+    {
+      "start": 255.12,
+      "end": 282.88,
+      "text": "values where we used to use 99 or 999 or minus 1 to tell our algorithm that this data is missing, this data is not missing. Rest of the work was automatically handled by your algorithm. Here since you can't use 99 and all of this, you instead use missing word. So you have to use this when your data is not randomly missing and a lot of values are missing."
+    },
+    {
+      "start": 282.88,
+      "end": 312.78,
+      "text": "and this approach is also very easy to implement because you just have to create a new category and the downside of this as such is nothing special, it's just that there is a randomness in your data which is not good, I mean you are obviously not imputing, you are simply telling that the value is missing so it doesn't give that good result but it works on its level so I will explain both these approaches to you quickly through code so if I go to the code"
+    },
+    {
+      "start": 312.78,
+      "end": 340.38,
+      "text": "Here I have taken a new data set. This is a housing data set, which is famous on Kaggle. Advanced regression housing data set. And it has a lot of columns actually. It has around 85 columns. But I am showing you only 3 columns. In these 3 columns, the first column is fireplace quality, second is garage quality, and third is sale price. So basically, what is the quality of a fireplace in a house? What is the quality of a garage?"
+    },
+    {
+      "start": 340.38,
+      "end": 367.18,
+      "text": "sale price, how much did the house sell for, okay? Fireplace quality is categorical, garage quality is also categorical, sale price is your target and it is numerical, which means it is a regression problem and in this, first of all I found out that how many values are missing, so I deliberately selected two columns in which in one column, a lot of values are missing, 50% values are missing and in the second, a little less values are missing, roughly around 5%, okay?"
+    },
+    {
+      "start": 367.18,
+      "end": 396.56,
+      "text": "Now I will show you the garage quality where less values are missing So if you look at the categories then there are 4 categories TA, FA, GD, EX, PO Now I have not analyzed this dataset very carefully But GD means good, EX means excellent, PO means poor TA and FA also means something, I guess FA is fair TA I don't understand right now But whatever it is, TA is the most in my data"
+    },
+    {
+      "start": 396.56,
+      "end": 424.58,
+      "text": "and there are obviously missing values. Here 5% missing values are also there. So what approach are we applying here first? By the way, I came to the wrong notebook. First, we will do frequency value imputation. The same dataset has been used in both the notebooks. So don't worry about that. Everything is the same. So the same 47% missing data in the fireplace one. 5% missing data in garage quality. And these are the same categories."
+    },
+    {
+      "start": 424.58,
+      "end": 449.78,
+      "text": "So if I take out the mode in garage quality, then obviously you know that TA is coming out the most. So this is our TA, our mode, most frequent value. Now I am showing you that what we are doing, we are plotting KDE plot, PDF plot of sale price for all those rows where the value of garage quality is TA."
+    },
+    {
+      "start": 449.81,
+      "end": 478.03,
+      "text": "and then we are plotting the sale price pdf for all those rows where the value of garage quality is null we are comparing both side by side and by comparing we can understand that look at this legend, where ever there is TA, that is blue one and house with NA, missing values is orange one so you can see that our blue one is a little less in height, like the shape of distribution is less peaked"
+    },
+    {
+      "start": 478.03,
+      "end": 506.02,
+      "text": "in comparison to the missing one. Now what I will do is, I will replace the missing one with the mode value and I will show the changes in this graph. So what we are doing is, we are storing the TA value in a variable, temp, so that we can use it later. Basically, I am storing this blue curve so that I can see it later."
+    },
+    {
+      "start": 506.02,
+      "end": 537.23,
+      "text": "and after that this is the most important step here I am using pandas fillna function to impute the missing values by ta I am replacing all the missing values by ta and now if I see the x's, I mean categories so you can see now the height of ta bar has increased because you have replaced all the missing values by ta so ta has increased now we are plotting the same graph this is my original and this is my new ta"
+    },
+    {
+      "start": 537.23,
+      "end": 565.98,
+      "text": "and by running this, you could see that both of them are matching the first condition and the condition after TA is the same and this happened because your missing values are very less so there is not much difference in the distribution means it happened like the previous one so this is a good thing, next I will show you the same thing on that column where 50% values are missing"
+    },
+    {
+      "start": 565.98,
+      "end": 595.74,
+      "text": "This is fireplace quality. There is one more problem here. These two categories are almost equal. This should not happen. Whenever you are replacing most frequently, you want one category to dominate the other categories. This is not happening here. So I hope, I have a feeling that the result will not be that good. When I did the mode here, I got to know that GD means good is the most frequent category. And I did the same thing here."
+    },
+    {
+      "start": 595.74,
+      "end": 624.91,
+      "text": "made a sale price pdf where the value of fireplace quality is good and made a sale price pdf where the fireplace quality is missing and you can see that our curve is here the orange one is again of missing values and the blue one is of GD values and now if we do imputation again I have stored it temporarily and here I filled it with GD"
+    },
+    {
+      "start": 625.46,
+      "end": 648.16,
+      "text": "and now you can see that this one has increased a lot compared to TA because obviously there were a lot of missing values, 50% missing values and now when I did it, you can see that even now the distribution is not similar, it's still different because you had a lot of missing values and your category was"
+    },
+    {
+      "start": 648.16,
+      "end": 674.06,
+      "text": "it was not dominating so because of both the reasons it is not mapping your pdf which is not a good thing so if you are given an option whether you should apply frequent value imputation or not then you should not apply it on this column this will not give you good results so this was a small discussion I wanted to do with you and now what we are doing is that we"
+    },
+    {
+      "start": 674.26,
+      "end": 702.91,
+      "text": "I am telling you how you can use scikit-learn to do the same thing. Although we have already discussed this. Split the train test and import the simple imputer class. And here you just have to use most frequent in the strategy. And you just have to pass xtrain and xs in imputer.fit transform. If you take out the statistics, you will understand that for the first column, gd is the most frequent category and in the second column,"
+    },
+    {
+      "start": 702.91,
+      "end": 731.98,
+      "text": "TA is the most frequent category. And that's it. You can go ahead and provide this in any algorithm and it will do its work. So this was the first imputation technique, the most frequent one. Let me quickly tell you about the missing category imputation as well. It's the exact same dataset, everything is exactly the same. So you can see, everything is exactly the same. Like this. And what I am doing here is that the missing values"
+    },
+    {
+      "start": 731.98,
+      "end": 761.78,
+      "text": "So what this will do is, this will create a completely new category by the name of missing. That's it."
+    },
+    {
+      "start": 761.78,
+      "end": 790.18,
+      "text": "fill value is missing as you learned in numerical data case in last video and if you take out statistics then in both the columns you are replacing your missing data with missing word so this was a small video on categorical data I just wanted to divide everything into categories and cover this topic handling missing data that's why I am separating numerical and categorical"
+    },
+    {
+      "start": 790.18,
+      "end": 808.72,
+      "text": "and after this I will separate random and some other techniques and multivariate imputation videos will be separate so I hope you understood this entire video I will share the notebooks you guys just go through them I hope you will understand so that's it thanks for watching bye"
+    }
+  ]
+}

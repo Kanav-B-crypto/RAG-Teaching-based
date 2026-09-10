@@ -1,0 +1,283 @@
+{
+  "number": 13,
+  "title": "handling missing data",
+  "video_id": "aUnNWZorGmk",
+  "duration": 1493.4660625,
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 28.13,
+      "text": "Hello guys, welcome to my youtube channel. We are doing feature engineering and from today we will start a new thing. How to handle missing values in your data set. So you already know that machine learning algorithms are not very good with missing data. If you keep missing data in your data set and give your data to a machine learning model to train, then your model will not be able to train your algorithms."
+    },
+    {
+      "start": 28.13,
+      "end": 56.61,
+      "text": "Almost all the algorithms in scikit-learn are not capable to handle missing data. So as a data scientist, it's your responsibility to remove all the missing data before training your model. So in the next 5 videos, I'm going to discuss each and every technique that a data scientist can use in order to remove or rather impute missing data."
+    },
+    {
+      "start": 56.61,
+      "end": 87.46,
+      "text": "Okay, so let's start the video. So guys, if there are missing values in your data, then actually you have two options. I am writing here. The first option is that you remove that row. Let's say you have a data in which you have four columns, out of which this first, second and third column is your input column."
+    },
+    {
+      "start": 87.46,
+      "end": 114.61,
+      "text": "and 4th is your output column. Now let's say you have 1,2,3,4,5 5 rows i.e. 5 observations and let's say in your 3rd observation the value of 1st column is missing. In that case what you can do is you can remove this entire 3rd row. Now you have only 4 rows left and you work on 4 rows."
+    },
+    {
+      "start": 114.61,
+      "end": 144.48,
+      "text": "So the first way to handle missing values is to remove them. Remove them. This is the first option. But it is not preferred because if you are removing the data then you are also removing the values of 2nd, 3rd and 4th. And these values might be useful. So although this is a technique and we will discuss this in today's video."
+    },
+    {
+      "start": 144.48,
+      "end": 176.14,
+      "text": "but this is not used that much, but I will teach you this. The second way is to impute them. Means you fill it. Now there are two techniques to fill. One technique is univariate. When you are filling, you focus on one column at a time. And second is multivariate. So in today's video, we are reading this and univariate"
+    },
+    {
+      "start": 176.14,
+      "end": 206.05,
+      "text": "we will do it in next video now in univariate you have different techniques depending on your column where data is missing is it numerical or categorical based on this you do imputation in numerical there are different techniques that you fill it with mean or median or you fill it with random value or you"
+    },
+    {
+      "start": 206.05,
+      "end": 235.38,
+      "text": "fill it with end of distribution value. I will tell you what is this in tomorrow's video. Similarly, in categorical you can replace it with most frequent value or you can write missing. You can write this word. So in scikit-learn we have given a class for univariate imputation. We will use that. It's called simple imputer class. So whatever I have told you, we will do everything through this simple imputer class."
+    },
+    {
+      "start": 235.38,
+      "end": 264.46,
+      "text": "in tomorrow's video. Now let's talk about multivariate imputation. Here you will learn two techniques. First is KNN imputer. Here you use a machine learning algorithm to fill the missing values. And second is iterative imputer. Iterative imputer. This works on an algorithm which we call MICE. And there is a class for this too. Like KNN imputer is a class."
+    },
+    {
+      "start": 264.46,
+      "end": 293.97,
+      "text": "Iterative Imputer is also a class. So the plan is that we will cover this in 5 videos. In the first video, which is this one, we will learn how to remove values. How to completely remove values. In the second video, which we will see tomorrow, we will study Simple Imputer class. This one, the univariate one. After that, in the next video, the third video, we will study KNN Imputer."
+    },
+    {
+      "start": 296.4,
+      "end": 328.58,
+      "text": "and the last one is iterative imputer and the last one is missing indicator we have to learn these 5 things in this topic"
+    },
+    {
+      "start": 328.58,
+      "end": 355.52,
+      "text": "the data, wherever the data is missing, we call it CCA CCA means Complete Case Analysis Complete Case Analysis whenever you remove data, remove missing values that approach is known as Complete Case Analysis we are going to study that in today's video so this was the introduction now let's move on to Complete Case Analysis so what is Complete Case Analysis?"
+    },
+    {
+      "start": 355.52,
+      "end": 383.73,
+      "text": "Complete case analysis, CCA, also called list-wise deletion of cases, consists in discarding observations where values in any of the variables are missing."
+    },
+    {
+      "start": 383.73,
+      "end": 408.05,
+      "text": "where values in any of the columns are missing. If there are missing values in any column of any row, then you remove that whole row. This is called complete case analysis. Complete case analysis literally means analyzing only those observations"
+    },
+    {
+      "start": 408.05,
+      "end": 433.9,
+      "text": "for which there is information in all the columns in the dataset complete case analysis is called complete case analysis because you are only working on those rows in which there will be values in every column there will be no missing values that is why you call it complete case analysis I hope you understood the definition by now what are the assumptions of doing CCA when you are doing CCA"
+    },
+    {
+      "start": 433.9,
+      "end": 467.87,
+      "text": "When do you use CCA? When do you remove data? There are two assumptions. First assumption is that your data is missing completely at random. Try to understand. It's a very simple thing. Suppose you have an age column. And in that age column, you have a total of"
+    },
+    {
+      "start": 467.87,
+      "end": 496.77,
+      "text": "1000 rows and 4 columns and one of those 4 columns is age. Now in age, let's say 50 values are missing. So if you do a complete case analysis, then what you will do is that wherever 50 values are missing, you will remove all those rows. So when this transformation will happen, then the shape of your dataset will be 950 rows. 50 rows have been removed, the columns will still remain the same. Right? Now you will do this only when"
+    },
+    {
+      "start": 496.77,
+      "end": 524.91,
+      "text": "when you will be sure that these 50 values are randomly missing it can also happen that the initial 50 values are missing or the last 50 values are missing or the initial 25 values and the last 25 values are missing so in this type of setup you will not remove the data because then it is a mess instead when will you apply CC when you will be sure that the data you have removed"
+    },
+    {
+      "start": 524.91,
+      "end": 553.55,
+      "text": "it was completely, randomly missing. This is called missing completely at random. This is a term MCAR. Missing completely at random. This is the biggest assumption. Because think about it. If missing completely at random means if the data is randomly missing then if you are doing CCA, if you are removing those rows then it is exactly the same as if you had 1000 rows"
+    },
+    {
+      "start": 553.55,
+      "end": 575.92,
+      "text": "and you randomly removed 50 rows, even though there was no missing data, you removed 50 rows and made it 950 rows so the distribution of data will still be the same if you are removing the data completely randomly so always remember the assumption that you apply CCA when the data is randomly missing"
+    },
+    {
+      "start": 575.92,
+      "end": 601.39,
+      "text": "I hope you understood this thing. What are the advantages and disadvantages of this approach? Let's see that quickly. Advantage is that you can implement it very easily. In pandas, you just have to call the dropNA function and your work will be done. And you need no data manipulation. There is no need. Second, it preserves variable distribution if data is MCAR."
+    },
+    {
+      "start": 601.39,
+      "end": 629.36,
+      "text": "missing completely at random, then the distribution of the variable of the reduced data set should match the distribution in the original data set. Whenever you perform CCA, complete case analysis, you should always check that the distribution before removing the data and the distribution after removing the data, there should not be much difference. So, it is written here that the two benefits are that you don't have to do anything, you just have to remove it."
+    },
+    {
+      "start": 629.36,
+      "end": 659.01,
+      "text": "Second, the distribution of the data is as it is. Disadvantages, it can exclude a large fraction of original data set. Second, excluded observations could be informative for the analysis if data is not missing at random."
+    },
+    {
+      "start": 659.01,
+      "end": 686.67,
+      "text": "Our models in production, the model will not know how to handle missing data. This is the most important point. Try to understand this. When you were making the model, at that time you removed all the missing data. Meaning your model got only the data in which nothing was missing. But now when you deployed the model on the server, assume missing data came there. So now your model has no idea how to handle it. This is the biggest flaw. And that's why it is not used much."
+    },
+    {
+      "start": 686.67,
+      "end": 715.14,
+      "text": "CCA because if you do CCA on server like in production your model doesn't have an idea how to treat missing data and that is a big flaw. Okay, I hope you are understanding this. Next is when should we use CCA? In two cases. First case is MCAR. Data should be missing completely at random. This is the first requirement. Second,"
+    },
+    {
+      "start": 715.14,
+      "end": 743.5,
+      "text": "Now if there is MCAR, then suppose how much data is missing, then I should apply. There is no such rule, but generally people take 5% that if in any column, if more than 5% data is missing, then you don't apply CCA. You don't apply CCA. CCA is only applied when you have less than 5% missing data."
+    },
+    {
+      "start": 743.6,
+      "end": 767.63,
+      "text": "Now suppose you have 95% missing data in a column, which means there are 1000 rows, out of that you have 950 rows which has no value, so in this case you will not be able to remove all the rows, because if you remove all the rows, then you have removed 950 rows, you have only 50 rows left"
+    },
+    {
+      "start": 767.63,
+      "end": 792.78,
+      "text": "So what analysis will you do? So you have to remove it in less than 5%. By the way, if there is a case that 95% values are missing in a column, then you remove that column. You remove the column. This is also an option. Till now we were talking about removing the row, but you can also remove the column if a lot of data is missing. Sometimes I have faced that 99% values are missing in a column. Now what will I do when there are no values in it?"
+    },
+    {
+      "start": 792.78,
+      "end": 821.62,
+      "text": "I will remove it. Right. So remember that we have to follow two rules of thumb. That data should be randomly missing and second, it should be less than 5%. Only then you apply CCA. Okay. So now I will quickly show you a code example where on a real world dataset I will perform CCA and show you and I will tell you what all things you should check while performing CCA. Okay. So this is the code that I have. I am running it once."
+    },
+    {
+      "start": 821.65,
+      "end": 850.45,
+      "text": "I have imported the libraries. I have a dataset called data science jobs. In this, for a particular job, all the candidates who applied, there are details about them. So, let me show you an overview of this dataset. So, what are the columns here? Enrollee ID, the ID of the person who applied. Which city is he from? What is the development index of that city? What is the gender?"
+    },
+    {
+      "start": 851.15,
+      "end": 871.17,
+      "text": "What is the relevant experience of the candidate? Which university has he studied in? What is the education level? What is the major discipline of his education? How many years of experience does he have? What is the size of the company in which he works? What is the type of the company? How many hours of training did he take in data science?"
+    },
+    {
+      "start": 871.17,
+      "end": 899.66,
+      "text": "and target means whether you hired it or not. 0 means you didn't hire it and 1 means you hired it. So this is the dataset I have and this is a real world dataset which I have downloaded from Kaggle. I have also made some changes to it. So you can use my dataset from GitHub rather than using Kaggle's. Now if you see here, I have taken out the missing data column wise by writing this code. So you can see enrollee id, city, relevant experience,"
+    },
+    {
+      "start": 900.02,
+      "end": 926.29,
+      "text": "and target, nothing is missing in these, but there are certain columns like gender, in gender I don't have almost 1 4th gender of candidates, in major discipline 14% data is missing, in company size 30% data is missing, in company type 32% data is missing and then there are certain columns like city development index, here 2% data is missing"
+    },
+    {
+      "start": 926.29,
+      "end": 955.02,
+      "text": "enrolled university has 2% data missing, education level has 2% data missing, 2.5% actually experience has 0.33% very less and training hours has 4% data missing so here we have the scope to apply CCA so first of all you will think on which columns you can apply CCA you can't apply on gender because if you apply on gender then 23% rows will be removed"
+    },
+    {
+      "start": 955.02,
+      "end": 983.62,
+      "text": "By the way, this is the shape of the data. There are 19,000 rows. If you apply CC on the basis of gender, 23% rows will be removed. In company size, 30% and in company type, 32%. So a lot of data can be lost. So in the CC that we will apply, the first consideration will be that we will apply CC only on those columns where the total number of missing data is less than 5%. So basically, we will apply it on the city development index."
+    },
+    {
+      "start": 983.62,
+      "end": 1010.82,
+      "text": "we will apply on enrolled university, we will do on education level, we will do on experience and we will do on training hours. We will focus on these 5 columns. In fact, I have written a code and run it that I have taken the name of those columns in which null value is less than 5% and greater than 0. By running this code, I got these 5 columns. Because sometimes what happens is that you have a very big data set."
+    },
+    {
+      "start": 1010.82,
+      "end": 1038.82,
+      "text": "There are 50-100 columns in it, so you will not be able to point out individually that 5% is missing in this, 5% is missing in this, so this code will give it to you directly. So from a data frame, these are the 5 columns on which we are going to focus. In this, the city development index is numerical, experience is numerical, training hours are numerical, enrolled university and education level is our"
+    },
+    {
+      "start": 1038.82,
+      "end": 1067.31,
+      "text": "These two things are categorical data. So it is very simple, you don't have to do anything special. First you have to check that when you are dropping all those rows, then how much is the loss. So what I did, I put dfcolumns.drop, so what will happen is that all those rows will be dropped, where there is a missing value in these columns. And I divided it by length of df, so I got to know that 89% data will be left. If I had 100 rows earlier,"
+    },
+    {
+      "start": 1067.31,
+      "end": 1097.9,
+      "text": "So after removing the rows of missing data from all these columns, I have 89 rows left. So that's what I did. I made a new data frame and I wrote dfcolumns.drawpenny and this is my old df and this is my new df. You can see that my old df has got 19000 rows and this has got 17182. I hope you are understanding till here."
+    },
+    {
+      "start": 1097.9,
+      "end": 1126.72,
+      "text": "Now I have plotted the histogram in the new data frame. So this is the histogram in the new data frame after performing CCA. Now I am analyzing everything individually. What should you do individually? If you have numerical data, if you have applied CCA on numerical data, then you should plot the histogram before applying CCA and after applying CCA. If both the distributions are comparable, then you should apply CCA."
+    },
+    {
+      "start": 1126.72,
+      "end": 1154.91,
+      "text": "CCA that you are performing is fine, there is nothing wrong with it. Like here, see what I did, in the old DF, I ran a histogram on the training hours and in the new one, I ran a histogram on the training hours. And the first one's color is red and the second one's color is green. And when I ran this code, you can see that obviously the red one is at the back and the green one is at the top. So it overlapped completely. There are certain areas where the red one is visible."
+    },
+    {
+      "start": 1154.91,
+      "end": 1173.6,
+      "text": "But you can see that the distribution is still the same. So after removing the missing values, the distribution of the training hours column is still the same. So there is no problem. Similarly, I did the same thing and this time I just plotted your PDF."
+    },
+    {
+      "start": 1173.6,
+      "end": 1202.06,
+      "text": "and the density plot from pdf is actually there is a red line at the back and a green line at the top but it is completely overlapped so it is not clear this proves that the data which was missing that was missing completely at random this thing you can see from here same we are doing on the other two numerical columns city development index before applying CCA, after applying CCA and you can see that we have"
+    },
+    {
+      "start": 1202.19,
+      "end": 1228.19,
+      "text": "Again, the distribution is overlapping and this shows that data was missing completely at random. In some places, the red curve is going up but there is no change in the distribution. And again, we plotted the disk plot as in PDF plot. You can see that in some places, the red curve is going up or moving away from the green one. But more or less, the distribution is the same. So, you are safe. There is no problem in this."
+    },
+    {
+      "start": 1228.19,
+      "end": 1245.06,
+      "text": "And lastly, I am doing the same thing on the experience column. And on the experience column, you can see that only some initial values are differing. Otherwise, the rest of the curves are exactly the same. And same with the PDF disk plot."
+    },
+    {
+      "start": 1245.06,
+      "end": 1274.91,
+      "text": "In some places your red is going up or down, but otherwise the shape of the distribution is same. So this means that whatever data was missing in the three numerical columns, it was missing completely at random. And then performing CCA is safe. You can do it. Now let's talk about categorical columns. We have two categorical columns, enrolled university and education level. So in the case of categorical columns, what you have to do is"
+    },
+    {
+      "start": 1274.91,
+      "end": 1308.54,
+      "text": "In your categorical columns, there are categories. As you can notice here. I'll show you. Look at this. DF enrolled university dot value counts. You can see there are three categories here. No enrollment, full-time course, part-time course. Right. And if I talk about the same thing at the education level, then there will be categories at the education level as well. Right. So if I run this."
+    },
+    {
+      "start": 1308.54,
+      "end": 1338.26,
+      "text": "So these are the categories. So there are five categories, graduate, masters, high school, PhD, primary school."
+    },
+    {
+      "start": 1338.26,
+      "end": 1366.51,
+      "text": "the data that was missing completely at random. So this is the trick we are using. What I have done is, I have written a piece of code where what I have done is, I have divided the value counts by length of DF and took out the ratio before CCA and I did the same thing after CCA. So after running this, you can see, I have made a data frame. In our enrolled university, there are three categories. No enrollment, full time course, part time course. And the original data,"
+    },
+    {
+      "start": 1366.51,
+      "end": 1393.94,
+      "text": "the ratio of no enrolment was 0.72, full time was 0.19 and part time was 0.06 and when we performed CCA and removed the missing values, then also our categories were similar 0.72 to 0.73, it is slightly more, no problem 0.19 to 0.20, again no drastic change 0.06 to 0.06, same"
+    },
+    {
+      "start": 1393.94,
+      "end": 1421.28,
+      "text": "If there is a big change like 0.19 or 0.25, then you get a red alert that CCA is not performing well here. But everything is fine here. And I did the same on the education level. And you can see the output is again like this. Graduate was 0.6 earlier, now it is 0.61. Master's was 0.22, now it is 0.23. High school is the same, PhD is the same."
+    },
+    {
+      "start": 1421.28,
+      "end": 1449.18,
+      "text": "and your primary school is also the same, so again applying CCA is fine. So that's it guys, the thing to understand is that you can apply CCA and save your headache, you simply remove the data. But before removing it, check if the missing completely at random criteria is being fulfilled or not. If it is not being fulfilled, then it is possible that you have lost some important information."
+    },
+    {
+      "start": 1449.18,
+      "end": 1460.26,
+      "text": "You have to make sure that the data is missing completely at random, then only you can remove the data. But one problem still arises that when you put it on production,"
+    },
+    {
+      "start": 1460.26,
+      "end": 1489.95,
+      "text": "If you put your model on the server, then there should not be any missing values because we have not trained our model with missing values. So my model has no way to handle missing values. So that is why a lot of people don't do CCA, don't do complete case analysis. Instead what people try to do is they try to impute. Impute means they try to fill the values rather than removing it. And in the next 4 videos, we will focus on that only. So I hope you understood the entire thing. So yeah, that's it."
+    },
+    {
+      "start": 1489.95,
+      "end": 1493.47,
+      "text": "uh, for this video, uh, will be tomorrow. Bye."
+    }
+  ]
+}

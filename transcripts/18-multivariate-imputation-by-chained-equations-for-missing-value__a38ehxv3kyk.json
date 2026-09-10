@@ -1,0 +1,208 @@
+{
+  "number": 18,
+  "title": "multivariate imputation by chained equations for missing value",
+  "video_id": "a38ehxv3kyk",
+  "duration": 1110.9460625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 27.49,
+      "text": "Hello guys, welcome to my YouTube channel. We are learning how to handle missing values from the last 4-5 videos. And in the last video, we started multivariate imputation with KNN imputer. Today, we will do a very important topic under the same topic, multivariate imputation. It's called iterative imputer or it is also called MICE. The underlying algorithm of this is called MICE."
+    },
+    {
+      "start": 27.49,
+      "end": 55.82,
+      "text": "It is also called MICE. So this is a very popular strategy to fill missing values. And we are going to see it in detail. There is a request. A little video may seem difficult to you. Because there are multiple steps involved. So I have worked very hard. So that I can explain it to you well. I am just hoping that you understand. So I will share my screen. And let's start the video. So guys."
+    },
+    {
+      "start": 55.82,
+      "end": 85.81,
+      "text": "The algorithm that we are going to do is called MICE and its full form is Multivariate Imputation by Chained Equation. It is a very famous approach to fill missing values. We will read it in detail. I have prepared a whole slide sort of thing. But before that I will just give you some overview. Overview is that"
+    },
+    {
+      "start": 85.81,
+      "end": 112.27,
+      "text": "You use mice in a certain assumption only. When? Apparently, I haven't discussed this with you. There are three categories of missing data. One of them is missing completely at random. Another one is missing at random. And another one is missing not at random."
+    },
+    {
+      "start": 112.27,
+      "end": 140.51,
+      "text": "There can be 3 different ways of data missing in your data. Missing completely at random means that there is no reason, your data didn't get collected. It means that wherever you are getting data from, there is no data collection for certain rows. It could be anything. It can be any reason."
+    },
+    {
+      "start": 140.51,
+      "end": 169.57,
+      "text": "That is called missing completely at random. What happens in missing at random is that the data that you are collecting, in the source only, some people did not fill things optionally. For example, you did not fill your weight or your age because you are conscious or you don't want to tell. So here, one assumption happens in missing at random that the missing value that you have"
+    },
+    {
+      "start": 169.57,
+      "end": 192.86,
+      "text": "it can be filled through the value of the remaining columns. Meaning there is a relation. You don't do this by missing completely at random. And what happens by missing not at random is that the data has been deleted on purpose. This is what it means. Data has been deleted on purpose. And the remaining columns and the missing column"
+    },
+    {
+      "start": 192.86,
+      "end": 220.69,
+      "text": "there is not much relationship between them, so you can't predict. So the assumption is that you use mice when you are sure that the data you have is missing at random. That means you can use the other columns to predict the value of the missing column. So this is an assumption. You can try it anywhere, but you will get better results on missing at random."
+    },
+    {
+      "start": 220.69,
+      "end": 248.42,
+      "text": "Advantage of this technique is that it is quite accurate. Its performance is very good. Disadvantage of this technique is that it slows down because you are using a machine learning algorithm to predict the value of missing values. This is a disadvantage. Another disadvantage is that you have to keep your training set on the server."
+    },
+    {
+      "start": 248.42,
+      "end": 278.16,
+      "text": "Because if there is any missing data on the server, then that prediction will be on the training data. So these are the two disadvantages. It gets a little slow, as in there is a problem of speed and there is also a problem of memory. So there is a little problem in working on big data sets. Speed can be slow. But it is quite accurate. Now what I will do, I will try to explain to you very easily in detail how this algorithm works. So let's start."
+    },
+    {
+      "start": 278.54,
+      "end": 305.92,
+      "text": "So for this particular explanation, I picked up a dataset. This is the dataset that I found on Kaggle. And there are 4 columns here. Basically, this is the dataset of a startup. How much is a startup spending in R&D? How much is it spending in administration? How much is it spending in marketing? And how much is its profit? So it's a regression problem. Now,"
+    },
+    {
+      "start": 305.92,
+      "end": 335.12,
+      "text": "What I did was, since we had to implement mice, you always implement mice on input columns and here the input columns are only these. So I removed this column. So you can see here that after removing the target column, the data I have is showing like this. Now, I have taken only 5 rows. There were more rows in this, I guess 50 rows."
+    },
+    {
+      "start": 335.12,
+      "end": 366.1,
+      "text": "but I randomly took 5 rows just to show you the concept because I was doing it step by step so if there were more rows, I would not have been able to do it so whatever it is, we have this data set of 5 rows and 3 columns now what I did, I deliberately removed some values from it I removed some missing values like here you can see I have removed this value I have removed this value and I have removed this value"
+    },
+    {
+      "start": 366.1,
+      "end": 395.57,
+      "text": "So finally the dataset I have is this, which has 5 rows, 3 columns and 3 missing values. Each column has a missing value. Now I have to predict these missing values using mice, our algorithm. How will you do it? You have to do it step by step. In the first step, you replace all the non-values with means. What are the means?"
+    },
+    {
+      "start": 395.57,
+      "end": 423.71,
+      "text": "from the mean of your column. So here you can see where this 9.25 came from. It is basically the mean value of this column. Similarly, where did this 11.25 come from? It is the mean value of this column and this 29.25 is the mean value of this column. So when you start, you replace all your missing values with the mean of the same column. That is step 1. Now comes step 2."
+    },
+    {
+      "start": 423.71,
+      "end": 451.02,
+      "text": "in step 2, you move left to right in your columns and first of all, in your first column, left in this case, the R&D spend column in this, wherever the values were missing, you replace them with NAN values like above, you replaced this value with mean, now you are replacing it with NAN"
+    },
+    {
+      "start": 451.12,
+      "end": 480.61,
+      "text": "Why did you do this? Because now you will predict this using your algorithm. Rest of the two values remained the same. This became NAN again. Now here the main thing happens. What do you do here? You put an algorithm here. Any algorithm. Linear regression, decision tree, random forest. You can put any algorithm. So now what happened is, this row where the missing value is, here you will do the prediction."
+    },
+    {
+      "start": 480.61,
+      "end": 510.0,
+      "text": "So all the remaining rows will become your training data. So this red box and this red box are my training input. And these blue boxes are my output. So you can see administration and marketing spend. And this 15, 30, 15, 30, 10, 41, 10, 41, 11, 26, 15, this."
+    },
+    {
+      "start": 510.0,
+      "end": 537.76,
+      "text": "This is my input for my algorithm. I have used linear regression, you can use any other algorithm. This is my x, the input. And this blue is the corresponding output. So this whole thing became capital X and this blue thing became Y. Now I have trained the ML model. So on this data, the ML model is trained. Now I will give it a new input which is this guy 5 and 20."
+    },
+    {
+      "start": 537.76,
+      "end": 564.88,
+      "text": "and for this thing I will get the prediction and that prediction is 23.14 I hope you are understanding this thing so what we did first is we replaced all the missing values with the mean values of the column after that we grabbed the first column from left and wherever there were missing values we made them missing again and using the remaining data we trained a model and the rows in which the values were missing"
+    },
+    {
+      "start": 564.88,
+      "end": 592.99,
+      "text": "by inputting the values of the remaining columns, I got the missing values predicted. This is what I have done till now. Now I will move from left to right. And now what will happen in the next step? That this same data will go down here. I will show you. This same data will go down. As you can see, this same data went down. And now in this second column, I am making this value missing again. Because this was the missing value in the beginning."
+    },
+    {
+      "start": 592.99,
+      "end": 620.35,
+      "text": "so now you can understand that your input is these red boxes these red boxes are your input and these blue boxes are your output so this whole thing became x and this became y again I trained the same linear regression algorithm and my model got trained now what I did, I gave this input, these two were inputs"
+    },
+    {
+      "start": 620.35,
+      "end": 646.9,
+      "text": "and by giving these two inputs, the prediction that came was this, 11.06 so now I have predicted all the values of the second row again I will go from left to right and now I will go to my third column and in my third column, I have filled everything, you can see here this is 2.34 which came out of the prediction 11.06 which again came out of the prediction, now I have filled this value"
+    },
+    {
+      "start": 647.34,
+      "end": 676.3,
+      "text": "because if you remember the data set then you should remember that in the beginning only these 3 values were missing. This one, this one and this one. Now it's the turn of the last column. You can clearly see that this red box is my input as in this is X and this is Y. And I trained this linear regression model."
+    },
+    {
+      "start": 676.3,
+      "end": 702.53,
+      "text": "and this is my X test which gave me this prediction 31.56 and I put it here now this is my stage 1 completed, first stage completed actually what was 0th stage? to replace all the values with mean values what we did in stage 1? through an algorithm we predicted all the values and this is end of stage 1, this is stage 2"
+    },
+    {
+      "start": 702.53,
+      "end": 732.94,
+      "text": "So after stage 1, now I don't have any missing value in my dataset. But here the work is not complete. You repeat the same work again and again. How? Let me show you. So if you pay attention, then you will understand that after iteration 0, which was the first iteration, after that my dataset was looking like this. Why was it looking like this? Because these are all mean values. These are all mean values."
+    },
+    {
+      "start": 732.94,
+      "end": 761.49,
+      "text": "after iteration 1. So these predictions were made through linear regression model. So now what you have to do is subtract iteration 2 from iteration 1. Minus every value. So this value will be subtracted from this. This value will be subtracted from this. So obviously you will get a data frame like this where all the values that were already available will become 0."
+    },
+    {
+      "start": 761.49,
+      "end": 791.5,
+      "text": "and the missing values that you predicted there will be some numbers so you can see here 13.89 is coming here is minus 19 and here is 2.31 so this difference is being told by our two approaches one is the mean approach and one is the linear regression prediction approach now listen carefully you keep doing this work in repetition till the time this difference these values don't become zero"
+    },
+    {
+      "start": 791.5,
+      "end": 807.89,
+      "text": "or almost 0, as you can see here it is 13, so there is a lot of difference, here it is 2.31, so there is a lot of difference, so you have to keep doing this in the loop until your difference is 0"
+    },
+    {
+      "start": 807.89,
+      "end": 837.09,
+      "text": "or you can run up to a fixed number of iterations 10, 15, 20, 100 but the more iterations you run, the better your missing values are predicted so now what you have to do is, from the second iteration, from the first iteration, the dataset that you got now you will consider this as the base and again what you will do is, you will change this value"
+    },
+    {
+      "start": 837.09,
+      "end": 866.91,
+      "text": "first you will remove it and make it NAN then you will do prediction by using the rest similarly you will go left to right then you will remove this then you will do prediction for this then you will remove this then you will do prediction for this now a question may come in your mind that why are you doing this work again and again why not in one go the reason for that is that when we are doing prediction for the first time then we are doing prediction with mean values and those values can be wrong"
+    },
+    {
+      "start": 866.91,
+      "end": 895.89,
+      "text": "So the whole idea is that every time you make a prediction, you want to get close to the actual value. And eventually, how do you know that you have reached close? Your difference is becoming zero. It means that your machine learning model is not able to make any further improvements. So it says that I think this is the best value. And that is why you do this entire thing in steps, like you do in iterations. And that is why it is also called iterative imputation. So you can see that when I did the same thing for the second time,"
+    },
+    {
+      "start": 895.89,
+      "end": 926.58,
+      "text": "Second time when I did the same thing, now this is the first time when I did linear regression, so this was the result. Then I did one by one, first on this column, then on this column, then on this column. So look at this, my result is coming like this, 23.78, 11.22, and this is exactly the same, 31.56. This means that when I subtracted these two, this value became 0."
+    },
+    {
+      "start": 926.96,
+      "end": 952.98,
+      "text": "this value became 0.64, this value also decreased, this difference also came towards 0 and this value also went towards 0, it went from minus 0.19 to positive 0.16 but you are getting close to 0 and now again what you will do, you know this thing that you will again make this second data set your base and you will use this"
+    },
+    {
+      "start": 954.38,
+      "end": 985.18,
+      "text": "to do 3rd level of prediction. So now what you will do again, in this dataset, left to right. First you will make this as NAN and do prediction here. Then you will make this as NAN and do prediction here. Then you will make this as NAN and do prediction here. I did this too. So then new values came guys. These are the new values. These are the new values. And now when I took out the difference. So this is 0.79. This is 0.15. And this increased again."
+    },
+    {
+      "start": 985.18,
+      "end": 1011.68,
+      "text": "and it will increase, it keeps fluctuating, now we have only run 2 iterations, people run 100 iterations so our end goal is, what you should do is practice this whole thing and run it for 10-15-20 iterations and eventually the end goal should be that your actual values should reach their close, now we are not close to them because we have only run 2 iterations"
+    },
+    {
+      "start": 1011.68,
+      "end": 1040.78,
+      "text": "This value is still a bit close, 16. This 3 and this 4 are coming off right now. This is not right. But the value of 16 is coming a bit right. Here 11 is coming instead of 16. So this is still a bit right. Here 3 should have come. Here 4 should have come. This value should have been 4. But this is coming 24. And this 3 should have come. This is coming 45. So this is coming very off right now. Because I have just run 2 iterations. But if you keep running more iterations. If you keep doing this in loop."
+    },
+    {
+      "start": 1040.82,
+      "end": 1066.53,
+      "text": "Now keep this dataset as a base, run next, then subtract. So eventually you will reach a position where your differences will be equal to zero. And after that, you do the rest of the work that you do. Solve problems, apply machine learning model and get accuracy. So you would find that your results are better. So to help you, I am with you."
+    },
+    {
+      "start": 1066.53,
+      "end": 1089.55,
+      "text": "I will share this notebook with you. I have taken snapshots from here and pasted them there. So what you can do is use this notebook to build your intuition about this algorithm. I have written here, although I didn't comment much because I was in a hurry. But here I have done everything step by step, upto 3 iterations."
+    },
+    {
+      "start": 1089.55,
+      "end": 1110.86,
+      "text": "If you want, you can try 5-10 iterations. If possible, write your own program in which you are working in a loop. Then you will start seeing results quickly. Now what I will do is, I will show you how to use iterative imputer in scikit-learn. So let's start that."
+    }
+  ]
+}

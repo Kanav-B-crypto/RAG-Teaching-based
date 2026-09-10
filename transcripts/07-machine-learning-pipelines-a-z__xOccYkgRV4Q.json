@@ -1,0 +1,503 @@
+{
+  "number": 7,
+  "title": "machine learning pipelines a z",
+  "video_id": "xOccYkgRV4Q",
+  "duration": 2738.4860625,
+  "segments": [
+    {
+      "start": 0.05,
+      "end": 24.99,
+      "text": "Hello guys, welcome to my youtube channel In today's video, we are going to learn a very important feature of scikit-learn which we call pipelines and most likely you must have heard about this feature and you might be confused about how to use this feature and when to use it So in today's video, the entire goal, the entire agenda is that I will teach you how to use pipelines properly"
+    },
+    {
+      "start": 24.99,
+      "end": 50.42,
+      "text": "Along with that, I will also explain to you when and why to use pipelines. So, let's start the video. So, let's start with the most important question. What are pipelines? So, here I have written a definition. Pipelines in scikit-learn is basically a mechanism. It's not some algorithm. It's a mechanism which chains together multiple steps"
+    },
+    {
+      "start": 50.42,
+      "end": 81.81,
+      "text": "so that the output of each step is used as input to the next step."
+    },
+    {
+      "start": 81.81,
+      "end": 111.74,
+      "text": "I can give you one example. Let's say you want to make a machine learning model and you have a data. Now there are a lot of problems in that data. Like there are missing values in that data. There are categorical variables in that data. So what will you do? First you will remove the missing values. Then you will encode the categorical variables. After that you will train your model. Now there are three different steps. But if you want"
+    },
+    {
+      "start": 111.74,
+      "end": 135.07,
+      "text": "then you can use the pipeline to chain these three steps so you don't have to do anything, internally you just have to give your input and the pipeline will automatically give you the output now you may ask, should I do it individually or together, what is the benefit? the benefit is, you have to read the second line, pipelines make it easy"
+    },
+    {
+      "start": 135.07,
+      "end": 162.67,
+      "text": "Pipelines makes it easy to apply the same preprocessing to train and test. So when you deploy your model on a server, when you convert it to a website or application, when you get input there, you have to apply the same set of preprocessing steps. If there are missing values there, you have to fill it. If there is categorical data there, you have to encode it. And when you get data there, you have to predict it."
+    },
+    {
+      "start": 162.67,
+      "end": 192.78,
+      "text": "So if you haven't used this pipeline, then you have to repeat the same steps as it is, which is quite hectic. So I hope you understood a little bit from this discussion that when to use pipelines. If not, then what is my plan in this video, that I will tell you this video in two parts. You can understand this video in two parts. In the first part, we will do a small project without pipeline."
+    },
+    {
+      "start": 193.04,
+      "end": 222.58,
+      "text": "and I will tell you how many problems there are and in the second part of the video I will show you with pipeline and you will see that by using pipeline our code becomes 10 times easier so you will have to watch the video till the end unfortunately and the code is a bit heavy means coding is more and concepts are less but on the whole the video will be easy so please stick to it so let's start"
+    },
+    {
+      "start": 222.58,
+      "end": 247.5,
+      "text": "So guys, the project that we are going to do, we have already discussed a lot about it. It's the very famous titanic dataset. We will work on it only because you have already seen that dataset and it's a bit easy. There are not too many columns, not crazy columns, not crazy data. So it will be easy to understand. Later when you do this, you can implement pipelines on any data. So what I have done here first of all,"
+    },
+    {
+      "start": 247.5,
+      "end": 277.02,
+      "text": "This is the notebook that I have created. Actually, today I am going to show you 4 different notebooks. This is the first one of them. Its name is Titanic without using pipeline. You can understand from the name what we are going to do. So I have taken some of my imports. If you can see, I need numpy, pandas, train test split, simple imputer because there is missing data, one hot encoder because there is categorical data, minmax scaler to do scaling and decision tree classifier to do prediction."
+    },
+    {
+      "start": 277.02,
+      "end": 289.34,
+      "text": "So I am running this cell once and here is the code to import my dataset and here is my dataset. So if you see here we already have"
+    },
+    {
+      "start": 289.34,
+      "end": 316.05,
+      "text": "We have a lot of data, we have seen it a lot. So I will apply logic on it very quickly. My end goal is not to make the best model. My end goal is that I want to teach you how to use pipelines. So at this point, I am not thinking about the performance of the model. So at this point, the four columns that I didn't find useful, Passenger ID, Name, Ticket and Cabin, I dropped these four. This is the first thing that I did."
+    },
+    {
+      "start": 316.24,
+      "end": 344.5,
+      "text": "and after doing this the remaining data frame is this guys df.head this is the data frame that I am left with now obviously here I am quickly summarizing that this is the data of passengers in Titanic and here this is the label target column and 0 means that this passenger"
+    },
+    {
+      "start": 344.5,
+      "end": 370.85,
+      "text": "died in that accident and 1 means this passenger survived. Your job is to make a model which after taking all these inputs about a passenger will tell whether that passenger will survive or not. Means if you tell the passenger class of a new passenger, sex, age, sibling, spouse, parent, child, fare and embark then your model will predict whether he will survive or not. That is the end goal."
+    },
+    {
+      "start": 370.85,
+      "end": 401.76,
+      "text": "The first step you know that we do train test split. So you can see in x I have left survived and given all the other columns. And in y I have given only survived. And this is my train test split step. So if I show you x train, this is my x train. And if I want to show you y train, then y train is here. So yeah, this is the y train. And you can see, all of our train tests are here."
+    },
+    {
+      "start": 401.76,
+      "end": 426.48,
+      "text": "they died, means atleast the sample we picked up now, first of all what is the plan if you know about this dataset then you should know this that there are some missing values in your data frame so if i show you isNull.sum then you would find that there are some missing values in your age column"
+    },
+    {
+      "start": 426.48,
+      "end": 455.36,
+      "text": "your embarked column has missing values and we can't move forward without filling missing values so what I will do is, I have made a simple imputer class here means I have made an object of it called SI underscore age and for embarked I have made SI underscore embarked for both the columns I have made two different simple imputer objects why I have to make two different because the missing values in age I am filling them using mean like default behavior is mean"
+    },
+    {
+      "start": 455.36,
+      "end": 483.66,
+      "text": "In Embarked, I am replacing it with the most frequent one. I am replacing it with the most frequent one. There are three cities, Southampton, Shevagh and Queenstown. So, Southampton is the most frequent. So, this simple imputer will automatically replace both the missing values with S. S means Southampton. Now, what I did here is, si.age fit transform. And I passed the age column of my X-Train."
+    },
+    {
+      "start": 483.66,
+      "end": 512.4,
+      "text": "so it will give me a numpy array I have stored it in XTRAIN AGE and I have put the same thing on embarked and since I have put it on train I have put the same transformation on test so if I run this code and quickly show you that my XTRAIN AGE is looking like this so this is XTRAIN AGE wherever there were missing values, now there is a mean value"
+    },
+    {
+      "start": 512.4,
+      "end": 543.18,
+      "text": "and this is my X-Train Embarked. Southampton, Shebog and Queenstown are all here. So this is the first transformation. This is the first transformation. The second transformation I have to do is that I have some columns which are categorical. Sex and Embarked. What am I doing on these two columns? I am applying one-hot encoding. So you can see"
+    },
+    {
+      "start": 543.7,
+      "end": 573.33,
+      "text": "What I did here is that I made two separate one-hot encoder objects by saying ohe underscore sex and ohe underscore embarked. You can ask this question that why I didn't do it with a single one. The reason for that is that you will understand by looking at this code that the problem is that I can't give both the columns of x-train because there are missing values in embarked. Then you will say that we have solved the missing values of embarked."
+    },
+    {
+      "start": 573.42,
+      "end": 600.75,
+      "text": "So we solved it in a new array called XTrainEmbarked. There were no changes in the original one. So there are still missing values in the original one. That's why we won't be able to do both together. I hope you are understanding this. This is not the main agenda, so I am not spending much time here. You will understand if you look at the code. Just understand that we can't encode one-hot together. That's why we have to make two different objects. And sparse is false, handle unknown is ignored."
+    },
+    {
+      "start": 600.75,
+      "end": 629.78,
+      "text": "Handle and mode means that in future if I get a completely new category in test then I will ignore it. Ignore means that all the values will be zero in it. Now I did the same thing on OHE sex, FIT transform train, OHE embarked, FIT transform on embarked column and again I got two new columns. And I did the same thing on test also. So if I run this code and I will show you quickly that"
+    },
+    {
+      "start": 629.78,
+      "end": 654.35,
+      "text": "your x-train, how is the sex column looking? See, two columns are coming, one for male and one for female. You can question that to remove multicollinearity, why didn't I drop the column? The reason is that I am going to implement decision tree, it is not a linear model, so multicollinearity won't make much difference. And if I show you quickly, embarked,"
+    },
+    {
+      "start": 656.08,
+      "end": 685.81,
+      "text": "Embarked has 3 columns 1 for Shebog, 1 for Queenstown, 1 for Southampton So now I have 4 different arrays I have 3 different arrays 1 for age, 1 for Embarked and 1 for sex So here I have different array for sex, different array for age and different array for Embarked Rest of the things are as it is"
+    },
+    {
+      "start": 685.81,
+      "end": 714.42,
+      "text": "So now what I will do is, I will concatenate because I am poor, I can't do anything else. So what I will do is, I made a new NumPy array called X-train remaining, where I dropped these three columns from X-train, whose arrays I already have. And I did the same thing on the test, same to same. And now I made X-train transformed by concatenating those four. I took X-train remaining, these four columns."
+    },
+    {
+      "start": 714.42,
+      "end": 743.76,
+      "text": "I took age, sex and embarked and concatenated them and concatenated the test as well so at this point if I show you then this is my x-frame transformed this is a big array if I show you its shape 712 rows 10 columns if I show you on the test then also the columns will be same 10"
+    },
+    {
+      "start": 743.76,
+      "end": 773.5,
+      "text": "XInput is ready and YInput is also ready"
+    },
+    {
+      "start": 773.5,
+      "end": 800.59,
+      "text": "you stored it in wipe red so for every passenger in the test set my algorithm gave one prediction 0 or 1, died or survived and now last thing what I did, I calculated accuracy score which is 79% now this is about training, here I didn't use any column transformer that's why I had to do separate processing on each and had to concatenate it in the end"
+    },
+    {
+      "start": 800.59,
+      "end": 825.71,
+      "text": "Right, I told you if you do column transformer then it would have been a little easier. Right, now what we have to do is that let's say I have to deploy this model in a website where there will be a form where we can put the data of a new passenger. His P class, his gender, his age, his sibling's spouse, his parent's child, his fare, his embark. Someone will put this in the website, so our model will take that input."
+    },
+    {
+      "start": 825.74,
+      "end": 854.77,
+      "text": "predict whether that passenger will be saved or not. So now you may not know how to take the model to another place, how to take it for web development or how to export it. So to export it, you have to use a library called pickle and you have to write this code pickle.dump and I am exporting my CLF, CLF means classifier object, I mean classifier is a decision tree classifier, I am exporting it to this location."
+    },
+    {
+      "start": 854.77,
+      "end": 883.68,
+      "text": "Along with this, I will have to send both OHEsex and OHEmbarked because when I get new data, the person might have typed mail, so I will have to encode that mail one-hot. Similarly, if he typed Southampton, I will have to encode that one-hot because my model is relying only on numbers and those numbers should be one-hot encoded. So I will have to send both OHEsex and OHEmbarked where I"
+    },
+    {
+      "start": 883.68,
+      "end": 912.8,
+      "text": "Now you can ask, why are you not sending the simple imputer object? See, I should have sent the simple imputer object. I did not send it on purpose because what is the function of simple imputer? If the value is missing, then I will fill it. But here, since I am giving the value, I know that I am not going to miss the values. That's why I skipped it on purpose. Otherwise, it would have been a very lengthy code. So we are sending OHESEX and OHEMBARK. And we are exporting these three models. And as soon as we run this code,"
+    },
+    {
+      "start": 912.8,
+      "end": 940.9,
+      "text": "I will show you, here is my models folder, here are the 3 files. I can click and show you, but these are binary files. You won't be able to see them. You can only use them. And the logic of using them is very simple. See, what you have to do first is, this is a new file, I will use it here. You can understand this as if this is my web page. And here the user is going to enter the details of a new passenger. So here you have to do import pickle first, because you"
+    },
+    {
+      "start": 940.9,
+      "end": 961.02,
+      "text": "here you were encoding it in .pql, here you are decoding it back in normal decision tree object you will read all these things very well, now just understand that I want to tell you how much trouble I am facing, I guess you already know what I am doing and how much trouble I am facing"
+    },
+    {
+      "start": 961.02,
+      "end": 986.77,
+      "text": "because it is really happening, so just take an overview that you have to do so many steps and then I will show you in the second part that you don't have to do all that if you use pipelines so just stay with me, here what I am doing, here I dumped the pickle here I am loading the pickle from the same location and again in the same name I am storing the things in the name in which I sent it from here"
+    },
+    {
+      "start": 987.6,
+      "end": 1016.98,
+      "text": "Now the way they were behaving here, they can behave in the same way in this file. Now what I did here, I made a completely new input by myself. And I made that new input after seeing it from here. If you notice here, I just saw this input and put it here as it is. So my passenger is in 2nd P class, male, age is 31, sibling spouse is 0, parent child is 0."
+    },
+    {
+      "start": 1016.98,
+      "end": 1046.32,
+      "text": "fair $10.5 and it was higher than Southampton so this is my test input and I have reshaped it to 1,7 now what I have to do is, I have to apply all the pre-processing steps which I had to apply there imputer, then one-hot encoder and then adding everything and then doing the prediction so here there is no need to do imputer because data is not missing, I have 7 columns"
+    },
+    {
+      "start": 1046.32,
+      "end": 1078.56,
+      "text": "all the values are there, right? So now what I will do is, first of all I will put a transform on the sex column. And as soon as I put it, I got an input test sex test underscore input underscore sex. So I am doing one thing, I will run all these cells once and show it. And here it is, first. So if I run this, then test underscore input underscore sex."
+    },
+    {
+      "start": 1078.56,
+      "end": 1111.68,
+      "text": "and 0,1 because it is male if it was female then it would be 1,0 and similarly I did test underscore input underscore embarked and if you run this then you will see 3 values here are those 3 values for southampton 001 is the code and after that I did everything the same I took out the remaining data I took out the age data separately I took out the sex data separately"
+    },
+    {
+      "start": 1111.68,
+      "end": 1138.85,
+      "text": "and I took out the embarked data separately and concatenated them. I did the exact same step here. If you would have noticed, this exact step was here. First of all, the remaining columns, then the age column, then the sex column, and then the embarked column. I did it in exactly the same order here. It is very important to maintain order. And I ran it. And now see, I took out its shape."
+    },
+    {
+      "start": 1138.85,
+      "end": 1162.19,
+      "text": "so 1 row means 1 passenger's data is divided into 10 columns similarly as it was here 179 passengers' data is in 10 columns so we have encoded it in the same form and now what I have to do is in my classifier object call predict function and pass this input and this is my output that this passenger will be saved"
+    },
+    {
+      "start": 1162.19,
+      "end": 1183.55,
+      "text": "Now think about how much effort we had to put in, especially in this page This is your production code, when you convert it to a website, you have to write this code and in this code, you have to do the same series of steps again and how much care you had to take about what was in which order and imagine the chance of making a mistake"
+    },
+    {
+      "start": 1183.55,
+      "end": 1204.85,
+      "text": "If there is a little change in the data or if you change the preprocessing step then you have to change the whole production code That is so bad. So that is why we use pipeline. So I tried to show you a long way to understand that Boss, see this is the problem. I really hope you didn't get tired"
+    },
+    {
+      "start": 1204.85,
+      "end": 1229.1,
+      "text": "In fact, you should understand that something like this happens, even if at this point you don't know how to deploy the model, you don't understand a lot of things, understand the gist, understand the core idea. The core idea is that if you don't use the pipeline, then the series of steps you are using while training, those same series of steps you have to write again in your production code."
+    },
+    {
+      "start": 1229.1,
+      "end": 1256.64,
+      "text": "and that is a very bad thing because if you have made even a few changes in the training then you will have to mess with the production code that is not an efficient way of writing code and that is why people use pipeline so again we are back to the topic of arm zindagi and mentor zindagi now I will show you that if you would have used pipeline then how would this whole thing would have been simplified let's see that so guys we are doing the same project again using pipelines"
+    },
+    {
+      "start": 1256.64,
+      "end": 1286.4,
+      "text": "So this time I have again taken the same imports and the two different things I have taken this time are column transformer because you will use column transformer and from sklearn.pipeline I have imported pipeline class I have also used make underscore pipeline function you will understand the work of it after some time and here there is some code for feature selection I will explain it to you in a while for now let me import everything first"
+    },
+    {
+      "start": 1286.4,
+      "end": 1317.14,
+      "text": "Let's import the data and here is our data. We have already seen it. No need to explain it again. So, first of all, let me tell you the plan. What is the plan? So, the plan is this. We have data missing in two columns. Age and Embarked. So, first of all, the first step of my pipeline will be missing impute"
+    },
+    {
+      "start": 1319.06,
+      "end": 1349.33,
+      "text": "impute missing values"
+    },
+    {
+      "start": 1349.33,
+      "end": 1377.18,
+      "text": "First of all, I will do scaling. Scaling. Why do we do scaling? So that all the columns come in a similar numerical range. And after that, again, this will also be a column transformer. And after this, I am doing an important step, which you generally do. This is called feature selection. So you saw that 10 different columns were created at the time of input."
+    },
+    {
+      "start": 1377.18,
+      "end": 1404.9,
+      "text": "Instead of taking 10 columns, we will take top 5 columns. I am doing feature selection. I will take best 5 features only. I am intentionally adding steps so that if you have to use this in future, this video can be used as a reference. Even if I don't do this, it doesn't matter. In fact, the result will be bad as I noticed. But I just want to show you how to do feature selection during pipeline."
+    },
+    {
+      "start": 1404.9,
+      "end": 1431.68,
+      "text": "I will do feature selection and after that we will train the model using a decision tree and it will give me the output. So I am going to create this pipeline. So coming back, first of all I am dropping these 4 columns because they will not be useful in my analysis."
+    },
+    {
+      "start": 1431.68,
+      "end": 1457.06,
+      "text": "After that I did the train test split because you have to do it and this is my X train which has only input columns, currently there are 7 columns same as last time and this is my Y train, same. Now what I am doing is, first of all I am creating my first step, this one. The first part of my pipeline, the first column transformer, I am creating that."
+    },
+    {
+      "start": 1457.06,
+      "end": 1486.8,
+      "text": "so you know how to create column transformer, in column transformer you pass a list of tuples so here I have this imputation transformer so in this I have passed two different tuples one tuple name is impute age and this is simple imputer object and its strategy is to fill with mean I will use this on age column, here I have written also here I have not written age column name instead I have kept its index value"
+    },
+    {
+      "start": 1486.99,
+      "end": 1515.02,
+      "text": "if you notice the index value of age then it is 0, 1 and 2. I didn't write the name because the problem is that when the output will come out of this then it will not be a data frame but a NumPy array and in NumPy array there is no column name so if you create every column transformer in such a way that while receiving it will receive it from the name of the column then your code will start getting corrupted."
+    },
+    {
+      "start": 1515.02,
+      "end": 1544.35,
+      "text": "So it's a good strategy that when you are building pipelines, rather than calling your column by names, call by their index value. Because it works as it is on numpy array. So here I have put simple imputer on array and on embarked I have put simple imputer but put strategy as most frequent. It's the same code. And here I have put 6. Why did I put 6? Because embarked is my 7th column. 7-1 is 6."
+    },
+    {
+      "start": 1544.35,
+      "end": 1574.1,
+      "text": "and guys, I have passed through my remaining columns. If I hadn't passed through, all the remaining columns would have been dropped. You don't have to do that. So this is my first part. So I have made this part of my pipeline. Now I am making the next part of one-hot encoding. So its name is ohe-sex-embarked. I will do both the columns together because I can do it. Now everything is happening inside my data. New numpy array is not being made so I can do this. And in one-hot encoder, I have put sparse"
+    },
+    {
+      "start": 1574.1,
+      "end": 1604.72,
+      "text": "false, handle unknown is ignored, drop first is not done because I am using decision tree and here I have given my columns 1 and 6 because 1 is 6 and 6 is embarked. I have given these two columns here and let's run this too and guys here also remember remainder is pass through. Rest of the columns have to be sent forward as it is. Now this second one is also done."
+    },
+    {
+      "start": 1604.72,
+      "end": 1634.21,
+      "text": "The third one is, I have to scale. I have used min-max scaler instead of standard scaler because I am doing feature selection and while doing feature selection, I have to use min-max scaler. Specific feature selection that I am using, I have to use min-max scaler. If I am not using feature selection, I could have used standard scaler. I have put this min-max scaler on all the columns. If you want, you could have skipped the categorical columns. I didn't do that."
+    },
+    {
+      "start": 1634.21,
+      "end": 1663.92,
+      "text": "What does this slice function do? It applies this transformation on all the columns in this range. So I gave it from 0 to 8. Why did I give it from 0 to 8? Because when we do one-hot encoder, I will tell you quickly, we have 7 columns at this point."
+    },
+    {
+      "start": 1663.92,
+      "end": 1693.17,
+      "text": "out of that 2 columns are SEX which will again make 2 columns and one is EMBARKED which will make 3 columns so 2 out of 5 columns will be removed and 5 will be added so 2 out of 7 will be removed which means 5 and then these new 5 will be added so as soon as these new 5 are added so we will have a total of 10 columns means after doing this step I should have 10 columns because I am not doing drop first"
+    },
+    {
+      "start": 1693.17,
+      "end": 1723.44,
+      "text": "So what I have to do is, rather than writing 0 to 8, I should write 0 to 10. I think when I wrote this code before, I dropped it. Maybe that's why it is happening. But here we will write 0 to 10. Why? Because after applying both the above transformations, the number of columns I have is 10. So I am taking 0 to 10. 0 included, 10 excluded. So it is from 0 to 9. And this is my third transformation."
+    },
+    {
+      "start": 1723.44,
+      "end": 1750.5,
+      "text": "So now I have completed the scaling step. Now the next step is feature scaling. Now for feature scaling, there is no need to add any column transformer. Here you just have to call this function selectKBest and you have to give a scoring function which in our case is this scoring function. Now at this point, trust me, you don't have to pay much attention to how feature selection works. Just see how you can add the step of feature selection in the pipeline."
+    },
+    {
+      "start": 1750.5,
+      "end": 1780.08,
+      "text": "and k is equal to 5 means that you are using the top 5 most important columns out of 10 if I want I can increase it let's say I am making it 8, I am using the top 8 columns let's say and I have run it so now this part is also defined now in the last part I have to make an object of decision tree and that is my 5th person"
+    },
+    {
+      "start": 1780.34,
+      "end": 1809.76,
+      "text": "so till now I have created individual chains now I will connect them using a pipeline so for that you have to take this import from sklearn.pipeline import pipeline I have imported this class here you don't have to do anything here also you have to pass a list of tuples and in every tuple there will be two things first that particular"
+    },
+    {
+      "start": 1809.76,
+      "end": 1839.54,
+      "text": "the name of the transformation, the name of that particular chain and its object. So, what is TRF1? My first transformer, my second transformer, after that my third transformer, and after that my feature selection object and my classifier. If I wanted, I could have changed the name here, but for consistency, I wrote it this way. And guys, this is my pipeline object. That is how you create the pipeline object."
+    },
+    {
+      "start": 1839.54,
+      "end": 1867.79,
+      "text": "now if you see some videos and tutorials then you will notice that they use make underscore pipeline function instead of calling pipeline class like I have done so which one should you use? you should use make pipeline because it is simple look below, you can create pipeline from make pipeline the only difference is that here the extra thing you had to pass name"
+    },
+    {
+      "start": 1867.79,
+      "end": 1889.06,
+      "text": "you don't need to pass this name, like here, I simply wrote the name of all the objects and passed it like this so this is an easier syntax but I don't use this, I will tell you the reason later but I prefer this one, so my pipeline object is created"
+    },
+    {
+      "start": 1889.06,
+      "end": 1915.71,
+      "text": "and by the way, this pipeline vs make pipeline, same logic applies column transformer vs make column transformer so when you use make column transformer, you have to send only two things instead of these three things your object and column name so you don't have to send this name so it's up to you, use whatever you want, I just told you now guys we have the pipeline object"
+    },
+    {
+      "start": 1915.71,
+      "end": 1944.98,
+      "text": "and on the pipeline object, simply call the fit function and give your x train and your y train so x train will go in this first then some output will come out of this, it will go in this then some output will come out of this, it will go in this and finally the decision tree will get it and what will the decision tree apply on it? it will give you its own logic and output now one thing is to be taken care of and don't get confused"
+    },
+    {
+      "start": 1944.98,
+      "end": 1973.47,
+      "text": "that suppose if you would have added only these three steps in the pipeline imputation, one-hot encoding and scaling suppose and you would not have applied the algorithm then the pipe that you would have made then you would not have done fit function call you would have done fit underscore transform call because here you"
+    },
+    {
+      "start": 1973.47,
+      "end": 2003.22,
+      "text": "If you are only doing data preprocessing, you are not doing model training, then you call this function. Actually, you can also call fit, but then you have to transform separately. So a single step would have been better if you had done fit underscore transform. So I was just telling that if you are not doing model training through your pipeline, then you will call fit transform. If you are also training a model at the end, then you will call fit so that you can call predict further. I just want to tell you that two types of pipelines are made. One with your algorithm."
+    },
+    {
+      "start": 2003.22,
+      "end": 2030.61,
+      "text": "In that you use fit and predict. And second is that when you are not using your algorithm, then you use fit and transform. So just keep this in mind. So now what am I doing? I am training this model. And guess what guys, the best part about this algorithm is, I mean this pipeline thing is that if you keep this code in your code, you have to write this code. I had written it, I had run it from the beginning. So as soon as you train it,"
+    },
+    {
+      "start": 2030.67,
+      "end": 2058.45,
+      "text": "As soon as you run this code, you get a visual representation of your pipeline. And anyone can understand how the pipeline is working. So my first transformer is applying two simple imputers in age and embarked column. And the output coming from here is going to another column transformer which is doing one-hot encoding."
+    },
+    {
+      "start": 2058.45,
+      "end": 2086.29,
+      "text": "on two columns, SEX and EMBARKED. And the output coming from this, we are scaling it to MIN-MAX. And by scaling it to MIN-MAX, we are extracting the best 8 features from the output. And then we are taking out the best 8 features and training the model on this algorithm. So this is a visual representation. You will see this only when, I am telling you again, you will see this only when you"
+    },
+    {
+      "start": 2086.29,
+      "end": 2115.89,
+      "text": "you write this code, so it is important to write this code. Now we do one or two things, like our pipe, pipe object is now trained. So now with this, it has some information, we can see that. Like if you press dot and tap, then you will get some important things here. Like first thing is named underscore steps. If you run this, then it will tell you all the steps that this particular"
+    },
+    {
+      "start": 2115.89,
+      "end": 2145.31,
+      "text": "pipeline is following. So here you can see it's a dictionary where the name given in the key is what you specified. For this reason, I use the old syntax because these names give me readability. It is easy to debug. So here TRF2, TRF3, TRF4, TRF5. The good part is that you can see anyone. You can see what is going on inside it. Let's say I want to know how this simple imputer worked. What is the mean value? I have to calculate this. So what will I do?"
+    },
+    {
+      "start": 2145.31,
+      "end": 2176.34,
+      "text": "I will extract trf1 from this dictionary. Here is trf1. Now if I press dot in this trf1 and if I write transformers underscore then you can see I got a list in which I can clearly see that there were three transformers in the first column. First is imputage, second is transformers."
+    },
+    {
+      "start": 2176.34,
+      "end": 2206.14,
+      "text": "Impute Embark and Remainder. Now let's say I want to find out what was the mean value in the first one. So what I will do is, since this is a list, I will take out the first one from this list. And see, there is a tuple in this first one. And from this tuple, I will take out the first item which is this guy. Here is the Simple Imputer object. And inside Simple Imputer, we can go to Attributes. Here Attribute is Statistics."
+    },
+    {
+      "start": 2206.14,
+      "end": 2237.54,
+      "text": "so if I copy this and write here dot statistics so this is the mean value so my first transformer calculated this mean value now I will quickly show you what my second impute did like if I go here so if I write here transformers underscore now I want to see in the second one what is the most frequent value"
+    },
+    {
+      "start": 2237.54,
+      "end": 2263.52,
+      "text": "So what will I write again? Here I would write 1. I am taking out the second one. From the second one, I am taking out the first one again. And from this again, I am taking out statistics underscore. And see guys, Southampton was the most frequent value. And this is what the simple computer did. So you just have to do this guys. You just have to"
+    },
+    {
+      "start": 2263.52,
+      "end": 2291.42,
+      "text": "If you ever want to backtrack things, then you can go to the second one to check, you can also go to the third one, you can go to the fourth one, you can go to the fifth one and you can check their parameters. It helps a lot in debugging, okay? So these two things that I showed you, one is to visualize it and the other is to do a little postmortem of it. You have to try a little by running this code, okay? Now coming back, so now the pipe has been trained."
+    },
+    {
+      "start": 2291.42,
+      "end": 2316.9,
+      "text": "and since there is a machine learning model here, we will predict and while predicting, we will pass the X test and whatever value we get, we will put it in YPRED and guys, here is YPRED so for every passenger in X test, I have predicted whether he will survive or die now what I did here is, I calculated the accuracy score"
+    },
+    {
+      "start": 2316.9,
+      "end": 2348.0,
+      "text": "which is 62 point something. Why is it less in comparison? Because here we have done feature selection and removed some columns which is doing the opposite work for us. It is not helping, it is making a mess. So you go and see that if you remove the feature selection step, if you remove this step from the pipeline, this one, if you remove this step, then what is the benefit? You check this. Now coming back. Now what we will do, we"
+    },
+    {
+      "start": 2348.0,
+      "end": 2376.1,
+      "text": "I know you haven't studied cross-validation but since I want to make a video in which if you have any doubt related to pipeline then you can solve it in future so I am teaching some topics which we will cover in future like cross-validation so I just want to tell you that you can cross-validate using your pipeline what is cross-validation?"
+    },
+    {
+      "start": 2376.1,
+      "end": 2394.8,
+      "text": "CV value is 5 and cross validation value is 5, so you do train test split 5 times in your data, run the algorithm every time and calculate the mean score of accuracy and you consider it as your actual score. So you can do the same thing here. As soon as I run this, it has a cross valid score of 63."
+    },
+    {
+      "start": 2394.8,
+      "end": 2423.58,
+      "text": "Next thing you will learn in future is hyperparameter tuning. You can change the settings of any algorithm and improve its performance. For example, when you will read decision trees in future, you will know that there is a hyperparameter called max depth. By changing its value, its algorithm performance can improve or deteriorate. It's a tuning knob. So you do that thing using a technique called Gritzer series."
+    },
+    {
+      "start": 2423.58,
+      "end": 2450.53,
+      "text": "it has a video on my channel, if you want you can watch it on youtube so for that I have created parameters and it gives different values of max depth try for 1, try for 2, try for 3, 4, 5 and try for none, try for these 6 different values and the best value will be chosen by grid search cv now remember one thing, generally when you do grid search cv"
+    },
+    {
+      "start": 2450.53,
+      "end": 2478.59,
+      "text": "you give the name of that parameter. But here you have to give the full name TRF5. What is TRF5? The name of my model above. See, the model which was made above, I had named it TRF5. So when you have to specify, you have to write TRF__ your parameter name and specify the value."
+    },
+    {
+      "start": 2478.59,
+      "end": 2507.58,
+      "text": "and this code is Gridsrcv code. If you read Gridsrcv in future, it is a very easy concept. You can apply it here. This code takes some time and since it fit, it gave me visual representation. If I click on visual representation, all the details are the same. If I take out grid.bestscore, it is showing 63% accuracy and when I take out best parameter, it is showing max depth should be 2."
+    },
+    {
+      "start": 2507.58,
+      "end": 2537.28,
+      "text": "I hope you are able to understand till here. Now one last thing. What if I want to use this pipeline on production? So again I will do the same thing. I will dump this in a file called pipe.pkl and I will use this in production code. Now the good part here is that you don't need to take the one hot encoder object separately or the simple encoder object separately because all that knowledge is already in the pipe. So when I am exporting this"
+    },
+    {
+      "start": 2537.28,
+      "end": 2564.82,
+      "text": "if I show you, actually I have closed that window but it must have been downloaded in my folder and now I will show you how the production code will be production code and these two codes are same by the way these two are almost same code now here also I imported the same pickle and numpy as I did here after that what I did, I loaded pickle. and put it in pipe variable"
+    },
+    {
+      "start": 2564.82,
+      "end": 2596.02,
+      "text": "like I did here with these three. After that I created a test data which is basically the same guy as it is here. Right? Exactly the same thing is here. Same code is here. And now I don't have to do so much drama here. See how much drama we did here. How much code we wrote. And here you just have to write pipe.predict test input 2. And you run this and it says it won't save."
+    },
+    {
+      "start": 2596.02,
+      "end": 2621.57,
+      "text": "and that's it guys, now if you go and make some changes here then you just have to download the new pipe and put it in the folder, you don't have to change anything in this code even if you remove some steps, there will be no change in the code, the pipeline will still be there, you will import the pipeline again"
+    },
+    {
+      "start": 2621.57,
+      "end": 2647.26,
+      "text": "and call the predict function on the pipeline again. What I am trying to say is that in this code, if you make any changes, add any extra step or remove any step or make changes in some steps, then you will export the same pipe again. And here you have to load the same pipe again. So there is no change in the code here. I hope you are understanding my point. We have come a long way, I know, and you must be a little tired."
+    },
+    {
+      "start": 2647.26,
+      "end": 2680.35,
+      "text": "But trust me, this is the gist of using pipeline."
+    },
+    {
+      "start": 2680.35,
+      "end": 2705.38,
+      "text": "But you just have to change this file on the server and don't change anything in the code. Don't change anything in the code and your code will work like butter as it was working before. So easy. There shouldn't be any problem on production. The situation gets tight. So this code is a very well managed code. It is a well written code. And that is why you should also use pipelines. The sooner you learn, the more comfortable you will be until your interview."
+    },
+    {
+      "start": 2705.38,
+      "end": 2734.21,
+      "text": "And trust me, if someone asks you in an interview that you use pipelines and you say, what is a pipeline? I'm very sure you won't get a job. Pipelines is a concept which is massively used when you work in companies. So please watch this video, try these codes and just make sure you learn pipelines. I really hope I was able to explain it to you. If so, great mission successful, mission accomplished."
+    },
+    {
+      "start": 2734.21,
+      "end": 2738.29,
+      "text": "So yeah, that's it for the video. Thanks for watching. Bye."
+    }
+  ]
+}

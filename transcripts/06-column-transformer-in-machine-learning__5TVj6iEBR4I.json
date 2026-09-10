@@ -1,0 +1,173 @@
+{
+  "number": 6,
+  "title": "column transformer in machine learning",
+  "video_id": "5TVj6iEBR4I",
+  "duration": 940.5860625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 24.96,
+      "text": "Hello guys, welcome to my YouTube channel. In today's video, we are going to discuss a very important feature of scikit-learn which is called Column Transformer. So let's start our video. So guys, till now whatever feature engineering we have done, whatever techniques we have seen to encode categorical variable or feature scaling or we will study imputing, handling missing values and all."
+    },
+    {
+      "start": 24.96,
+      "end": 54.35,
+      "text": "So after doing all these things, you will realize a problem. In fact, I told you in the last video that what happens is that different columns in your data, they have different problems. It may be that there are missing values in some data, you have to scale some other column, some other column is categorical data. Now, handling all these differently is a very difficult task. Because, I will tell you, I will take an example. Let's say we have a column called age, in which"
+    },
+    {
+      "start": 54.35,
+      "end": 83.47,
+      "text": "i.e. we have customer's data, 100 customer's data. Now in age, 20 customer's value is missing. Then I have another column called city. I have another column called gender. I have another column called what was their review. Now you can see here that age is a numerical column. City and gender, these have become"
+    },
+    {
+      "start": 83.47,
+      "end": 108.18,
+      "text": "nominal categorical data means there are categories but there is no order in them and the review will be good, bad, excellent so this is your ordinal categorical data so in this you have to put ordinal encoding in these two you have to put ohe as in one hot encoding and here you can put simple imputer to fill values"
+    },
+    {
+      "start": 108.24,
+      "end": 138.43,
+      "text": "Now the problem is that you have to apply different transformations on all these columns. Now what will happen if you apply different transformations is that three different NumPy arrays will be made. For these two, one single big NumPy array and for this, different NumPy arrays. And then you have to join these three and then make another big NumPy array. And this is too much of a trouble. I mean, if you do this in machine learning, then you will realize that this is not efficient."
+    },
+    {
+      "start": 138.43,
+      "end": 168.83,
+      "text": "So the solution to this is Column Transformer, which we are going to learn today. This is a new class of Scikit-learn. By using this, you can make this entire work, from this data frame, you can make this NumPy array in a single line of code. It's that easy. So the plan of today's video is that I will first show you this whole problem, that how hectic this work is."
+    },
+    {
+      "start": 168.83,
+      "end": 202.22,
+      "text": "and then I will solve this problem by using the ColumnTransformer class. So let's start. So guys, I have already written this code here. I will write it in front of you. I have imported these libraries. According to my data, I have already imported some classes. There are missing values in one column in my data, so I have imported SimpleImputer class and OneHotEncoder. And I have already imported OrdinalEncoder."
+    },
+    {
+      "start": 202.22,
+      "end": 230.37,
+      "text": "Now I will show you a dataset. I have made this dataset myself. First of all, you don't have to take it seriously. It's a toy dataset. This dataset is about COVID patients. I have 100 patients' data. And what is the data? These are 6 columns. Age is of the patient. Gender is of the patient. His fever when he went to the doctor. His cough."
+    },
+    {
+      "start": 230.37,
+      "end": 262.56,
+      "text": "How is it? I mean, are you coughing or not? You should write coughing, I guess. Mild or strong, there are two values. And which cities are there? There are options of 4 cities here. Let me show you everything quickly. So here, if I show you, DF, your cuff column, if I put above, value counts. So you would see that 62 patients had mild coughing and 38 had strong."
+    },
+    {
+      "start": 262.56,
+      "end": 289.97,
+      "text": "Okay, and if I put this same thing on the city column, then you would see that there are people from four different cities here, Kolkata, Bangalore, Delhi and Mumbai. Okay, now if we talk quickly, then age is my numerical column. Similarly, fever is my numerical column. Gender, cuff, city is the categorical column. Out of this, gender and your city."
+    },
+    {
+      "start": 289.97,
+      "end": 317.2,
+      "text": "These are nominal categorical variables. Here I will have to just ignore this sound. Ignore it. Gender and city. These are your nominal categorical variables. Here you will put one hot encoding. In mild and strong, there is an order."
+    },
+    {
+      "start": 317.2,
+      "end": 346.48,
+      "text": "So this is your ordinal categorical data. Here you will put ordinal encoding. Now there is one more problem here. Problem is that values are missing in fever. I will quickly show you. If I sum df.isNull. So you can see that 10 out of 100 values are missing in fever column. So what pre-processing I have to do? I don't have to do any pre-processing on age. This column is perfect."
+    },
+    {
+      "start": 346.48,
+      "end": 370.22,
+      "text": "I could have done scaling on gender but that is not my concern today, I will work on it tomorrow when I will teach you the pipelines of scikit-learn but we will not work on age today, on gender we will apply one hot encoding, on fever we will apply simple imputer, on cough we will apply ordinal encoder"
+    },
+    {
+      "start": 370.22,
+      "end": 400.3,
+      "text": "and we will put one hot encoder on city again. For this video, I am not working on the label right now. You know what to do, you have to put a label encoder. Now look carefully. First of all, you know that you have to do one thing that you split the train test. So I split the train test. In my X, there are all the columns except for HasCovid. And in Y, there is only HasCovid column. So I can actually quickly show you that if I show you X train at this point."
+    },
+    {
+      "start": 400.59,
+      "end": 430.46,
+      "text": "This is my X-train."
+    },
+    {
+      "start": 430.46,
+      "end": 458.62,
+      "text": "First of all, I will impute and fill the missing values of the fever column. For that, I have written this code. I have made an object of simple imputer class, si. And I have transformed si. from x-strain to only fever column. And whatever value I got, x-strain fever which I got. In fact, I will show you how x-strain fever is looking. This is x-strain fever."
+    },
+    {
+      "start": 458.62,
+      "end": 488.02,
+      "text": "Basically, it is a whole column and there is no missing value in it. All the missing values are replaced by data means. So again, this is not our concern now. And if I show you the shape of this, then this is 80,1. There was 100 data, we split it by train test, so 80 went in train, 20 went in test. And since we are working on just one column, so the resultant I have now is a numpy array of 80,1."
+    },
+    {
+      "start": 488.02,
+      "end": 516.54,
+      "text": "So this fever thing is handled. Next is ordinal encoding of cuff column. Mild, strong. So OE, I made an ordinal encoder object. I specified the categories to give mild a small value and strong a big value. You know this. And then I transformed OE.fit on both XTest and XTrain. And the data that came in XTrain, I called it XTrain underscore cuff. And that is this data. You can see."
+    },
+    {
+      "start": 516.54,
+      "end": 545.82,
+      "text": "ok, so what will be the shape of this? same 80,1 80 rows 1 column because we are working on just 1 column next is I have put one hot encoding on gender and city gender has 2 categories city has 3 categories I am sorry 4 categories so if we put one hot encoding and for multicollinearity we remove the first column so we will get 1 column from gender and from city"
+    },
+    {
+      "start": 545.82,
+      "end": 572.98,
+      "text": "you will get 3 columns, right? 1 out of 4 will be less, so total 4 columns should come here I did the same thing, ohe.fit transform and this time I gave 2 columns and whatever I got by flipping, I stored it in this array and if you want to see this array, then for now this is it this is 1 of gender and this 3 is of city, okay? so if we take out its shape, then it is 80,4 till here everything is fine, now one last thing"
+    },
+    {
+      "start": 572.98,
+      "end": 604.38,
+      "text": "Now I am going to concatenate all these again. So what I did, I separated this age. So how did I separate the age? By writing this code. I dropped all the other columns from the extrane and extracted the value of age and put it in this column. And here is my age. Here are all the ages. And what will be the shape of this? 1. Now what I have in the last, all the columns are here. I called np.concatenate."
+    },
+    {
+      "start": 604.38,
+      "end": 634.94,
+      "text": "and added all of them. First I added age, then fever, gender and city and then cuff. So if you count, you will get to know 1, 1, 1 and 4. Total 7 columns and by running this code, you can see XtrainTransformed is here. See, this is my XtrainTransformed. I hope you are understanding this. One more thing if you notice, just for this code to be clean, I have added everything"
+    },
+    {
+      "start": 634.94,
+      "end": 663.02,
+      "text": "I have also applied it on the test. I didn't say it for explanation, but you do both the work together. But you can see how hectic it was. These are only 4 columns. So you still did it. Imagine if there were more columns, you would have worked with data of 50 columns. So how much time would you have lost. Now let's see the life of Matdos. If you know about column transformer, then how can you do this whole thing in a single line. So first of all, what you have to do is, from sklearn.compose"
+    },
+    {
+      "start": 663.02,
+      "end": 692.38,
+      "text": "you have to import column transformer class and make an object of it by saying transformer, you can say anything and then you call column transformer and here you pass two things, one you pass list of transformers and second you pass remainder means sometimes it will happen that you will not apply transformation on all the columns so what to do with the remaining columns"
+    },
+    {
+      "start": 692.38,
+      "end": 722.74,
+      "text": "There are two options, either drop or leave it as it is. So there are two options here, drop or pass through. Pass through means that no one will disturb that column. We are not applying any transformation on the age column here. So it will leave it as it is. If I had written drop there, then the age column would have moved. Now I have to pass transformers here. So the transformers that you pass, you pass them inside the tuple."
+    },
+    {
+      "start": 722.74,
+      "end": 754.05,
+      "text": "And since I have to apply 3 different transformers, one for imputer, one for ordinal encoding and one for one-hot encoding, I am passing 3 tuples here. Like this. I am passing these 3 tuples in this list. Now, you send 3 things in each tuple. First, the name of that transformer. So, I named it TNF1. I named the second one TNF2. And I named the third one TNF3."
+    },
+    {
+      "start": 754.05,
+      "end": 785.01,
+      "text": "The second thing that you pass is the transformer object. So first of all, I am sending a simple imputer and then the third thing that you send is the name of the columns in a list. Which column do you want to apply? For example, I want to apply this simple transformer on the fever column. Similarly, if I talk about the second one, then I am telling the ordinal encoder the categories and those categories are"
+    },
+    {
+      "start": 785.14,
+      "end": 816.75,
+      "text": "Mild and Strong"
+    },
+    {
+      "start": 816.88,
+      "end": 845.55,
+      "text": "and that's it guys"
+    },
+    {
+      "start": 845.71,
+      "end": 875.62,
+      "text": "it says fever bol ke koi column nahi hai but fever bol ke toh column hai okay my bad yaha pe F small hai I'll quickly check baaki sab theek hai ki nahi sab kuch small mein infact my bad guys I'll just replace everything with lowercase ye ho gaya mera transformer aur ye ho gaya guys mera transformation"
+    },
+    {
+      "start": 875.62,
+      "end": 906.77,
+      "text": "and if I take out its shape 80,7 which is exactly what you got here after doing so much hard work and what you can do for the same you can write here transformer.transform and here you will pass xtest and if you take out its shape this is 20,7 and that's it guys this one line of code can change your life"
+    },
+    {
+      "start": 906.77,
+      "end": 933.73,
+      "text": "Seriously, I am kidding. But it is very important. Since this feature came in scikit-learn, it became very easy to work. And there is one more feature which we will cover in the next video. It is called scikit-learn pipeline. If you use both of its features together, it becomes very easy to work. So that's it. I just wanted to show you how column transformer works. You can do one thing. Pick up any data set."
+    },
+    {
+      "start": 933.73,
+      "end": 940.59,
+      "text": "and on top of that, take the column transformer and practice it once. So I hope you liked the video. Thanks for watching. Bye."
+    }
+  ]
+}

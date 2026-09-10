@@ -1,0 +1,268 @@
+{
+  "number": 17,
+  "title": "knn imputer",
+  "video_id": "-fK-xEev2I8",
+  "duration": 1466.7860625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 29.74,
+      "text": "Hi guys, welcome to my YouTube channel. We are learning how to impute missing values and we have seen univariate imputation till now. In today's video, we will discuss the first multivariate imputation technique called KNN imputer. So let's start the video. So if you don't know what is the difference between univariate techniques and multivariate techniques, I will quickly summarize. So let's say if you have"
+    },
+    {
+      "start": 29.74,
+      "end": 60.02,
+      "text": "data in which you have multiple columns. Column 1, 2, 3 and 4. And let's say there are different rows like this. And in the second row of the first column, the value is missing. So what do you do in univariate imputation? When you try to fill this value, you take the help of this single column."
+    },
+    {
+      "start": 60.02,
+      "end": 88.06,
+      "text": "This is called univariate imputation, like taking out the mean. So all the remaining values are replaced by the mean. Or random values, all the remaining values are filled with a random number. That is univariate imputation. In the case of multivariate, you will use the remaining rows and the data of the remaining columns in order to fill this missing value."
+    },
+    {
+      "start": 88.06,
+      "end": 119.26,
+      "text": "and that is the main difference. Now there are various techniques. We will discuss two in this playlist. First we will discuss KNN Imputer which we are studying in today's video. And second which we will study in next video that would be Iterative Imputer which we will study in next video. So let's now divert our attention to KNN Imputer."
+    },
+    {
+      "start": 119.26,
+      "end": 146.96,
+      "text": "Yeah, just one second. I'll just make some setup. Like, I'll bring it down a bit. We have a data here. And this is some text. I'll bring it down a bit. Yeah. So guys, KNN imputer works on this algorithm called KNN. Okay. You'll read about KNN later. Or most likely you must have read it. There's a playlist on my channel on KNN. So, KNN imputer"
+    },
+    {
+      "start": 146.96,
+      "end": 177.23,
+      "text": "How does it work? The basic funda of KNN is that you are like your neighbors. That is the simple funda. And all your behavior, all your characteristics would be similar to your neighbors. So if there is any value missing, then you will fill this value with the value of that row, which is the most similar to your row. That is the whole idea."
+    },
+    {
+      "start": 177.23,
+      "end": 203.46,
+      "text": "Now how does this similarity come out? Similarity comes out using Euclidean distances. At the end, all these rows can be treated as a coordinate. Think about it, the first one is actually a coordinate in a 4 dimensional system."
+    },
+    {
+      "start": 203.46,
+      "end": 230.03,
+      "text": "Now this value is missing, but if it wasn't missing then there would have been 4 numbers. 4 numbers could have been a part of a 4 dimensional coordinate system. Now obviously it can't make a 4D system. Let's say we make a 3D system. 3D would be here, similarly 2nd one would be here, 3rd one would be here, 4th one would be here. Now what you have to do is, at any given point, like you are going to imputation this value, you want to fill this."
+    },
+    {
+      "start": 230.03,
+      "end": 261.31,
+      "text": "Calculate the distance of row number 2 from all the other rows. And the row which is closest to it, from the value of feature 1, you will replace this value. That is how you do it. I hope you are understanding. Now in k nearest neighbor, the k is the number of neighbors. How many neighbors do you want to take? For example, if you want to take only one neighbor,"
+    },
+    {
+      "start": 261.31,
+      "end": 289.9,
+      "text": "so you will replace the value of your closest neighbor with the value of feature 1. If you are taking two values, if k value is 2, then you will ask two nearest neighbors what will be the value. For example, one nearest neighbor is this and another one is this. So how will the missing value be calculated? 33 plus 23 divided by 2."
+    },
+    {
+      "start": 290.06,
+      "end": 320.38,
+      "text": "If you take 3 neighbors and say this is the 3rd neighbor, then how will the value be calculated? 33 plus 23 plus 40 divided by 3. Basically, the sum of the value of that particular feature divided by the total number of neighbors that you have. That is how you do it. So here you have to work in two steps. In the first step, you have to find k nearest neighbors. And how will you find this?"
+    },
+    {
+      "start": 320.38,
+      "end": 348.96,
+      "text": "This you calculate by calculating the Euclidean distance. And in step 2, find the value. Basically, take the value from every neighbor and find its mean. That is how you do it. It is a 2-step process. Now comes the question that if you have to calculate the distance between two rows, how will you calculate the distance? Now, you know from coordinate geometry that you use this formula."
+    },
+    {
+      "start": 348.96,
+      "end": 378.34,
+      "text": "x2-x1 plus y2-y1 whole square. If you have a 2D coordinate system. If you have a 3D coordinate system, then you will get a z term here. If you have a 4D coordinate system, then you will get one more term. I hope you know this thing. But the problem here is that it can happen that in some rows, values are missing. Like here, the value is missing."
+    },
+    {
+      "start": 378.34,
+      "end": 406.14,
+      "text": "Here two values are missing and in this one also two values are missing. So basically there is only one row in which three values are remaining. So values can be missing. So here a new Euclidean distance is used. This is called NaN Euclidean distance. This is not normal Euclidean distance. This is Euclidean distance which handles missing values. And above this"
+    },
+    {
+      "start": 406.14,
+      "end": 436.0,
+      "text": "I will share a documentation with you. This is the official documentation of scikit-learn to find the NaN-Euclidean distance. And here is its formula. This is its formula. It is a little revised formula. This is exactly what I have written here. This is exactly what I have copied and pasted from here. So you can see, if you want to find the distance between two rows, then that will be square root. Square root of weight multiplied by"
+    },
+    {
+      "start": 436.0,
+      "end": 468.29,
+      "text": "square distance from present coordinates."
+    },
+    {
+      "start": 468.29,
+      "end": 497.9,
+      "text": "you have to find the distance between row no. 1 and row no. 2. So how will you do it? Obviously, you want to fill this value. You want to fill this value. You want to fill the first value of the second row. So for this, you will take this yellow region of row 1 and row 2. Now how will the distance be calculated? The distance will be calculated like this. 45 minus this missing value. So you cannot take this because there is no value here."
+    },
+    {
+      "start": 497.9,
+      "end": 525.7,
+      "text": "then it will be ignored. Then it will be 68-67 whole square 67-68 whole square plus 21-12 whole square means wherever you don't get the value in any one row, you ignore it wherever you get both the values, you catch the same values"
+    },
+    {
+      "start": 525.7,
+      "end": 555.55,
+      "text": "Now it is being said that after this, a weight is applied here. And what is this weight? It is written here, where weight is total number of coordinates, number of present coordinates. So what is the total number of coordinates? 1, 2, 3. So what will be the weight? 3 divided by how many are present. One pair is present, one pair is present. This pair is not present."
+    },
+    {
+      "start": 555.55,
+      "end": 584.78,
+      "text": "so this will be 3 by 2. I hope you are understanding this. I will show you one more example by calculating it quickly. There is a lot of garbage here. So I will just rub it. Now I will do one thing, I will show you the distance between row number 2 and row number 3. So first of all, what will be inside the square root? First of all, inside the square root, the square between these two,"
+    },
+    {
+      "start": 584.78,
+      "end": 614.98,
+      "text": "51-45 square plus 68-71 square plus 12-18 square"
+    },
+    {
+      "start": 614.98,
+      "end": 644.54,
+      "text": "This means when it is running normally, it will become normal Euclidean distance. Now I will show you one more thing. This time I will show you in row number 1 and row number 4. What will happen? Just one second, I will quickly rub it off. I want row number 2 and row number 4. We have to calculate this value. So what you will do is, you will write root over of"
+    },
+    {
+      "start": 644.54,
+      "end": 674.66,
+      "text": "Weight multiplied by 81-68 square"
+    },
+    {
+      "start": 674.66,
+      "end": 703.68,
+      "text": "That is how you calculate Nan-Euclidean distance. Only the weight is different. Otherwise everything is same. I hope you understood this. Now what I have done is, I have calculated the distance of point no. 2 with all the points already. Assume that the value of K in KNN is 2. So we will consider two nearest neighbors."
+    },
+    {
+      "start": 703.68,
+      "end": 735.38,
+      "text": "to calculate this value. So you would see, let me show you quickly. See this, this is distance from point 1. This is distance from point 1. What I will do is. Too much. Yeah, it's fine now. And let's delete it. Let's bring it down a bit so that we can see clearly while scrolling. And yeah."
+    },
+    {
+      "start": 735.82,
+      "end": 765.58,
+      "text": "Let's see this. So this is the distance between point 1 and 2. So you can see, out of 3, only 2 are present, so your weight will be 3 by 2. And inside it is 68 minus 67, 12 minus 22. These two and these two. And after calculating all this, I got 11.29, which means point number 2"
+    },
+    {
+      "start": 765.62,
+      "end": 794.29,
+      "text": "and the distance between point no.1 is 11.29 now I have calculated between 2 and 3 everything is available here so weight is 3 by 3 and the rest we calculated normally so it is 9 then we calculated with point no.4 so here only 1 is available and 2 are missing so weight is 3 by 1 and 81 minus 68 is 5.19"
+    },
+    {
+      "start": 794.29,
+      "end": 823.31,
+      "text": "And then we took it out with the last one. So there is one missing in this too. So the weight is 3 by 2. And the rest is calculated here. 60 minus 45 and 79 minus 68. And here the answer is 14.79. So if you are asked which are your closest two neighbors for row number 2. So the answer is this one. This guy is the closest. Row number 4. This is the closest neighbor 1. And distance, this one."
+    },
+    {
+      "start": 823.31,
+      "end": 852.67,
+      "text": "This is the closest neighbor 2. Now I have to fill this value. So how will it be filled? We will add these two numbers and divide by 2. So this is 63 divided by 2. So this value will be 31.5. If I would have considered 3 neighbors, then this would have been the 3rd neighbor. Then I would have added 33 more. It would have been 96 divided by 3. I hope you understood this step. So that's it."
+    },
+    {
+      "start": 852.67,
+      "end": 881.81,
+      "text": "now if I quickly discuss with you that what are the advantages and disadvantages so first this is more accurate means this technique this is more accurate means generally it will give you better results second the problem is more number of calculations means you are thinking what you have to do you have to calculate a given point"
+    },
+    {
+      "start": 881.9,
+      "end": 909.62,
+      "text": "you have to calculate distance with every point, you have to sort it, and then you have to calculate mean values. This process is a little time taking, especially on a big dataset, it will take a lot of time. And the third problem is that when you deploy it on the server, when you deploy it in production, then you have to put your whole training set on the server because you"
+    },
+    {
+      "start": 909.62,
+      "end": 938.06,
+      "text": "what you do is, a new incoming point, let's say a user put a point and there is a missing value in it, so to calculate that you use the entire data of X train so this is also a big flaw that it slows down the speed and increases the memory on the server because you store the entire training set so these are two big problems but the advantage is that it is more accurate so if you are working with smaller data sets"
+    },
+    {
+      "start": 938.06,
+      "end": 960.46,
+      "text": "or medium size dataset, this is a good technique to use. Most of the times it has given me better results than mean and median. Now I will show you the code quickly so that you can get a better idea. I have already done this code."
+    },
+    {
+      "start": 960.46,
+      "end": 989.23,
+      "text": "So here I have taken all the imports. We are again working on the Titanic data set. Because now we have a lot of idea of the Titanic data set. And I have taken four columns. Age, P class, Fare, Survived. Okay. Here is my data set. Obviously, this is a subset of my data. And you must have already remembered the missing values. That only age has a missing value. Rest, no one has a missing value. Okay. I have separated X and Y."
+    },
+    {
+      "start": 989.71,
+      "end": 1019.68,
+      "text": "and split the train test I hope you don't have any problem till now after that you took out Xtrain.head so here are your input columns now what I have to do is, I have to fill my values here so here is the documentation of KNN imputer there are not much things in this you just have to tell what are your missing values by default, the NN is your missing value so you don't have to do anything here"
+    },
+    {
+      "start": 1019.68,
+      "end": 1042.99,
+      "text": "You have to specify n neighbors, in this you have to experiment and see which number is giving you the best result. I will show you now. Next is weights, uniform or distance. I will explain this to you after a while. After that is metric. Metric is non-Euclidean by default and this is it. This is non-Euclidean. So there is no need to make any changes in this."
+    },
+    {
+      "start": 1042.99,
+      "end": 1070.48,
+      "text": "And after that, the last is add indicator. I told you this in the last video that whatever are the missing values, whatever is a column in which there are missing values, for that you make a corresponding column of true false. If the value is missing in that particular row, then it would be true, otherwise it would be false. So this add indicator sometimes gives a good result. I have explained this to you in the last video. So yeah, now let's do one thing."
+    },
+    {
+      "start": 1070.48,
+      "end": 1099.57,
+      "text": "Let's apply KNN imputer here. So I have already imported above. So I have made an object of it by saying knn. And by transforming knn.fit, I have passed x-train. And the transformation that it did, I have put it in a new variable. I have not made changes in the same variable. Same with x-test. And I have converted it into a data frame. So you can see, the last missing values have been imputed here. Through your knn."
+    },
+    {
+      "start": 1100.27,
+      "end": 1129.6,
+      "text": "Now what I did, I called logistic regression, fitted the data on the new data and did the prediction. So the accuracy that I am getting is somewhere close to 70%. Now what you can do here, you can do some experimentation. Like one thing could be, how many neighbors will you keep? Here in the documentation you can see, there is a parameter called n underscore neighbors. If it was 5 here,"
+    },
+    {
+      "start": 1129.6,
+      "end": 1157.71,
+      "text": "I will try with 4, you should have run the loop, but I didn't run it, so there are no changes in 4, we are trying in 3, there are no changes in 3, there are very minute changes in 2, it decreased in 1, let's try in 10, nothing is improving in 10, so I guess 5 is the ideal value, in fact do 3 only, we will have to do less calculations, but whatever it is,"
+    },
+    {
+      "start": 1157.71,
+      "end": 1186.8,
+      "text": "If you change this value, then you get different results. The second value that you can change is weights. Weights, uniform or distance. The default is uniform. If you want, you can change it to distance. So what you can do is, here you can use weights. So I am writing here, weights, distance."
+    },
+    {
+      "start": 1188.46,
+      "end": 1216.54,
+      "text": "and you can see by doing distance, your accuracy has increased a little. Now I will explain to you what distance does. So for this what I have to do, I have to go back to this page. Now see, what is the concept of uniform and distance? Assume you have these different columns. You want to fill this value. And you came to know that"
+    },
+    {
+      "start": 1216.54,
+      "end": 1242.38,
+      "text": "In KNN, you are taking the value of K as 2. So you got to know that this row and this row are your nearest. Here I will write 1, 2, 3, 4. For 3, you were taking nearest neighbors. So your nearest neighbor is 1 and 4. Now the distance of 1 is 10 and the distance of 3 is 50."
+    },
+    {
+      "start": 1242.38,
+      "end": 1271.78,
+      "text": "this is the distance we got from 1 to 10 and from 3 to 4 is 50 means 1 is more close and 4 is more far and the value in 1 is 70 and value in 4 is 50"
+    },
+    {
+      "start": 1271.78,
+      "end": 1301.39,
+      "text": "this is uniform weight but if you want to get distance based weight then you will multiply by distance reciprocal 1 by 10 multiplied by 70 plus 1 by 50 multiplied by 50 divided by 2 so basically what you did is you multiplied every point by 1 by distance its value so this will be 7"
+    },
+    {
+      "start": 1301.71,
+      "end": 1331.06,
+      "text": "plus this will be 1 by 2, so the answer will be 4. So this value will be 4. Whereas here what would be the value? Here the value would be 120 by, I don't know if I have done something wrong or something. Here it is 60. Okay, we have forcefully computed the values. But whatever it is, that is how you calculate your distance based weights."
+    },
+    {
+      "start": 1331.06,
+      "end": 1355.33,
+      "text": "You multiply that value by 1 by distance. And what is the benefit of this? The one who is closer gets more weightage in comparison to the one who is far away. Which one was closer to 3? 1. When you take out the mean, you give equal weightage to everyone. You are giving 70 to 70 value."
+    },
+    {
+      "start": 1355.33,
+      "end": 1380.61,
+      "text": "You are giving 50 to 50 value, but now you are taking 1 10th of 70, but 1 50th of 50, because the distance is more. So what you are saying is that my closer neighbor is more similar to me, so give more value to him, listen to him more, and give less value to my distant neighbor. So by applying this logic, sometimes you get better results. Like in this case, when we applied distance, you are getting 50."
+    },
+    {
+      "start": 1380.61,
+      "end": 1406.35,
+      "text": "better results. So try this and see. I mean, it's up to you. Try it. In machine learning, everything is an experiment. You will have to do this. And just one more thing I have done to show you in this notebook, that is, if I had done mean imputation from simple imputer class, then what would have been the result? So here I did this experiment and you can see 0.69 is coming. So clearly,"
+    },
+    {
+      "start": 1406.35,
+      "end": 1434.02,
+      "text": "KNN is outperforming on your mean and median imputation. Now what you should do, first of all you should find best values for this KNN imputer and second you should compare it with the previous imputation techniques. Most likely you would see that KNN will outperform all of them because this is a much better imputation technique"
+    },
+    {
+      "start": 1434.02,
+      "end": 1462.14,
+      "text": "in comparison to others. There are just two disadvantages. First, your process will slow down because you are doing a lot of calculations. And second, you will have to put your entire training set on production during deployment. Which is kind of memory heavy task. So this is it. It was a very interesting and lovely thing. And that's all I wanted to tell you. I hope you understood. If so, thanks."
+    },
+    {
+      "start": 1462.14,
+      "end": 1466.79,
+      "text": "So now I'll close the video. Thanks for watching."
+    }
+  ]
+}
