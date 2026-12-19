@@ -18,6 +18,7 @@ Inspect it:     python loader.py
 """
 
 import json
+import re
 from pathlib import Path
 
 from langchain_core.documents import Document
@@ -54,6 +55,12 @@ DAY_BY_NUMBER = {
     21: 43,  # IQR Method                        ("today we will learn second technique")
     22: 44,  # Percentile / Winsorization        ("we will see the last technique")
 }
+
+
+def remove_repeats(text):
+    """Whisper sometimes gets stuck and writes the same word again and again
+    ("20-30, 20-30, 20-30, ..."). Keep one copy when a word repeats 5+ times."""
+    return re.sub(r"(\S+)(?:\s+\1){4,}", r"\1", text)
 
 
 def load_documents(folder=TRANSCRIPT_DIR):
@@ -95,7 +102,7 @@ def load_documents(folder=TRANSCRIPT_DIR):
         seen_numbers[number] = f.name
 
         for i, seg in enumerate(data["segments"]):
-            text = seg["text"].strip()
+            text = remove_repeats(seg["text"].strip())
             if not text:          # whisper sometimes emits empty segments
                 continue
 
