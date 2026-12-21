@@ -23,9 +23,24 @@ st.set_page_config(page_title="100 Days of ML teaching assistant",
                    page_icon="🎓")
 
 
-@st.cache_resource(show_spinner="Loading the lecture index...")
+@st.cache_resource(show_spinner="Loading the lecture index "
+                                "(the first start takes about a minute)...")
 def load_retriever():
-    return Retriever()          # embedding model + ChromaDB, loaded once
+    """Embedding model + ChromaDB, loaded once.
+
+    vectordb/ is not in the repo, so on a fresh deploy (Streamlit Cloud)
+    the collection doesn't exist yet: build it from the committed chunks.
+    """
+    import chromadb
+    from embed import COLLECTION, DB_DIR, build_collection, get_model
+
+    model = get_model()
+    client = chromadb.PersistentClient(path=DB_DIR)
+    try:
+        client.get_collection(COLLECTION)
+    except Exception:
+        build_collection(client, model)
+    return Retriever(model=model)
 
 
 @st.cache_resource

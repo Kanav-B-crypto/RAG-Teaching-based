@@ -1,0 +1,10 @@
+# Everything in requirements.txt, plus the speech-to-text packages
+# needed only for a full rebuild from the videos (stt.py).
+-r requirements.txt
+
+faster-whisper==1.2.1
+
+# CUDA libraries faster-whisper loads on Windows (see the PATH fix in stt.py).
+# Skip these if you run stt.py on CPU.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.24.0.43

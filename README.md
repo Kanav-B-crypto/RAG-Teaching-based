@@ -122,7 +122,7 @@ The assistant also runs in the terminal: `python retrieve.py` for retrieval only
 
 ### Full rebuild from the videos
 
-Only needed to redo the whole pipeline. Put the downloaded `.mp4` files in `videos/` — `process_video.py` expects the filename format `N. Title [VIDEOID].mp4` — and make sure `ffmpeg` is on PATH.
+Only needed to redo the whole pipeline. First install the speech-to-text packages as well: `pip install -r requirements-full.txt`. Then put the downloaded `.mp4` files in `videos/` — `process_video.py` expects the filename format `N. Title [VIDEOID].mp4` — and make sure `ffmpeg` is on PATH.
 
 ```powershell
 python process_video.py            # mp4 -> mp3
