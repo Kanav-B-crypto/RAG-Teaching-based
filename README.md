@@ -1,4 +1,6 @@
+
 # RAG Teaching Assistant — 100 Days of ML
+https://kanav-rag-assistant.streamlit.app/
 
 A RAG teaching assistant that answers questions about ML lectures and cites the exact Day + timestamp where the answer was said.
 
